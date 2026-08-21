@@ -2,7 +2,7 @@
 Contributors: rackset
 Tags: firewall, privacy, performance, google fonts, gdpr
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.2
 Stable tag: 1.1.0
 License: GPLv2 or later
