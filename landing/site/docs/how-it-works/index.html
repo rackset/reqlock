@@ -129,26 +129,26 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     
 <p>ReqLock sits between WordPress and the outside world on two sides: PHP outbound HTTP requests, and the HTML the browser receives. Both sides share one block decision so behavior is predictable everywhere.</p>
 
-<h2>1. Boot and mode selection</h2>
+<h2 id="1-boot-and-mode-selection">1. Boot and mode selection</h2>
 <p>On <code>plugins_loaded</code>, ReqLock loads settings (<code>reqlock_settings</code>) merged over defaults. When the master switch is off, it registers only the admin UI, the output-buffer bootstrap and admin-bar hooks — no blocking filters run. When on, it registers the server-side blocker, optional timeout cap, browser asset dequeuing and the output buffer.</p>
 
-<h2>2. Server-side interception (WP HTTP API)</h2>
+<h2 id="2-server-side-interception-wp-http-api">2. Server-side interception (WP HTTP API)</h2>
 <p>ReqLock hooks <code>pre_http_request</code> at priority 0. For each outbound call it parses the URL; relative/data/blob/javascript URLs and own-domain hosts pass through. Otherwise it calls the central decision gate <code>should_block_host($host, 'http')</code>. If blocked, it returns a <code>WP_Error</code> immediately — no DNS lookup, socket, timeout or data transfer occurs. Allowed calls continue to WordPress's transport.</p>
 
-<h2>3. Timeout cap for allowed calls</h2>
+<h2 id="3-timeout-cap-for-allowed-calls">3. Timeout cap for allowed calls</h2>
 <p>While ReqLock is on and <code>timeout_cap &gt; 0</code>, the <code>http_request_args</code> filter runs before transport for every WP HTTP API request. It ignores own-site/internal hosts, and for external hosts sets <code>$args['timeout']</code> to the cap only when the current timeout is missing or larger than the cap. This means allow-listed hosts and hosts allowed in Block-list/Privacy modes cannot hang a page for a minute; requests with a deliberately shorter timeout keep their shorter value. Blocked requests never reach transport because <code>pre_http_request</code> already returned an error.</p>
 
-<h2>4. The central block decision</h2>
+<h2 id="4-the-central-block-decision">4. The central block decision</h2>
 <p><code>should_block_host($host, $context)</code> normalizes the host (lowercase, leading <code>www.</code> removed), determines whether it is external relative to the site host, and logs newly seen hosts with a best-effort source (<code>classify_file()</code>/call-stack for server-side; resource tag type for browser-side). Each mode resolves a verdict:</p>
 <pre><code>all        → block = external &amp;&amp; !allowlisted
 blocklist  → block = external &amp;&amp; matches block-list (exact free; wildcard Pro)
 privacy    → block = external &amp;&amp; !allowlisted &amp;&amp; matches privacy host list (host + subdomains)</code></pre>
 <p>The verdict is passed through the <code>reqlock_should_block_host</code> filter, so Pro modules or custom code can override or add blocks (for example slow-host auto-blocking). Every layer calls the same gate: HTTP, scripts, styles, hints, iframes, images and inline analytics.</p>
 
-<h2>5. Privacy preset host matching</h2>
+<h2 id="5-privacy-preset-host-matching">5. Privacy preset host matching</h2>
 <p>The privacy list is a curated array of base hostnames. Matching treats each entry as the domain itself plus all subdomains: <code>google-analytics.com</code> matches <code>www.google-analytics.com</code> and <code>ssl.google-analytics.com</code>, while unrelated domains like <code>api.openai.com</code> do not match. The list is filterable through <code>reqlock_privacy_hosts</code>. The one-click button switches into privacy mode and enables every blocking layer; the preserve-functional promise comes from the list only containing trackers/analytics/ad networks and third-party font hosts, not generic API or service domains.</p>
 
-<h2>6. Browser-side sanitizing and output buffering</h2>
+<h2 id="6-browser-side-sanitizing-and-output-buffering">6. Browser-side sanitizing and output buffering</h2>
 <p>On <code>template_redirect</code> at priority <code>-9999</code>, ReqLock starts an output buffer when blocking is active and at least one HTML layer is on, or when an add-on has registered an HTML transform. That very early priority makes it the outermost buffer, so it also captures full-page-cache output. AJAX, REST, feeds and JSON requests are skipped.</p>
 <ul>
   <li><strong>Dequeueing:</strong> on <code>wp_enqueue_scripts</code> and <code>wp_footer</code>, external registered scripts/styles are dequeued and deregistered before printing.</li>
@@ -156,10 +156,10 @@ privacy    → block = external &amp;&amp; !allowlisted &amp;&amp; matches priva
   <li><strong>Extensibility:</strong> <code>reqlock_prefilter_html</code> lets add-ons rewrite URLs before blocking (Pro localize), and <code>reqlock_filter_html</code> transforms final HTML even when the firewall is off (Pro lazy-load).</li>
 </ul>
 
-<h2>7. Logging and admin experience</h2>
+<h2 id="7-logging-and-admin-experience">7. Logging and admin experience</h2>
 <p>New hosts are recorded once per request at shutdown (no per-request write unless new). The settings save handler validates the nonce/capability, enforces block-list policy, saves options, flushes page caches, and reloads settings immediately. The wp-config conflict scanner checks constants and drop-ins with explicit disarm/re-arm actions.</p>
 
-<h2>8. Offline &amp; performance properties</h2>
+<h2 id="8-offline-performance-properties">8. Offline &amp; performance properties</h2>
 <ul>
   <li>No external requests are made by the settings page itself — assets and translations are bundled locally.</li>
   <li>Blocked calls fail in PHP without network I/O; allowed calls get bounded by the timeout cap.</li>

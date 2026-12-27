@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <p>ReqLock Pro is a separate premium add-on plugin (<code>reqlock-pro</code>) that requires the free ReqLock plugin (1.1.0 or later) and extends it through the public hooks. It turns ReqLock from a kill-switch into an everyday egress manager. Premium code never ships in the WordPress.org free plugin.</p>
 <p><strong>Get ReqLock Pro:</strong> annual plans — Solo ($49, 1 site), Team ($99, 5 sites), Business ($179, 100 sites), Agency ($299, unlimited sites) — are available at <a href="https://my.rackset.com/app/">my.rackset.com/app/</a>. Your license key is issued automatically after payment and activates under Settings → ReqLock → License.</p>
 
-<h2>Installation &amp; activation</h2>
+<h2 id="installation-activation">Installation &amp; activation</h2>
 <ol>
   <li>Install and activate the free <strong>ReqLock</strong> plugin first.</li>
   <li>Install and activate <strong>ReqLock Pro</strong>; it waits on <code>plugins_loaded</code> priority 20 after ReqLock registers.</li>
@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
   <li>Open ReqLock settings; Pro renders its cards in the add-on panel and replaces free upsell cards. Add your license key under License.</li>
 </ol>
 
-<h2>Localize external assets (flagship)</h2>
+<h2 id="localize-external-assets-flagship">Localize external assets (flagship)</h2>
 <p><strong>What it provides:</strong> downloads remote CSS/JS/images/fonts and serves them from your own site — faster pages, GDPR-friendly self-hosted Google Fonts, and assets that keep rendering when the internet is cut (fixes the page instead of only blocking it).</p>
 <p><strong>Settings / defaults:</strong></p>
 <ul>
@@ -148,12 +148,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </ul>
 <p><strong>How it works:</strong> it hooks <code>reqlock_prefilter_html</code> and <code>wp_enqueue_scripts</code>, rewrites external asset URLs to local cache paths, and queues unknown URLs. A cron tick downloads queued assets into <code>uploads/reqlock-cache/</code>; CSS bodies are parsed to rewrite nested <code>url()</code> font/image references to local copies. While the firewall is active, cached copies satisfy the page and the original host is not contacted. Its own outbound fetches bypass the normal block verdict so localization works before the cache is populated.</p>
 
-<h2>Lazy-load embeds &amp; images</h2>
+<h2 id="lazy-load-embeds-images">Lazy-load embeds &amp; images</h2>
 <p><strong>What it provides:</strong> big Core Web Vitals and privacy wins — heavy third-party iframes (YouTube, Maps, etc.) load only after a visitor clicks, and external images get native <code>loading="lazy"</code>.</p>
 <p><strong>Settings / defaults:</strong> <code>lazyload_iframes</code> (on) and <code>lazyload_images</code> (on).</p>
 <p><strong>How it works:</strong> hooks <code>reqlock_filter_html</code> at priority 20 even when the firewall master switch is off. Iframes become a lightweight click-to-load facade with the original URL stored in a data attribute; a small inline script swaps in the real iframe on click. Images get the native lazy attribute.</p>
 
-<h2>Auto-detect &amp; block slow hosts</h2>
+<h2 id="auto-detect-block-slow-hosts">Auto-detect &amp; block slow hosts</h2>
 <p><strong>What it provides:</strong> visibility into slow external calls, latency history across requests, source attribution (plugin/theme/core or enqueued handle), and optional automatic blocking of consistently slow hosts.</p>
 <p><strong>Settings / defaults:</strong></p>
 <ul>
@@ -162,11 +162,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </ul>
 <p><strong>How it works:</strong> marks request start in <code>http_request_args</code> and elapsed time in <code>http_api_debug</code>; batches per-host samples and persists once on <code>shutdown</code>. Source attribution uses the enqueue registry and call-stack classification. When auto-block is enabled, <code>maybe_block()</code> hooks <code>reqlock_should_block_host</code> and blocks hosts whose average latency exceeds the threshold after enough samples. Locking/blocking pauses logging so measured data isn't distorted.</p>
 
-<h2>Unlimited + wildcard block-list</h2>
+<h2 id="unlimited-wildcard-block-list">Unlimited + wildcard block-list</h2>
 <p><strong>What it provides:</strong> removes the free 2-host limit on Block-list entries and enables <code>*.example.com</code> wildcard patterns that match the apex and all subdomains.</p>
 <p><strong>How it works:</strong> filters <code>reqlock_blocklist_limit</code> (returns 0 = unlimited) and <code>reqlock_blocklist_wildcards</code> (returns true); the free plugin's matcher then preserves wildcards and applies subdomain matching.</p>
 
-<h2>Privacy preset &amp; curated tracker list</h2>
+<h2 id="privacy-preset-curated-tracker-list">Privacy preset &amp; curated tracker list</h2>
 <p><strong>What it provides:</strong> supercharges the free one-click Privacy preset with a much larger categorized list of trackers, analytics, ad networks, social pixels, session-replay tools and third-party fonts — plus daily curated-list updates while your license is active.</p>
 <p><strong>Settings / defaults:</strong></p>
 <ul>
@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </ul>
 <p><strong>How it works:</strong> the module filters <code>reqlock_privacy_hosts</code> to merge the bundled + cached feed hosts and subtract any disabled categories. A daily WP-Cron event fetches <code>https://reqlock.com/trackers.json</code> (filterable via <code>reqlock_pro_privacy_feed_url</code>), validates/sanitizes the host list and stores it in <code>reqlock_pro_privacy_feed</code>. Feed refreshes are license-gated — an inactive license keeps using the bundled/last-cached list but stops receiving updates. The free <strong>Enable privacy preset</strong> button automatically uses the expanded list; the Pro card also has a <strong>Refresh curated list now</strong> button. Hosts match the apex and all subdomains; the Allow-list still wins.</p>
 
-<h2>Stats dashboard &amp; alerts</h2>
+<h2 id="stats-dashboard-alerts">Stats dashboard &amp; alerts</h2>
 <p><strong>What it provides:</strong> visibility into outbound activity — blocked and allowed calls, estimated HTTP wait avoided, top blocked hosts, slowest hosts, error counts and recent alerts — plus email/webhook/Slack notifications when a host goes slow or fails.</p>
 <p><strong>Settings / defaults:</strong></p>
 <ul>
@@ -186,15 +186,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </ul>
 <p><strong>How it works:</strong> hooks the central <code>reqlock_should_block_host</code> filter to count blocked decisions and estimate wait avoided for blocked HTTP calls (using the configured timeout cap, default 5s). It times allowed external requests via <code>http_request_args</code>/<code>http_api_debug</code>, recording per-host counts, latency and failures. Counters are batched in memory and written once on <code>shutdown</code> to <code>reqlock_pro_stats</code>; daily history is pruned by retention. Slow-host alerts evaluate touched hosts against the Slow hosts threshold/min-samples (and the shared latency store); error alerts fire on <code>WP_Error</code>/timeouts/HTTP 5xx. Alerts are deduplicated by a per-host cooldown, logged in <code>reqlock_pro_alert_log</code>, delivered via <code>wp_mail</code> and/or webhook (with ReqLock's firewall bypassed for the webhook POST), and shown in the dashboard. <strong>Reset stats &amp; alert log</strong> clears the counters from the card.</p>
 
-<h2>Optimizer vs Firewall layers</h2>
+<h2 id="optimizer-vs-firewall-layers">Optimizer vs Firewall layers</h2>
 <p><strong>What it provides:</strong> performance/privacy optimizations that work even when the master firewall switch is off, with activity reporting that makes clear what is running.</p>
 <p><strong>How it works:</strong> modules report activity through <code>reqlock_addon_active</code>, causing the admin bar to show the blue “optimizing” state when the firewall is off. Optimizers are enabled by default and hook the HTML filters; all upsells disappear when Pro is active.</p>
 
-<h2>License (Keyward)</h2>
+<h2 id="license-keyward">License (Keyward)</h2>
 <p><strong>What it provides:</strong> validates your Pro license key against Rackset's Keyward licensing service and keeps working offline for a grace period if the service is briefly unreachable.</p>
 <p><strong>How it works:</strong> embeds the Keyward client SDK (protocol v2), stores a signed local-key cache in <code>uploads/reqlock-pro-license</code> namespaced by protocol version, and runs a scheduled revalidation cron. Errors/timeouts fail open — the plugin keeps working; an inactive license pauses updates and premium data instead of breaking the site. A notice tells admins when the license is inactive; the License card lets you save &amp; verify or remove the key.</p>
 
-<h2>Pro roadmap</h2>
+<h2 id="pro-roadmap">Pro roadmap</h2>
 <ul>
   <li>Per-host action rules in the detected-hosts panel (Block · Localize · Allow · Monitor).</li>
   <li>Settings import/export/profiles, priority support, WP update-delivery bridge tied to license.</li>

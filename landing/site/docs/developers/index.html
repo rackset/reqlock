@@ -129,8 +129,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     
 <p>ReqLock exposes a small stable API so companion plugins or site code can extend behavior without forking. All hooks use the <code>reqlock_</code> prefix.</p>
 
-<h2>Filters</h2>
-<h3><code>reqlock_should_block_host</code></h3>
+<h2 id="filters">Filters</h2>
+<h3 id="reqlock-should-block-host"><code>reqlock_should_block_host</code></h3>
 <p>The central block decision, called by every layer.</p>
 <pre><code>add_filter( 'reqlock_should_block_host', function ( $block, $host, $context, $reqlock ) {
     // $block   bool    ReqLock's verdict from active mode + allow/block/privacy lists
@@ -140,25 +140,25 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     return $block;
 }, 10, 4 );</code></pre>
 
-<h3><code>reqlock_privacy_hosts</code></h3>
+<h3 id="reqlock-privacy-hosts"><code>reqlock_privacy_hosts</code></h3>
 <p>Extend or customize the hosts blocked by the one-click Privacy preset. Entries match the host and all subdomains; the user's Allow-list still wins.</p>
 <pre><code>add_filter( 'reqlock_privacy_hosts', function ( $hosts ) {
     $hosts[] = 'analytics.example.net';
     return $hosts;
 } );</code></pre>
 
-<h3><code>reqlock_modes</code></h3>
+<h3 id="reqlock-modes"><code>reqlock_modes</code></h3>
 <p>Register additional blocking modes. Core ships <code>all</code>, <code>blocklist</code> and <code>privacy</code>.</p>
 <pre><code>add_filter( 'reqlock_modes', function ( $modes ) {
     $modes['auto'] = __( 'Auto-block slow hosts', 'your-textdomain' );
     return $modes;
 } );</code></pre>
 
-<h3><code>reqlock_blocklist_limit</code> / <code>reqlock_blocklist_wildcards</code></h3>
+<h3 id="reqlock-blocklist-limit-reqlock-blocklist-wildcards"><code>reqlock_blocklist_limit</code> / <code>reqlock_blocklist_wildcards</code></h3>
 <pre><code>add_filter( 'reqlock_blocklist_limit', function () { return 0; } ); // unlimited
 add_filter( 'reqlock_blocklist_wildcards', '__return_true' );       // allow *.example.com</code></pre>
 
-<h3><code>reqlock_filter_html</code> / <code>reqlock_prefilter_html</code></h3>
+<h3 id="reqlock-filter-html-reqlock-prefilter-html"><code>reqlock_filter_html</code> / <code>reqlock_prefilter_html</code></h3>
 <p>Transform final HTML (fires even when the master switch is off, so optimizers work), or rewrite URLs before blocking transforms run. Registering either starts ReqLock's output buffer.</p>
 <pre><code>add_filter( 'reqlock_prefilter_html', function ( $html, $reqlock ) {
     return $html; // rewrite external -> local BEFORE blocking
@@ -168,11 +168,11 @@ add_filter( 'reqlock_filter_html', function ( $html, $reqlock ) {
     return $html; // transform the fully rendered page
 }, 10, 2 );</code></pre>
 
-<h3><code>reqlock_addon_active</code></h3>
+<h3 id="reqlock-addon-active"><code>reqlock_addon_active</code></h3>
 <p>Tell ReqLock an add-on optimizer is active while the firewall is off, so the admin-bar indicator shows the blue “optimizing” state.</p>
 <pre><code>add_filter( 'reqlock_addon_active', '__return_true' );</code></pre>
 
-<h2>Actions</h2>
+<h2 id="actions">Actions</h2>
 <ul>
   <li><code>reqlock_host_seen( $host )</code> — fires the first time an external host is seen in a request (once per host/request).</li>
   <li><code>reqlock_handle_save( $reqlock )</code> — fires on a verified ReqLock settings save before core options are written; persist add-on fields here.</li>
@@ -180,7 +180,7 @@ add_filter( 'reqlock_filter_html', function ( $html, $reqlock ) {
   <li><code>reqlock_flushed_caches</code> — fires after ReqLock flushes page/object caches on settings change.</li>
 </ul>
 
-<h2>Public methods</h2>
+<h2 id="public-methods">Public methods</h2>
 <p>Access the instance with <code>ReqLock::instance()</code>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Method</th><th>Returns / purpose</th></tr></thead>

@@ -4,7 +4,7 @@ Tags: firewall, privacy, performance, google fonts, gdpr
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ Standalone scripts that use raw `curl`/`file_get_contents` outside WordPress are
 
 == Changelog ==
 
+= 1.1.1 =
+* Improved: Allow-list and Block-list hints now use `.ae` and `.de` example domains.
+* Improved: every setting section/toggle has a `?` documentation link to the matching item in the ReqLock configuration reference.
+
 = 1.1.0 =
 * New: **Block-list mode** — block specific external hosts while the rest of the site stays online (free: up to 2 hosts).
 * New: **One-click privacy preset** — blocks curated trackers, analytics and third-party font hosts while leaving functional external calls intact (allow-list exceptions supported; extendable via `reqlock_privacy_hosts`).
@@ -166,6 +170,9 @@ Standalone scripts that use raw `curl`/`file_get_contents` outside WordPress are
 * Translations: English, 日本語 (Japanese), 简体中文 (Simplified Chinese), Español, Deutsch, Français, فارسی (Persian).
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Refreshes setting hints and adds direct documentation help links. No settings change required.
 
 = 1.1.0 =
 Adds Block-list mode, one-click Privacy preset (blocks trackers, analytics & external fonts while keeping functional calls), an external request timeout cap, and a developer hook API. No settings change required.

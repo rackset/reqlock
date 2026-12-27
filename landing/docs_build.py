@@ -3,6 +3,8 @@
 Self-contained static HTML (no external requests), matching the landing site's
 visual language. Called from build.py after the localized landing pages render.
 """
+import html as html_lib
+import re
 from pathlib import Path
 
 BASE = "https://reqlock.com/"
@@ -268,19 +270,19 @@ CONFIGURATION = """
 <div class="table-wrap"><table>
 <thead><tr><th>Option</th><th>Default</th><th>What it removes / replaces</th><th>How it works</th></tr></thead>
 <tbody>
-<tr><td><code>block_scripts</code></td><td>1</td><td>External <code>&lt;script src&gt;</code> tags</td><td>Dequeues/deregisters external WP scripts and replaces external script tags in HTML with a traceable comment.</td></tr>
-<tr><td><code>block_styles</code></td><td>1</td><td>External stylesheets (e.g. Google Fonts CSS)</td><td>Dequeues/deregisters external styles and removes external <code>&lt;link rel=stylesheet&gt;</code> tags; canonical/alternate/icon links are left alone.</td></tr>
-<tr><td><code>block_preconnect</code></td><td>1</td><td>External resource hints</td><td>Removes <code>preconnect</code>, <code>dns-prefetch</code>, <code>prefetch</code>, <code>preload</code> and <code>prerender</code> links to blocked hosts.</td></tr>
-<tr><td><code>block_iframes</code></td><td>1</td><td>External iframes</td><td>Replaces blocked iframe elements with a styled local placeholder and comment (no browser request).</td></tr>
-<tr><td><code>block_inline_analytics</code></td><td>1</td><td>Inline analytics/pixel snippets</td><td>Matches known signatures (GA/GTM, Clarity, Meta Pixel, Hotjar, Yandex, TikTok, Pinterest, LinkedIn, X, Snap, Segment, Plausible, Ahrefs, etc.) and removes those inline script blocks.</td></tr>
-<tr><td><code>block_images</code></td><td>0</td><td>External <code>&lt;img src&gt;</code></td><td>Replaces blocked external images with a transparent 1×1 GIF data URI. The privacy preset turns this on (only privacy-listed hosts match in that mode).</td></tr>
+<tr id="block-scripts"><td><code>block_scripts</code></td><td>1</td><td>External <code>&lt;script src&gt;</code> tags</td><td>Dequeues/deregisters external WP scripts and replaces external script tags in HTML with a traceable comment.</td></tr>
+<tr id="block-styles"><td><code>block_styles</code></td><td>1</td><td>External stylesheets (e.g. Google Fonts CSS)</td><td>Dequeues/deregisters external styles and removes external <code>&lt;link rel=stylesheet&gt;</code> tags; canonical/alternate/icon links are left alone.</td></tr>
+<tr id="block-preconnect"><td><code>block_preconnect</code></td><td>1</td><td>External resource hints</td><td>Removes <code>preconnect</code>, <code>dns-prefetch</code>, <code>prefetch</code>, <code>preload</code> and <code>prerender</code> links to blocked hosts.</td></tr>
+<tr id="block-iframes"><td><code>block_iframes</code></td><td>1</td><td>External iframes</td><td>Replaces blocked iframe elements with a styled local placeholder and comment (no browser request).</td></tr>
+<tr id="block-inline-analytics"><td><code>block_inline_analytics</code></td><td>1</td><td>Inline analytics/pixel snippets</td><td>Matches known signatures (GA/GTM, Clarity, Meta Pixel, Hotjar, Yandex, TikTok, Pinterest, LinkedIn, X, Snap, Segment, Plausible, Ahrefs, etc.) and removes those inline script blocks.</td></tr>
+<tr id="block-images"><td><code>block_images</code></td><td>0</td><td>External <code>&lt;img src&gt;</code></td><td>Replaces blocked external images with a transparent 1×1 GIF data URI. The privacy preset turns this on (only privacy-listed hosts match in that mode).</td></tr>
 </tbody></table></div>
 <p><strong>What these provide:</strong> no external browser requests for blocked resources, faster rendering and privacy protection, while preserving internal assets and allowed hosts.</p>
 
 <h2>Scope &amp; logging</h2>
 <ul>
-  <li><strong>Also sanitize wp-admin</strong> (<code>apply_in_admin</code>, default <code>0</code>): extends browser-side HTML sanitization to wp-admin pages. Off by default to avoid disrupting admin tools; server-side blocking still applies everywhere.</li>
-  <li><strong>Log detected hosts</strong> (<code>logging</code>, default <code>1</code>): stores newly seen external hosts in the <code>reqlock_seen_hosts</code> option with first-seen time and best-effort source attribution. Writes happen once per request only when a new host appears. The panel shows Host, Source (plugin/theme/WordPress core/front-end context) and First seen; use <strong>Clear list</strong> to reset. <strong>What it provides:</strong> an audit of every external host your site talks to, making allow-list and block-list decisions easy.</li>
+  <li id="apply-in-admin"><strong>Also sanitize wp-admin</strong> (<code>apply_in_admin</code>, default <code>0</code>): extends browser-side HTML sanitization to wp-admin pages. Off by default to avoid disrupting admin tools; server-side blocking still applies everywhere.</li>
+  <li id="logging"><strong>Log detected hosts</strong> (<code>logging</code>, default <code>1</code>): stores newly seen external hosts in the <code>reqlock_seen_hosts</code> option with first-seen time and best-effort source attribution. Writes happen once per request only when a new host appears. The panel shows Host, Source (plugin/theme/WordPress core/front-end context) and First seen; use <strong>Clear list</strong> to reset. <strong>What it provides:</strong> an audit of every external host your site talks to, making allow-list and block-list decisions easy.</li>
 </ul>
 
 <h2>Allow-list</h2>
@@ -592,6 +594,29 @@ CONTENT = {
 }
 
 
+def _slugify_heading(inner):
+    text = html_lib.unescape(re.sub(r"<[^>]+>", "", inner)).strip().lower()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def add_heading_ids(content):
+    seen = {}
+    def repl(m):
+        tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+        if re.search(r"\bid\s*=", attrs):
+            return m.group(0)
+        slug = _slugify_heading(inner)
+        if not slug:
+            return m.group(0)
+        if slug in seen:
+            seen[slug] += 1
+            slug = "%s-%d" % (slug, seen[slug])
+        else:
+            seen[slug] = 0
+        return '<%s%s id="%s">%s</%s>' % (tag, attrs, slug, inner, tag)
+    return re.sub(r"<(h[23])([^>]*)>(.*?)</\1>", repl, content, flags=re.S | re.I)
+
+
 def build(site_dir):
     paths = []
     for slug, (h1, lead, content) in CONTENT.items():
@@ -606,7 +631,7 @@ def build(site_dir):
                 .replace("{{H1}}", h1)
                 .replace("{{LEAD}}", lead)
                 .replace("{{SIDEBAR}}", sidebar(slug))
-                .replace("{{CONTENT}}", content))
+                .replace("{{CONTENT}}", add_heading_ids(content)))
         out = Path(site_dir) / "docs" / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(html, encoding="utf-8")

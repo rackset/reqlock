@@ -478,3 +478,7 @@ msgstr ""
 #: reqlock.php:1398
 msgid "Website:"
 msgstr ""
+
+#: reqlock.php
+msgid "Documentation: %s"
+msgstr ""

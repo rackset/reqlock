@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 
 <div class="callout"><strong>New in ReqLock 1.1:</strong> one-click Privacy preset (blocks curated trackers, analytics and external fonts while leaving functional calls intact), a configurable per-request timeout cap for allowed external calls, Block-list mode, and a developer hook API. <a href="/docs/configuration/">Configuration reference →</a></div>
 
-<h2>Quick start</h2>
+<h2 id="quick-start">Quick start</h2>
 <ol>
   <li><strong>Install &amp; activate</strong> ReqLock from WordPress.org or upload the <code>reqlock</code> folder to <code>wp-content/plugins/</code>.</li>
   <li>Open <strong>ReqLock</strong> in the WordPress admin menu (the padlock icon).</li>
@@ -139,18 +139,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
   <li>Optionally tune <strong>Server-side</strong>, <strong>Browser-side</strong>, the <strong>timeout cap</strong>, and your <strong>allow-list</strong>, then save.</li>
 </ol>
 
-<h2>Documentation map</h2>
+<h2 id="documentation-map">Documentation map</h2>
 <div class="cards">
-  <div class="card"><h3><a href="/docs/configuration/">Configuration reference</a></h3><p>Every switch, mode, list and numeric field on the ReqLock settings screen — what it does, how it works and what it provides.</p></div>
-  <div class="card"><h3><a href="/docs/how-it-works/">How it works</a></h3><p>The request lifecycle: server-side interception, HTML output buffering, the central block decision, the privacy preset matcher and the timeout cap.</p></div>
-  <div class="card"><h3><a href="/docs/features/">Features overview</a></h3><p>What Free and Pro provide, how each feature behaves, and what is planned next.</p></div>
-  <div class="card"><h3><a href="/docs/pro/">ReqLock Pro guide</a></h3><p>Localize assets, lazy-load embeds/images, slow-host auto-block, unlimited + wildcard block-list, optimizer layer and Keyward licensing.</p></div>
-  <div class="card"><h3><a href="/docs/developers/">Developer hooks</a></h3><p>Filters, actions and public methods for extending ReqLock, adding modes or customizing the privacy host list.</p></div>
-  <div class="card"><h3><a href="/docs/troubleshooting/">Troubleshooting &amp; FAQ</a></h3><p>Common fixes: allow-listing a host, cache flushing, timeout values, privacy preset exceptions, fonts and offline setups.</p></div>
+  <div class="card"><h3 id="configuration-reference"><a href="/docs/configuration/">Configuration reference</a></h3><p>Every switch, mode, list and numeric field on the ReqLock settings screen — what it does, how it works and what it provides.</p></div>
+  <div class="card"><h3 id="how-it-works"><a href="/docs/how-it-works/">How it works</a></h3><p>The request lifecycle: server-side interception, HTML output buffering, the central block decision, the privacy preset matcher and the timeout cap.</p></div>
+  <div class="card"><h3 id="features-overview"><a href="/docs/features/">Features overview</a></h3><p>What Free and Pro provide, how each feature behaves, and what is planned next.</p></div>
+  <div class="card"><h3 id="reqlock-pro-guide"><a href="/docs/pro/">ReqLock Pro guide</a></h3><p>Localize assets, lazy-load embeds/images, slow-host auto-block, unlimited + wildcard block-list, optimizer layer and Keyward licensing.</p></div>
+  <div class="card"><h3 id="developer-hooks"><a href="/docs/developers/">Developer hooks</a></h3><p>Filters, actions and public methods for extending ReqLock, adding modes or customizing the privacy host list.</p></div>
+  <div class="card"><h3 id="troubleshooting-faq"><a href="/docs/troubleshooting/">Troubleshooting &amp; FAQ</a></h3><p>Common fixes: allow-listing a host, cache flushing, timeout values, privacy preset exceptions, fonts and offline setups.</p></div>
 </div>
 
-<h2>Core concepts</h2>
-<h3>Modes</h3>
+<h2 id="core-concepts">Core concepts</h2>
+<h3 id="modes">Modes</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Mode</th><th>What gets blocked</th><th>Best for</th></tr></thead>
 <tbody>
@@ -159,10 +159,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <tr><td><strong>Privacy preset</strong> (<code>privacy</code>)</td><td>Curated tracker, analytics, ad-network and third-party font hosts only; other external calls are allowed.</td><td>Everyday privacy without breaking payments, maps, APIs or embeds.</td></tr>
 </tbody></table></div>
 
-<h3>The single decision gate</h3>
+<h3 id="the-single-decision-gate">The single decision gate</h3>
 <p>Every blocking layer — server-side WP HTTP API, external scripts, styles, resource hints, iframes, images and inline analytics — asks the same question: <code>should_block_host()</code> / <code>should_block_url()</code>. That makes behavior consistent across the page, and gives add-ons a single filter (<code>reqlock_should_block_host</code>) to influence every layer.</p>
 
-<h3>What you get</h3>
+<h3 id="what-you-get">What you get</h3>
 <ul>
   <li><strong>Resilience:</strong> pages keep rendering when external services are cut or slow.</li>
   <li><strong>Performance:</strong> dead requests fail instantly; allowed slow requests are capped by the timeout setting.</li>

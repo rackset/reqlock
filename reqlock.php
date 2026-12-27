@@ -3,7 +3,7 @@
  * Plugin Name:       ReqLock – Block External Requests & Outbound Firewall
  * Plugin URI:        https://reqlock.com/
  * Description:        An outbound (egress) firewall for WordPress: control every external call the site makes — server-side (WP HTTP API: analytics, wordpress.org, OpenAI/Gemini, etc.) and browser-side (external scripts, styles, fonts, iframes, analytics). Three uses in one switch — resilience (keep the site up when the internet is cut or restricted), performance (slow/dead third-party calls fail instantly instead of stalling front-end and admin page loads), and privacy (strip trackers and phone-home requests).
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            Rackset
  * Author URI:        https://rackset.com/
  * License:           GPL-2.0-or-later
@@ -23,7 +23,7 @@ class ReqLock {
 
     const OPT  = 'reqlock_settings';
     const SEEN = 'reqlock_seen_hosts';
-    const VER  = '1.1.0';
+    const VER  = '1.1.1';
 
     /** @var ReqLock */
     private static $instance;
@@ -1174,7 +1174,14 @@ class ReqLock {
         );
     }
 
-    private function toggle($key, $label, $desc) {
+    private function help_link($anchor, $label = '') {
+        $url = 'https://reqlock.com/docs/configuration/#' . ltrim((string) $anchor, '#');
+        $doc_label = $label !== '' ? $label : $anchor;
+        $title = sprintf(__('Documentation: %s', 'reqlock'), $doc_label);
+        return '<a class="rql-help-btn" href="' . esc_url($url) . '" target="_blank" rel="noopener" title="' . esc_attr($title) . '" aria-label="' . esc_attr($title) . '">?</a>';
+    }
+
+    private function toggle($key, $label, $desc, $anchor = '') {
         $on = !empty($this->opts[$key]);
         ?>
         <label class="rql-row">
@@ -1183,7 +1190,7 @@ class ReqLock {
                 <span class="rql-slider"></span>
             </span>
             <span class="rql-text">
-                <strong><?php echo esc_html($label); ?></strong>
+                <strong><?php echo esc_html($label); ?><?php if ($anchor !== '') { echo ' ' . $this->help_link($anchor, $label); } ?></strong>
                 <em><?php echo esc_html($desc); ?></em>
             </span>
         </label>
@@ -1214,11 +1221,12 @@ class ReqLock {
                 <div class="rql-card rql-master">
                     <?php $this->toggle('master_enabled',
                         __('Master switch — Block external requests', 'reqlock'),
-                        __('When ON, blocking is applied per the options below.', 'reqlock')); ?>
+                        __('When ON, blocking is applied per the options below.', 'reqlock'),
+                        'master-switch-block-external-requests'); ?>
                 </div>
 
                 <div class="rql-card rql-mode">
-                    <h2><?php echo esc_html__('Mode', 'reqlock'); ?></h2>
+                    <h2><?php echo esc_html__('Mode', 'reqlock'); ?> <?php echo $this->help_link('mode', __('Mode', 'reqlock')); ?></h2>
                     <?php $cur_mode = $this->mode(); ?>
                     <?php foreach ($this->modes() as $mkey => $mlabel) : ?>
                         <label class="rql-row">
@@ -1234,7 +1242,7 @@ class ReqLock {
                             __('One click enables the privacy preset: blocks %d curated tracker, analytics, ad and third-party font hosts; your allow-list is honoured and other external calls stay allowed.', 'reqlock'),
                             count($this->privacy_hosts())
                         ));
-                        ?>
+                        ?> <?php echo $this->help_link('one-click-privacy-preset', __('One-click Privacy preset', 'reqlock')); ?>
                     </p>
                     <p style="margin:8px 0 0;">
                         <button type="submit" name="reqlock_apply_privacy" value="1" class="button button-secondary">🛡️ <?php echo esc_html__('Enable privacy preset', 'reqlock'); ?></button>
@@ -1243,12 +1251,13 @@ class ReqLock {
 
                 <div class="rql-grid">
                     <div class="rql-card">
-                        <h2><?php echo esc_html(__('Server-side', 'reqlock')); ?></h2>
+                        <h2><?php echo esc_html(__('Server-side', 'reqlock')); ?> <?php echo $this->help_link('server-side', __('Server-side', 'reqlock')); ?></h2>
                         <?php $this->toggle('block_http_api',
                             __('Block outbound WP HTTP API', 'reqlock'),
-                            __('Updates, wordpress.org, OpenAI/Gemini, any wp_remote_*. Fails instantly instead of timing out.', 'reqlock')); ?>
+                            __('Updates, wordpress.org, OpenAI/Gemini, any wp_remote_*. Fails instantly instead of timing out.', 'reqlock'),
+                            'block-outbound-wp-http-api'); ?>
                         <p style="margin:10px 0 0;">
-                            <label for="rql-timeout-cap"><strong><?php echo esc_html__('External request timeout cap (seconds)', 'reqlock'); ?></strong></label><br>
+                            <label for="rql-timeout-cap"><strong><?php echo esc_html__('External request timeout cap (seconds)', 'reqlock'); ?></strong> <?php echo $this->help_link('external-request-timeout-cap-seconds', __('External request timeout cap (seconds)', 'reqlock')); ?></label><br>
                             <input type="number" id="rql-timeout-cap" name="reqlock[timeout_cap]" min="0" max="60" step="0.5" value="<?php echo esc_attr((string) (float) $this->opt('timeout_cap')); ?>" class="small-text">
                             <span class="rql-help"><?php echo esc_html__('0 = disabled', 'reqlock'); ?></span>
                         </p>
@@ -1256,32 +1265,32 @@ class ReqLock {
                     </div>
 
                     <div class="rql-card">
-                        <h2><?php echo esc_html(__('Browser-side', 'reqlock')); ?></h2>
-                        <?php $this->toggle('block_scripts', __('External <script src>', 'reqlock'), __('Removes external JavaScript files.', 'reqlock')); ?>
-                        <?php $this->toggle('block_styles', __('External stylesheets', 'reqlock'), __('Removes external stylesheets (e.g. Google Fonts).', 'reqlock')); ?>
-                        <?php $this->toggle('block_preconnect', __('External resource hints', 'reqlock'), __('Removes preconnect / dns-prefetch / preload / prefetch to external hosts.', 'reqlock')); ?>
-                        <?php $this->toggle('block_iframes', __('External iframes', 'reqlock'), __('Replaces external iframes with a local placeholder.', 'reqlock')); ?>
-                        <?php $this->toggle('block_inline_analytics', __('Inline analytics', 'reqlock'), __('Removes inline GA/GTM/Clarity/Ahrefs/Pixel snippets.', 'reqlock')); ?>
-                        <?php $this->toggle('block_images', __('External images', 'reqlock'), __('Replaces external images with a transparent placeholder. (off by default)', 'reqlock')); ?>
+                        <h2><?php echo esc_html(__('Browser-side', 'reqlock')); ?> <?php echo $this->help_link('browser-side-options', __('Browser-side', 'reqlock')); ?></h2>
+                        <?php $this->toggle('block_scripts', __('External <script src>', 'reqlock'), __('Removes external JavaScript files.', 'reqlock'), 'block-scripts'); ?>
+                        <?php $this->toggle('block_styles', __('External stylesheets', 'reqlock'), __('Removes external stylesheets (e.g. Google Fonts).', 'reqlock'), 'block-styles'); ?>
+                        <?php $this->toggle('block_preconnect', __('External resource hints', 'reqlock'), __('Removes preconnect / dns-prefetch / preload / prefetch to external hosts.', 'reqlock'), 'block-preconnect'); ?>
+                        <?php $this->toggle('block_iframes', __('External iframes', 'reqlock'), __('Replaces external iframes with a local placeholder.', 'reqlock'), 'block-iframes'); ?>
+                        <?php $this->toggle('block_inline_analytics', __('Inline analytics', 'reqlock'), __('Removes inline GA/GTM/Clarity/Ahrefs/Pixel snippets.', 'reqlock'), 'block-inline-analytics'); ?>
+                        <?php $this->toggle('block_images', __('External images', 'reqlock'), __('Replaces external images with a transparent placeholder. (off by default)', 'reqlock'), 'block-images'); ?>
                     </div>
 
                     <div class="rql-card">
-                        <h2><?php echo esc_html(__('Scope & logging', 'reqlock')); ?></h2>
-                        <?php $this->toggle('apply_in_admin', __('Also sanitize wp-admin', 'reqlock'), __('Off by default — to avoid disrupting wp-admin.', 'reqlock')); ?>
-                        <?php $this->toggle('logging', __('Log detected hosts', 'reqlock'), __('Keeps a list of detected external hosts.', 'reqlock')); ?>
+                        <h2><?php echo esc_html(__('Scope & logging', 'reqlock')); ?> <?php echo $this->help_link('scope-logging', __('Scope & logging', 'reqlock')); ?></h2>
+                        <?php $this->toggle('apply_in_admin', __('Also sanitize wp-admin', 'reqlock'), __('Off by default — to avoid disrupting wp-admin.', 'reqlock'), 'apply-in-admin'); ?>
+                        <?php $this->toggle('logging', __('Log detected hosts', 'reqlock'), __('Keeps a list of detected external hosts.', 'reqlock'), 'logging'); ?>
                     </div>
                 </div>
 
                 <div class="rql-card">
-                    <h2><?php echo esc_html(__('Allow-list', 'reqlock')); ?></h2>
+                    <h2><?php echo esc_html(__('Allow-list', 'reqlock')); ?> <?php echo $this->help_link('allow-list', __('Allow-list', 'reqlock')); ?></h2>
                     <p class="rql-help"><?php echo esc_html__('Hosts to always allow (one per line or comma-separated). Your own domain and its subdomains are always allowed.', 'reqlock'); ?></p>
-                    <textarea name="reqlock[allowlist]" rows="4" class="large-text code" dir="ltr" placeholder="example.com&#10;cdn.partner.ir"><?php echo esc_textarea($this->opt('allowlist')); ?></textarea>
+                    <textarea name="reqlock[allowlist]" rows="4" class="large-text code" dir="ltr" placeholder="example.com&#10;cdn.partner.ae&#10;cdn.partner.de"><?php echo esc_textarea($this->opt('allowlist')); ?></textarea>
                 </div>
 
                 <div class="rql-card">
-                    <h2><?php echo esc_html(__('Block-list', 'reqlock')); ?></h2>
+                    <h2><?php echo esc_html(__('Block-list', 'reqlock')); ?> <?php echo $this->help_link('block-list', __('Block-list', 'reqlock')); ?></h2>
                     <p class="rql-help"><?php echo esc_html__('Hosts to block when Mode is “Block-list” (one per line or comma-separated). Ignored in “Block all external” mode. Your own domain and its subdomains are never blocked. The free version blocks up to 2 exact hosts.', 'reqlock'); ?></p>
-                    <textarea name="reqlock[blocklist]" rows="4" class="large-text code" dir="ltr" placeholder="slow-cdn.example&#10;tracker.example.net"><?php echo esc_textarea($this->opt('blocklist')); ?></textarea>
+                    <textarea name="reqlock[blocklist]" rows="4" class="large-text code" dir="ltr" placeholder="slow-cdn.example.ae&#10;tracker.example.de"><?php echo esc_textarea($this->opt('blocklist')); ?></textarea>
                     <p class="rql-help"><?php echo wp_kses_post(__('<strong>ReqLock Pro</strong>: unlimited hosts, <code>*.example.com</code> wildcard subdomains, auto-block slow hosts, and localize external fonts/JS/CSS.', 'reqlock')); ?> <a href="https://reqlock.com/#pricing" target="_blank" rel="noopener"><?php echo esc_html__('Learn more', 'reqlock'); ?></a></p>
                 </div>
 
@@ -1291,7 +1300,7 @@ class ReqLock {
             </form>
 
             <div class="rql-card">
-                <h2><?php echo esc_html(__('Detected external hosts', 'reqlock')); ?> <span class="rql-count"><?php echo count($seen); ?></span></h2>
+                <h2><?php echo esc_html(__('Detected external hosts', 'reqlock')); ?> <?php echo $this->help_link('detected-external-hosts-panel', __('Detected external hosts', 'reqlock')); ?> <span class="rql-count"><?php echo count($seen); ?></span></h2>
                 <?php if (empty($seen)) : ?>
                     <p class="rql-help"><?php echo esc_html__('Nothing logged yet. While active, blocked external hosts appear here as visitors load pages — use them to build your allow-list.', 'reqlock'); ?></p>
                 <?php else : ?>
@@ -1322,7 +1331,7 @@ class ReqLock {
             <?php $conflicts = $this->scan_conflicts(); ?>
             <?php if (!empty($conflicts)) : ?>
             <div class="rql-card rql-conflicts">
-                <h2>🔌 <?php echo esc_html__('External HTTP block (wp-config.php)', 'reqlock'); ?></h2>
+                <h2>🔌 <?php echo esc_html__('External HTTP block (wp-config.php)', 'reqlock'); ?> <?php echo $this->help_link('wp-config-php-conflict-control', __('External HTTP block (wp-config.php)', 'reqlock')); ?></h2>
                 <p class="rql-help"><?php echo esc_html__('ReqLock should be the single switch for external blocking. A hardcoded WP_HTTP_BLOCK_EXTERNAL blocks requests even when ReqLock is OFF (breaking plugin/theme installs, updates, and the directory) — disarm it so ReqLock controls blocking. You can re-arm (restore) it at any time.', 'reqlock'); ?></p>
                 <form method="post" action="">
                     <?php wp_nonce_field('reqlock_save_settings'); ?>

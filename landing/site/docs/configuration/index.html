@@ -129,13 +129,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     
 <p>This page documents every configuration option on the <strong>ReqLock</strong> admin screen. Settings are saved together; saving also flushes page/object caches so changes take effect immediately. The plugin is inert until the master switch is enabled.</p>
 
-<h2>Master switch — Block external requests</h2>
+<h2 id="master-switch-block-external-requests">Master switch — Block external requests</h2>
 <p><strong>Option:</strong> <code>master_enabled</code> (default <code>0</code>, off).</p>
 <p><strong>What it does:</strong> turns the ReqLock firewall on or off globally. When off, ReqLock attaches no blocking hooks and removes no HTML; it is safe to leave installed.</p>
 <p><strong>How it works:</strong> the constructor returns early when <code>master_enabled</code> is empty, so the <code>pre_http_request</code> blocker, browser dequeuing/output filtering and the timeout cap are not registered. The admin bar shows a closed green padlock when on, an open blue padlock when off but an optimizer add-on (Pro) is active, and a grey open padlock when idle.</p>
 <p><strong>What it provides:</strong> a single reversible kill-switch for all ReqLock blocking, and a clear admin indicator of the current state.</p>
 
-<h2>Mode</h2>
+<h2 id="mode">Mode</h2>
 <p><strong>Option:</strong> <code>mode</code> — one of <code>all</code> (default), <code>blocklist</code>, or <code>privacy</code>.</p>
 <p><strong>How it works:</strong> <code>should_block_host()</code> normalizes the host (<code>www.</code> stripped, lowercased), checks whether it belongs to your own site/subdomains (always allowed), logs it to the detected-hosts list, and then applies the active mode:</p>
 <ul>
@@ -145,62 +145,62 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 </ul>
 <p><strong>What it provides:</strong> choose between maximum isolation, precise host blocking, or everyday tracker/font privacy. Add-ons can register additional modes with the <code>reqlock_modes</code> filter.</p>
 
-<h2>One-click Privacy preset</h2>
+<h2 id="one-click-privacy-preset">One-click Privacy preset</h2>
 <p><strong>Button:</strong> <em>Enable privacy preset</em> (inside the Mode card).</p>
 <p><strong>What it does:</strong> in one click it enables the master switch, sets mode to <code>privacy</code>, and enables every blocking layer: server-side WP HTTP API, external scripts, stylesheets, resource hints, iframes, inline analytics and external images. Your allow-list, Block-list field, logging and admin scope stay under your control.</p>
 <p><strong>How it works:</strong> the button submits the settings form with a preset flag. The save handler overrides the mode/master/layer values before writing options, then flushes caches. In privacy mode the block decision checks the allow-list first, then checks the host (and its subdomains) against the curated list from <code>privacy_hosts()</code> — currently covering major analytics/tag managers (Google Analytics, Tag Manager, DoubleClick, Clarity, Hotjar, Mixpanel, Segment…), social/ad pixels (Meta, X/Twitter, TikTok, Pinterest, LinkedIn, Snap, Reddit, ad networks), and third-party font hosts (Google Fonts, Typekit, Bunny Fonts, Fast Fonts, cdnfonts…).</p>
 <p><strong>What it provides:</strong> a safe privacy baseline that removes trackers and external fonts without breaking functional calls such as payment gateways, maps, APIs or WordPress updates. Put any host on the Allow-list to exempt it, or extend the preset with the <code>reqlock_privacy_hosts</code> filter.</p>
 
-<h2>Server-side</h2>
-<h3>Block outbound WP HTTP API</h3>
+<h2 id="server-side">Server-side</h2>
+<h3 id="block-outbound-wp-http-api">Block outbound WP HTTP API</h3>
 <p><strong>Option:</strong> <code>block_http_api</code> (default <code>1</code>).</p>
 <p><strong>What it does:</strong> blocks outbound WordPress HTTP API calls (<code>wp_remote_*</code>, Requests) to external hosts before the request leaves the server.</p>
 <p><strong>How it works:</strong> hooks <code>pre_http_request</code> at priority 0; if <code>should_block_url($url, 'http')</code> is true, returns a <code>WP_Error</code> with code <code>reqlock_blocked</code> instead of performing the request. Internal/site requests and allow-listed hosts continue normally. It does not intercept raw <code>curl</code>/<code>file_get_contents</code> in standalone scripts outside WordPress.</p>
 <p><strong>What it provides:</strong> instant failure for dead/slow external APIs, license pings, update checks and analytics, without waiting for timeouts, and prevents server-side data leakage.</p>
 
-<h3>External request timeout cap (seconds)</h3>
+<h3 id="external-request-timeout-cap-seconds">External request timeout cap (seconds)</h3>
 <p><strong>Option:</strong> <code>timeout_cap</code> (default <code>5</code>; range <code>0–60</code>, decimals allowed; <code>0</code> disables).</p>
 <p><strong>What it does:</strong> limits how long an external WP HTTP API request may wait when it is allowed through (for example in Block-list or Privacy preset mode, or an allow-listed host in Block all mode).</p>
 <p><strong>How it works:</strong> while the master switch is on, ReqLock hooks <code>http_request_args</code>. For external hosts only (own-site requests are skipped), it compares the cap with the request's current <code>timeout</code>: if no timeout is set or the existing timeout is larger, it lowers <code>timeout</code> to the cap; an already-shorter timeout is preserved. Requests that ReqLock blocks fail earlier in <code>pre_http_request</code>, so the cap affects only allowed calls.</p>
 <p><strong>What it provides:</strong> bounded latency for slow third-party calls that must stay reachable, preventing 30–60 second hangs from stalling admin or front-end requests. Raise it for slow APIs your site genuinely depends on; set <code>0</code> to disable.</p>
 
-<h2>Browser-side options</h2>
+<h2 id="browser-side-options">Browser-side options</h2>
 <p>Each browser toggle independently controls one layer of the rendered HTML sanitizer and dequeuing. The outer output buffer is registered when the firewall is on and any layer is active.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Option</th><th>Default</th><th>What it removes / replaces</th><th>How it works</th></tr></thead>
 <tbody>
-<tr><td><code>block_scripts</code></td><td>1</td><td>External <code>&lt;script src&gt;</code> tags</td><td>Dequeues/deregisters external WP scripts and replaces external script tags in HTML with a traceable comment.</td></tr>
-<tr><td><code>block_styles</code></td><td>1</td><td>External stylesheets (e.g. Google Fonts CSS)</td><td>Dequeues/deregisters external styles and removes external <code>&lt;link rel=stylesheet&gt;</code> tags; canonical/alternate/icon links are left alone.</td></tr>
-<tr><td><code>block_preconnect</code></td><td>1</td><td>External resource hints</td><td>Removes <code>preconnect</code>, <code>dns-prefetch</code>, <code>prefetch</code>, <code>preload</code> and <code>prerender</code> links to blocked hosts.</td></tr>
-<tr><td><code>block_iframes</code></td><td>1</td><td>External iframes</td><td>Replaces blocked iframe elements with a styled local placeholder and comment (no browser request).</td></tr>
-<tr><td><code>block_inline_analytics</code></td><td>1</td><td>Inline analytics/pixel snippets</td><td>Matches known signatures (GA/GTM, Clarity, Meta Pixel, Hotjar, Yandex, TikTok, Pinterest, LinkedIn, X, Snap, Segment, Plausible, Ahrefs, etc.) and removes those inline script blocks.</td></tr>
-<tr><td><code>block_images</code></td><td>0</td><td>External <code>&lt;img src&gt;</code></td><td>Replaces blocked external images with a transparent 1×1 GIF data URI. The privacy preset turns this on (only privacy-listed hosts match in that mode).</td></tr>
+<tr id="block-scripts"><td><code>block_scripts</code></td><td>1</td><td>External <code>&lt;script src&gt;</code> tags</td><td>Dequeues/deregisters external WP scripts and replaces external script tags in HTML with a traceable comment.</td></tr>
+<tr id="block-styles"><td><code>block_styles</code></td><td>1</td><td>External stylesheets (e.g. Google Fonts CSS)</td><td>Dequeues/deregisters external styles and removes external <code>&lt;link rel=stylesheet&gt;</code> tags; canonical/alternate/icon links are left alone.</td></tr>
+<tr id="block-preconnect"><td><code>block_preconnect</code></td><td>1</td><td>External resource hints</td><td>Removes <code>preconnect</code>, <code>dns-prefetch</code>, <code>prefetch</code>, <code>preload</code> and <code>prerender</code> links to blocked hosts.</td></tr>
+<tr id="block-iframes"><td><code>block_iframes</code></td><td>1</td><td>External iframes</td><td>Replaces blocked iframe elements with a styled local placeholder and comment (no browser request).</td></tr>
+<tr id="block-inline-analytics"><td><code>block_inline_analytics</code></td><td>1</td><td>Inline analytics/pixel snippets</td><td>Matches known signatures (GA/GTM, Clarity, Meta Pixel, Hotjar, Yandex, TikTok, Pinterest, LinkedIn, X, Snap, Segment, Plausible, Ahrefs, etc.) and removes those inline script blocks.</td></tr>
+<tr id="block-images"><td><code>block_images</code></td><td>0</td><td>External <code>&lt;img src&gt;</code></td><td>Replaces blocked external images with a transparent 1×1 GIF data URI. The privacy preset turns this on (only privacy-listed hosts match in that mode).</td></tr>
 </tbody></table></div>
 <p><strong>What these provide:</strong> no external browser requests for blocked resources, faster rendering and privacy protection, while preserving internal assets and allowed hosts.</p>
 
-<h2>Scope &amp; logging</h2>
+<h2 id="scope-logging">Scope &amp; logging</h2>
 <ul>
-  <li><strong>Also sanitize wp-admin</strong> (<code>apply_in_admin</code>, default <code>0</code>): extends browser-side HTML sanitization to wp-admin pages. Off by default to avoid disrupting admin tools; server-side blocking still applies everywhere.</li>
-  <li><strong>Log detected hosts</strong> (<code>logging</code>, default <code>1</code>): stores newly seen external hosts in the <code>reqlock_seen_hosts</code> option with first-seen time and best-effort source attribution. Writes happen once per request only when a new host appears. The panel shows Host, Source (plugin/theme/WordPress core/front-end context) and First seen; use <strong>Clear list</strong> to reset. <strong>What it provides:</strong> an audit of every external host your site talks to, making allow-list and block-list decisions easy.</li>
+  <li id="apply-in-admin"><strong>Also sanitize wp-admin</strong> (<code>apply_in_admin</code>, default <code>0</code>): extends browser-side HTML sanitization to wp-admin pages. Off by default to avoid disrupting admin tools; server-side blocking still applies everywhere.</li>
+  <li id="logging"><strong>Log detected hosts</strong> (<code>logging</code>, default <code>1</code>): stores newly seen external hosts in the <code>reqlock_seen_hosts</code> option with first-seen time and best-effort source attribution. Writes happen once per request only when a new host appears. The panel shows Host, Source (plugin/theme/WordPress core/front-end context) and First seen; use <strong>Clear list</strong> to reset. <strong>What it provides:</strong> an audit of every external host your site talks to, making allow-list and block-list decisions easy.</li>
 </ul>
 
-<h2>Allow-list</h2>
+<h2 id="allow-list">Allow-list</h2>
 <p><strong>Option:</strong> <code>allowlist</code> — newline/comma-separated hosts (bare hostnames or full URLs; <code>www.</code> is normalized).</p>
 <p><strong>How it works:</strong> matches the host and all its subdomains. Used in <strong>Block all external</strong> mode to keep specific services reachable, and in <strong>Privacy preset</strong> mode to exempt a host from the curated privacy list. Ignored in Block-list mode (where everything not listed is allowed). Own domain and subdomains are always allowed regardless.</p>
 <p><strong>What it provides:</strong> surgical exceptions — e.g. allow <code>api.openai.com</code> while blocking the rest of the internet, or allow <code>fonts.googleapis.com</code> if you intentionally use Google Fonts under the privacy preset.</p>
 
-<h2>Block-list</h2>
+<h2 id="block-list">Block-list</h2>
 <p><strong>Option:</strong> <code>blocklist</code> — newline/comma-separated hosts, used when Mode is <strong>Block-list</strong>.</p>
 <p><strong>How it works:</strong> free entries match the <strong>exact host</strong> only, up to <strong>2 hosts</strong>; wildcard entries (<code>*.example.com</code>) and excess hosts are removed on save with a notice. ReqLock Pro raises the limit to unlimited and enables <code>*.example.com</code> matching for the apex and all subdomains via the <code>reqlock_blocklist_limit</code> and <code>reqlock_blocklist_wildcards</code> filters.</p>
 <p><strong>What it provides:</strong> keep the site online and block just the problematic external hosts (for example a slow CDN or a noisy tracker) without cutting everything off.</p>
 
-<h2>Detected external hosts panel</h2>
+<h2 id="detected-external-hosts-panel">Detected external hosts panel</h2>
 <p>Lists seen external hosts with source attribution and first-seen timestamps. It works in every mode, logs every external host seen (including allow-listed ones), and persists across requests. Use it with the Allow-list and Block-list fields to make data-driven decisions.</p>
 
-<h2>wp-config.php conflict control</h2>
+<h2 id="wp-config-php-conflict-control">wp-config.php conflict control</h2>
 <p>ReqLock scans for a hard-coded <code>WP_HTTP_BLOCK_EXTERNAL</code> constant in <code>wp-config.php</code> or drop-in files. If found and writable, <strong>Disarm</strong> comments the line out safely (with an integrity check that only the prefix changed); <strong>Re-arm</strong> restores it. <strong>What it provides:</strong> makes ReqLock the single reversible switch for external blocking instead of an always-on core constant that blocks requests even when ReqLock is off.</p>
 
-<h2>Admin bar indicator &amp; language</h2>
+<h2 id="admin-bar-indicator-language">Admin bar indicator &amp; language</h2>
 <p>A padlock in the WordPress admin bar reflects state: closed green = firewall blocking, open blue = firewall off but an optimizer add-on is active, open grey = idle. Bundled translations cover English, German, Spanish, French, Persian, Japanese and Simplified Chinese; they load locally so they work offline.</p>
 
   </main>

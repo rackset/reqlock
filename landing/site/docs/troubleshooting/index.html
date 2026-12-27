@@ -129,43 +129,43 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     
 <p>Answers to the most common configuration questions and troubleshooting steps.</p>
 
-<div class="faq"><h3>My site broke something after enabling a preset — how do I recover?</h3>
+<div class="faq"><h3 id="my-site-broke-something-after-enabling-a-preset-how-do-i-recover">My site broke something after enabling a preset — how do I recover?</h3>
 <p>Turn the <strong>Master switch</strong> off and save; ReqLock is inert when off. Then investigate using the Detected-hosts panel: add the required host to the <strong>Allow-list</strong>, or switch from Block all mode to Block-list or Privacy preset mode. Saving flushes page caches automatically.</p></div>
 
-<div class="faq"><h3>How do I keep one service working while blocking everything else?</h3>
+<div class="faq"><h3 id="how-do-i-keep-one-service-working-while-blocking-everything-else">How do I keep one service working while blocking everything else?</h3>
 <p>Use <strong>Block all external</strong> mode and add the service's host to the <strong>Allow-list</strong> (hosts and subdomains match automatically). The detected-hosts panel shows every host your site contacts so you can copy exact hostnames.</p></div>
 
-<div class="faq"><h3>Does the Privacy preset break payment gateways, maps or APIs?</h3>
+<div class="faq"><h3 id="does-the-privacy-preset-break-payment-gateways-maps-or-apis">Does the Privacy preset break payment gateways, maps or APIs?</h3>
 <p>No — it only blocks a curated list of tracker/analytics/ad-network and third-party font hosts. Functional external calls (payments, APIs, embeds on other domains) stay allowed. If a specific service overlaps the list, add its host to the Allow-list; you can also customize the list with the <code>reqlock_privacy_hosts</code> filter.</p></div>
 
-<div class="faq"><h3>Why are the new strings or UI still showing old state in another language?</h3>
+<div class="faq"><h3 id="why-are-the-new-strings-or-ui-still-showing-old-state-in-another-language">Why are the new strings or UI still showing old state in another language?</h3>
 <p>ReqLock loads bundled <code>.mo</code> translations from <code>languages/</code>. If your site language is one of the bundled ones and strings look untranslated, confirm the plugin's <code>languages</code> folder was uploaded completely and clear any object cache.</p></div>
 
-<div class="faq"><h3>Does it block Google Fonts?</h3>
+<div class="faq"><h3 id="does-it-block-google-fonts">Does it block Google Fonts?</h3>
 <p>Yes. Block all mode and the one-click Privacy preset remove external Google Fonts stylesheets (and other third-party font hosts). For self-hosted Google Fonts and other assets, see the <a href="/docs/pro/">ReqLock Pro localize module</a>.</p></div>
 
-<div class="faq"><h3>What timeout should I set for the timeout cap?</h3>
+<div class="faq"><h3 id="what-timeout-should-i-set-for-the-timeout-cap">What timeout should I set for the timeout cap?</h3>
 <p>Default <code>5</code> seconds matches WordPress's normal timeout and only trims longer per-request timeouts. If your site depends on slower external APIs, raise it (max 60s) or set <code>0</code> to disable the cap. Internal/site requests are never capped, and blocked requests fail before transport anyway.</p></div>
 
-<div class="faq"><h3>Changes don't appear on cached pages.</h3>
+<div class="faq"><h3 id="changes-don-t-appear-on-cached-pages">Changes don't appear on cached pages.</h3>
 <p>ReqLock flushes page/object caches when settings are saved. If you use an external full-page cache/CDN, purge it as well; ReqLock's output buffer is the outermost buffer so it processes cached HTML served through WordPress, but a CDN edge cache still needs its own purge.</p></div>
 
-<div class="faq"><h3>wp-config.php conflict: what is WP_HTTP_BLOCK_EXTERNAL?</h3>
+<div class="faq"><h3 id="wp-config-php-conflict-what-is-wp-http-block-external">wp-config.php conflict: what is WP_HTTP_BLOCK_EXTERNAL?</h3>
 <p>It is a WordPress core constant that blocks all external HTTP requests regardless of plugin settings. ReqLock detects it, and can comment it out (Disarm) or restore it (Re-arm) with safety checks. Usually you want it disarmed so ReqLock controls blocking; if your host manages it, edit manually.</p></div>
 
-<div class="faq"><h3>Will it stop license pings or updates?</h3>
+<div class="faq"><h3 id="will-it-stop-license-pings-or-updates">Will it stop license pings or updates?</h3>
 <p>When blocking starts, external WP HTTP API calls fail fast unless allowed. That makes admin faster offline, but it also pauses update checks and license validations while blocking is active. Allow-list the specific hosts you need, or turn the firewall off when updating.</p></div>
 
-<div class="faq"><h3>Does it work with caching plugins and full-page caches?</h3>
+<div class="faq"><h3 id="does-it-work-with-caching-plugins-and-full-page-caches">Does it work with caching plugins and full-page caches?</h3>
 <p>Yes. The output filter runs as the outermost output buffer, so cached page HTML is processed too. Remember to purge your cache after changing settings if your caching plugin doesn't listen to ReqLock's flush hooks.</p></div>
 
-<div class="faq"><h3>Can I test it offline / on staging?</h3>
+<div class="faq"><h3 id="can-i-test-it-offline-on-staging">Can I test it offline / on staging?</h3>
 <p>Yes — that is a core use case. Turn the master switch on with Block all external mode, and the site behaves as if the network is unplugged: no update checks, analytics, fonts, or license calls. Add fake data or local assets as needed for testing.</p></div>
 
-<div class="faq"><h3>What about raw curl/file_get_contents in custom scripts?</h3>
+<div class="faq"><h3 id="what-about-raw-curl-file-get-contents-in-custom-scripts">What about raw curl/file_get_contents in custom scripts?</h3>
 <p>ReqLock hooks WordPress's HTTP API and rendered HTML only. Standalone PHP scripts that call <code>curl</code> or <code>file_get_contents</code> directly are outside WordPress's HTTP API and cannot be intercepted by a plugin; guard those scripts yourself.</p></div>
 
-<div class="faq"><h3>Where do I get ReqLock Pro or see plans?</h3>
+<div class="faq"><h3 id="where-do-i-get-reqlock-pro-or-see-plans">Where do I get ReqLock Pro or see plans?</h3>
 <p>See <a href="/docs/pro/">the Pro guide</a> or order a plan at <a href="https://my.rackset.com/app/">my.rackset.com/app/</a>. Pro requires the free ReqLock plugin (1.1.0+).</p></div>
 
   </main>

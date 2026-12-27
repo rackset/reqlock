@@ -53,3 +53,15 @@
 .rql-credit strong { color: #0f172a; }
 .rql-credit a { color: #5e16eb; text-decoration: none; }
 .rql-credit a:hover { text-decoration: underline; }
+
+/* help ? link to reqlock.com docs */
+.rql-help-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; margin-inline-start: 5px;
+    border-radius: 50%; background: #eef2ff; color: #4f46e5;
+    border: 1px solid #ddd6fe; font-size: 11px; font-weight: 800;
+    line-height: 1; text-decoration: none; vertical-align: 1px;
+}
+.rql-help-btn:hover, .rql-help-btn:focus {
+    background: #5e16eb; color: #fff; border-color: #5e16eb; text-decoration: none;
+}

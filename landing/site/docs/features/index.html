@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
     
 <p>ReqLock is organized around four jobs — resilience, performance, privacy and development — with Free covering the complete outbound firewall and Pro adding automation and asset optimization on top.</p>
 
-<h2>Free features</h2>
+<h2 id="free-features">Free features</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Feature</th><th>What it provides</th><th>How it works</th></tr></thead>
 <tbody>
@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <tr><td><strong>Bundled translations</strong></td><td>Offline-ready UI in 7 languages (en, de, es, fr, fa, ja, zh).</td><td>Local <code>load_plugin_textdomain()</code> + compiled <code>.mo</code> files.</td></tr>
 </tbody></table></div>
 
-<h2>ReqLock Pro (add-on)</h2>
+<h2 id="reqlock-pro-add-on">ReqLock Pro (add-on)</h2>
 <p>Pro is a separate plugin that requires the free ReqLock plugin (minimum 1.1.0) and extends it through the hook API. Current build: <code>1.1.0</code>. Full configuration details are on the <a href="/docs/pro/">ReqLock Pro guide</a>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Module</th><th>What it provides</th><th>How it works</th></tr></thead>
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <tr><td><strong>Keyward licensing</strong></td><td>Verifies Pro licenses with offline grace; wrong/invalid status pauses updates/premium data without breaking the site.</td><td>Embedded Keyward client SDK (protocol v2) with signed local-key cache and periodic cron revalidation; fail-open on transport errors.</td></tr>
 </tbody></table></div>
 
-<h2>Planned / roadmap</h2>
+<h2 id="planned-roadmap">Planned / roadmap</h2>
 <ul>
   <li><strong>Free 1.2+ candidates:</strong> per-page “what was blocked” report, auto-enable on detected outage (heartbeat), standalone-script guard, WP-CLI + REST toggle, per-page/post rules, multisite network controls.</li>
   <li><strong>Pro 1.x remaining:</strong> per-host action rules (Block · Localize · Allow · Monitor), settings import/export/profiles, WP update delivery bridge tied to license, priority support.</li>
