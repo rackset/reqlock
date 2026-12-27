@@ -113,6 +113,15 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{{TITLE}} — ReqLock Docs</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SMYNCH360S"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('set', 'linker', {'domains': ['reqlock.com', 'www.reqlock.com', 'my.rackset.com']});
+gtag('config', 'G-SMYNCH360S');
+gtag('config', 'AW-17017909520');
+</script>
 <meta name="description" content="{{DESC}}" />
 <meta name="theme-color" content="#5e16eb" />
 <link rel="canonical" href="{{CANON}}" />
