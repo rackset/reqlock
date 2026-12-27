@@ -152,6 +152,10 @@ Standalone scripts that use raw `curl`/`file_get_contents` outside WordPress are
 * Improved: Allow-list and Block-list hints now use `.ae` and `.de` example domains.
 * Improved: every setting section/toggle has a `?` documentation link to the matching item in the ReqLock configuration reference.
 
+Documentation and ReqLock Pro: [reqlock.com](https://reqlock.com/)
+
+Developed and maintained by Rackset: [rackset.com](https://rackset.com/)
+
 = 1.1.0 =
 * New: **Block-list mode** — block specific external hosts while the rest of the site stays online (free: up to 2 hosts).
 * New: **One-click privacy preset** — blocks curated trackers, analytics and third-party font hosts while leaving functional external calls intact (allow-list exceptions supported; extendable via `reqlock_privacy_hosts`).
@@ -182,4 +186,6 @@ First public release of ReqLock.
 
 == Credits ==
 
-Developed and maintained by the Rackset DevOps Team — https://rackset.com
+Documentation and ReqLock Pro: [reqlock.com](https://reqlock.com/)
+
+Developed and maintained by the Rackset DevOps Team: [rackset.com](https://rackset.com/)
