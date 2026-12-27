@@ -13,6 +13,7 @@ PAGES = [
     ("", "Documentation", "ReqLock documentation: installation, configuration, how it works, features, Pro, developer hooks and troubleshooting."),
     ("configuration/", "Configuration reference", "Every ReqLock setting explained: master switch, modes, privacy preset, timeout cap, server/browser layers, allow-list, block-list, logging and wp-config control."),
     ("how-it-works/", "How ReqLock works", "How ReqLock intercepts server-side HTTP calls and browser-side HTML, applies the privacy preset and timeout cap, and works with full-page caches."),
+    ("speed-optimization/", "Speed optimization guide", "How ReqLock speeds up WordPress by blocking slow external calls, localizing fonts/JS/CSS, lazy-loading embeds and detecting slow hosts — and when to use a cache plugin or CDN."),
     ("features/", "Features overview", "Everything ReqLock Free provides, plus the ReqLock Pro modules: localize, lazy-load, slow-host auto-block, unlimited block-list, curated privacy list, stats & alerts, optimizer layer and licensing."),
     ("pro/", "ReqLock Pro guide", "ReqLock Pro configuration and behavior: localize assets, lazy-load embeds/images, slow-host detection, wildcard block-list, curated privacy list, stats dashboard & alerts, optimizer layer and Keyward licensing."),
     ("developers/", "Developer hooks", "ReqLock hooks, filters, actions and public methods: extend blocking, add modes, customize the privacy host list and integrate companion plugins."),
@@ -23,6 +24,7 @@ NAV = [
     ("", "Overview"),
     ("configuration/", "Configuration"),
     ("how-it-works/", "How it works"),
+    ("speed-optimization/", "Speed optimization"),
     ("features/", "Features"),
     ("pro/", "ReqLock Pro"),
     ("developers/", "Developer hooks"),
@@ -207,6 +209,7 @@ INDEX = """
 <div class="cards">
   <div class="card"><h3><a href="/docs/configuration/">Configuration reference</a></h3><p>Every switch, mode, list and numeric field on the ReqLock settings screen — what it does, how it works and what it provides.</p></div>
   <div class="card"><h3><a href="/docs/how-it-works/">How it works</a></h3><p>The request lifecycle: server-side interception, HTML output buffering, the central block decision, the privacy preset matcher and the timeout cap.</p></div>
+  <div class="card"><h3><a href="/docs/speed-optimization/">Speed optimization guide</a></h3><p>What ReqLock can and cannot fix for slow WordPress sites, how to test it, and how Pro localize, lazy-load and slow-host detection work alongside cache and CDN.</p></div>
   <div class="card"><h3><a href="/docs/features/">Features overview</a></h3><p>What Free and Pro provide, how each feature behaves, and what is planned next.</p></div>
   <div class="card"><h3><a href="/docs/pro/">ReqLock Pro guide</a></h3><p>Localize assets, lazy-load embeds/images, slow-host auto-block, unlimited + wildcard block-list, optimizer layer and Keyward licensing.</p></div>
   <div class="card"><h3><a href="/docs/developers/">Developer hooks</a></h3><p>Filters, actions and public methods for extending ReqLock, adding modes or customizing the privacy host list.</p></div>
@@ -403,7 +406,7 @@ FEATURES = """
 
 PRO = """
 <p>ReqLock Pro is a separate premium add-on plugin (<code>reqlock-pro</code>) that requires the free ReqLock plugin (1.1.0 or later) and extends it through the public hooks. It turns ReqLock from a kill-switch into an everyday egress manager. Premium code never ships in the WordPress.org free plugin.</p>
-<p><strong>Get ReqLock Pro:</strong> annual plans — Solo ($49, 1 site), Team ($99, 5 sites), Business ($179, 100 sites), Agency ($299, unlimited sites) — are available at <a href="https://my.rackset.com/app/reqlock">my.rackset.com/app/</a>. Your license key is issued automatically after payment and activates under Settings → ReqLock → License.</p>
+<p><strong>Get ReqLock Pro:</strong> monthly or annual plans — Solo ($4.90/mo or $49/yr, 1 site), Team ($9.90/mo or $99/yr, 5 sites), Business ($17.90/mo or $179/yr, 100 sites), Agency ($29.90/mo or $299/yr, unlimited sites) — are available at <a href="https://my.rackset.com/app/reqlock">my.rackset.com/app/</a>. The Speed Bundle adds RACKSET CDN Starter Edge for $9.90/mo or $99/yr. No setup fee. Your license key is issued automatically after payment and activates under Settings → ReqLock → License.</p>
 
 <h2>Installation &amp; activation</h2>
 <ol>
@@ -476,6 +479,64 @@ PRO = """
   <li>Post-1.0: auto-enable on outage, per-page/post rules, WP-CLI + REST, multisite controls.</li>
 </ul>
 <p><strong>Now shipped in Pro 1.1:</strong> the expanded curated privacy list + daily feed, and the stats dashboard + email/webhook/Slack alerts.</p>
+"""
+
+
+SPEED = """
+<p>ReqLock is a <strong>speed optimization plugin for WordPress</strong> focused on one specific bottleneck: slow external calls and third-party assets. It is not a replacement for a cache plugin. Used together, they cover the two halves of WordPress performance — external calls and origin rendering, plus HTML caching and asset optimization.</p>
+
+<div class="callout"><strong>Quick answer:</strong> ReqLock stops slow outbound WP HTTP API calls and render-blocking third-party fonts, scripts, trackers and iframes. It does not generate page cache, minify CSS/JS, optimize local images or fix slow hosting/TTFB. Pair it with your existing cache plugin and hosting.</div>
+
+<h2>What ReqLock fixes — and what it does not</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Speed problem</th><th>ReqLock</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Plugins hanging on license checks, update checks, APIs or webhooks</td><td><span class="pill green">Yes</span></td><td>Server-side <code>pre_http_request</code> short-circuit fails blocked external calls instantly (0ms wait instead of a network timeout).</td></tr>
+<tr><td>Allowed external calls with very long timeouts</td><td><span class="pill green">Free 1.1</span></td><td>Configurable timeout cap shortens external <code>wp_remote_*</code> calls (default 5 seconds).</td></tr>
+<tr><td>Render-blocking Google Fonts, external scripts, analytics and trackers</td><td><span class="pill green">Free / Pro</span></td><td>Free strips external browser resources when blocking is enabled; Pro localizes fonts/JS/CSS so they keep working from your server.</td></tr>
+<tr><td>Heavy YouTube/Maps embeds and offscreen images</td><td><span class="pill green">Pro</span></td><td>Click-to-load iframe facades and native <code>loading="lazy"</code> for images.</td></tr>
+<tr><td>Identifying slow external hosts and blocking them automatically</td><td><span class="pill green">Pro</span></td><td>Records per-host latency and source attribution; optional auto-block when average latency exceeds the threshold (default 3000ms, min 5 samples).</td></tr>
+<tr><td>HTML page cache, minify/combine CSS &amp; JS, critical CSS, DB cleanup, WebP/AVIF, slow hosting or TTFB</td><td><span class="pill" style="background:rgba(226,70,91,.12);color:#b02a3d">No</span></td><td>Use a dedicated cache plugin, image optimizer, CDN (such as RACKSET CDN) or better hosting.</td></tr>
+</tbody></table></div>
+
+<h2>How to test your slow WordPress site in 60 seconds</h2>
+<ol>
+  <li>Install and activate the free ReqLock plugin from WordPress.org.</li>
+  <li>Open Settings → ReqLock and turn on detected-hosts logging.</li>
+  <li>Open your slowest page or wp-admin screen (Plugins, Updates or Dashboard).</li>
+  <li>Check the Detected-hosts panel: which external hosts appear, and do they come from a plugin, theme or WordPress core?</li>
+  <li>Block or allow-list those hosts, then re-test with Query Monitor, your browser Network panel or PageSpeed Insights.</li>
+</ol>
+
+<h2>Free speed features</h2>
+<ul>
+  <li><strong>Fail-fast HTTP blocking:</strong> blocked external calls return a <code>WP_Error</code> immediately instead of waiting for a timeout.</li>
+  <li><strong>Browser-side stripping:</strong> removes external scripts, stylesheets (Google Fonts), resource hints, iframes and inline analytics from rendered HTML.</li>
+  <li><strong>Timeout cap:</strong> limits allowed external HTTP request timeouts so slow APIs cannot stall admin or front-end requests indefinitely.</li>
+  <li><strong>Allow-list and per-category toggles:</strong> keep payments, maps or APIs working while blocking slow/noisy hosts.</li>
+</ul>
+
+<h2>Pro speed features</h2>
+<ul>
+  <li><strong>Localize assets:</strong> downloads external CSS/JS/images and nested <code>url()</code> font/image references into <code>uploads/reqlock-cache/</code>, then rewrites URLs to your own server. Uncached assets are queued on a cron tick.</li>
+  <li><strong>Lazy-load embeds and images:</strong> replaces external iframes with a click-to-load facade and adds <code>loading="lazy"</code> to images without an explicit loading attribute.</li>
+  <li><strong>Slow-host detection:</strong> records per-host average latency, max latency and source attribution; optionally auto-blocks hosts over the threshold when blocking is active.</li>
+  <li><strong>Stats dashboard and alerts (Pro 1.1):</strong> estimated HTTP wait avoided, top blocked/slowest hosts, and email/webhook/Slack alerts.</li>
+</ul>
+
+<h2>Does ReqLock work with WP Rocket, LiteSpeed Cache or Cloudflare?</h2>
+<p>Yes. ReqLock operates at the WordPress HTTP API and HTML output layers, so it works alongside page-cache plugins, CDNs and hosting stacks. If you use a full-page cache or CDN edge, purge its cache after changing ReqLock settings; ReqLock flushes WordPress page/object caches automatically on save.</p>
+
+<h2>When a CDN helps too</h2>
+<p>ReqLock reduces external-call delays and third-party requests. A CDN such as <strong>RACKSET CDN</strong> accelerates delivery of your own origin content from edge locations with caching, HTTP/3, TLS and DDoS protection. The <a href="https://my.rackset.com/app/reqlock">Speed Bundle</a> combines ReqLock Pro Solo with RACKSET CDN Starter Edge from $9.90/month or $99/year, with assisted DNS/CDN onboarding and no setup fee.</p>
+
+<h2>Limitations</h2>
+<ul>
+  <li>Page caching, minification, CSS/JS combining, critical CSS, database optimization and image compression are outside ReqLock's scope.</li>
+  <li>Server-side latency only measures WP HTTP API requests, not browser-side resources; browser assets are attributed via the enqueue registry where available.</li>
+  <li>Standalone PHP scripts using raw <code>curl</code> or <code>file_get_contents</code> bypass the WordPress HTTP API and are not intercepted.</li>
+  <li>Localized assets are downloaded on background cron ticks; very large assets above the 5 MB per-asset limit are not cached.</li>
+</ul>
 """
 
 DEVELOPERS = """
@@ -596,6 +657,7 @@ CONTENT = {
     "": ("ReqLock Documentation", "Everything you need to install, configure and extend ReqLock.", INDEX),
     "configuration/": ("Configuration reference", "Every ReqLock setting — what it does, how it works and what it provides.", CONFIGURATION),
     "how-it-works/": ("How ReqLock works", "The request lifecycle, central block decision, privacy matching, timeout cap and cache-safe output buffering.", HOW),
+    "speed-optimization/": ("Speed optimization guide", "How ReqLock speeds up WordPress, what it does and does not fix, how to test it, and how it pairs with cache and CDN.", SPEED),
     "features/": ("Features overview", "What ReqLock Free and ReqLock Pro provide, how they work, and what is planned.", FEATURES),
     "pro/": ("ReqLock Pro guide", "Pro modules, settings, behavior and licensing.", PRO),
     "developers/": ("Developer hooks", "Filters, actions and public methods for extending ReqLock.", DEVELOPERS),

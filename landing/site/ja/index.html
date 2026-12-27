@@ -12,8 +12,8 @@ gtag('config', 'AW-17017909520');
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ReqLock — WordPress 向けの送信ファイアウォール</title>
-<meta name="description" content="ReqLock は、コア・テーマ・プラグインからの外部インターネット呼び出しを無効化するマスターキルスイッチ型の WordPress プラグインです。回復力・性能・プライバシー・オフライン開発を実現します。ワンスイッチで、完全に可逆的。" />
+<title>ReqLock — 遅い WordPress 外部呼び出しを修正し、WordPress を高速化する</title>
+<meta name="description" content="遅い WordPress の外部呼び出しをブロックし、Google Fonts を自己ホストし、サードパーティのリクエストをカットします。 ReqLock Pro はフロントエンドと wp-admin を月額 4.90 ドルから高速化します。" />
 <meta name="theme-color" content="#5e16eb" />
 <!-- Core UI uses system fonts, inline SVG, inline i18n, no CDN; Google tag loads for campaign measurement. -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235e16eb'/><stop offset='1' stop-color='%233858e9'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M22 28v-4a10 10 0 0 1 20 0v4h3a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V31a3 3 0 0 1 3-3h3zm5 0h10v-4a5 5 0 0 0-10 0v4z' fill='%23fff'/><circle cx='32' cy='38' r='3.4' fill='%23f4a91e'/><rect x='30.4' y='38' width='3.2' height='6' rx='1.6' fill='%23f4a91e'/></svg>" />
@@ -184,6 +184,62 @@ gtag('config', 'AW-17017909520');
   [dir=rtl] .demo-bar .url{margin-left:0;margin-right:10px}
   [dir=rtl]{letter-spacing:0}
   [dir=rtl] .hero h1,[dir=rtl] .sec-head h2{letter-spacing:0}
+
+  /* Speed-first rebuild additions */
+  .soft-band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .qual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .qual-card{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+  .qual-card .num{font-weight:850;font-size:13px;color:var(--purple);background:rgba(94,22,235,.09);border-radius:8px;padding:4px 8px;flex:none}
+  .qual-card p{font-size:15px;color:var(--ink);margin:0}
+  .warn-box{margin-top:18px;border:1px solid #f0c36d;background:#fffbef;border-radius:14px;padding:18px 20px}
+  .warn-box strong{display:block;font-size:16px;margin-bottom:6px;color:#8a5a00}
+  .warn-box p{font-size:14.5px;color:#5f532f;margin:0}
+  .table-wrap{overflow-x:auto;max-width:900px;margin:0 auto}
+  .cmp-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+  .cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp-table th{background:var(--soft2);font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+  .cmp-table tr:last-child td{border-bottom:0}
+  .cmp-table td:not(:first-child),.cmp-table th:not(:first-child){text-align:center;width:20%}
+  .cmp-table .yes{color:var(--green);font-weight:700}
+  .cmp-table .no{color:var(--red);font-weight:700}
+  .cmp-table .partial{color:#a66a00;font-weight:700}
+  .center-note{text-align:center;color:var(--muted);font-size:14.5px;max-width:760px;margin:20px auto 0}
+  .test-steps{list-style:none;counter-reset:ts;max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .test-steps li{counter-increment:ts;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;font-size:15px}
+  .test-steps li::before{content:counter(ts);font-weight:850;color:var(--purple);background:rgba(94,22,235,.09);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px;flex:none}
+  .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .plan-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+  .plan-card.featured{border-color:var(--purple);box-shadow:0 16px 36px -20px rgba(94,22,235,.35)}
+  .plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .plan-card h3{font-size:19px;margin:0 0 4px}
+  .plan-sites{font-size:13.5px;color:var(--muted);margin:0 0 12px;min-height:22px}
+  .plan-price{font-size:30px;font-weight:850;letter-spacing:-.03em;line-height:1.05;margin:0 0 4px}
+  .plan-price span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan-alt{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:34px}
+  .plan-feature{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
+  .plan-card .btn{width:100%;justify-content:center;margin-top:auto}
+  .plan-link{display:block;text-align:center;font-size:12.5px;color:var(--purple);font-weight:600;margin-top:10px}
+  .bundle-card{margin-top:22px;background:linear-gradient(135deg,rgba(94,22,235,.08),rgba(56,88,233,.08));border:2px solid var(--purple);border-radius:20px;padding:24px}
+  .bundle-card .badge-pop{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .bundle-card h3{font-size:24px;letter-spacing:-.02em;margin:0 0 3px}
+  .bundle-sub{color:var(--muted);font-size:15px;margin:0 0 10px}
+  .bundle-price .big{font-size:34px;font-weight:850;letter-spacing:-.03em}
+  .bundle-price span.unit{color:var(--muted);font-size:14px;font-weight:600}
+  .bundle-sep{font-size:13.5px;color:var(--muted);margin:4px 0 16px}
+  .bundle-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+  .bundle-feat{display:grid;gap:8px}
+  .bundle-feat li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+  .bundle-feat li::before{content:"✓";color:var(--purple);font-weight:800;flex:none}
+  .faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq-item{border:1px solid var(--line);background:#fff;border-radius:13px;padding:0 18px}
+  .faq-item summary{cursor:pointer;font-weight:750;font-size:15.5px;padding:16px 26px 16px 0;position:relative;list-style:none}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:0;top:14px;font-size:20px;color:var(--purple);font-weight:700}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item p{color:var(--muted);font-size:14.5px;padding:0 0 17px;margin:0}
+  @media(max-width:980px){.plan-grid{grid-template-columns:repeat(2,1fr)}.bundle-cols{grid-template-columns:1fr}}
+  @media(max-width:700px){.qual-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}}
+
 </style>
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <link rel="canonical" href="https://reqlock.com/ja/" />
@@ -197,8 +253,8 @@ gtag('config', 'AW-17017909520');
   <link rel="alternate" hreflang="zh-Hans" href="https://reqlock.com/zh/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ReqLock" />
-  <meta property="og:title" content="ReqLock — WordPress 向けの送信ファイアウォール" />
-  <meta property="og:description" content="ReqLock は、コア・テーマ・プラグインからの外部インターネット呼び出しを無効化するマスターキルスイッチ型の WordPress プラグインです。回復力・性能・プライバシー・オフライン開発を実現します。ワンスイッチで、完全に可逆的。" />
+  <meta property="og:title" content="ReqLock — 遅い WordPress 外部呼び出しを修正し、WordPress を高速化する" />
+  <meta property="og:description" content="遅い WordPress の外部呼び出しをブロックし、Google Fonts を自己ホストし、サードパーティのリクエストをカットします。 ReqLock Pro はフロントエンドと wp-admin を月額 4.90 ドルから高速化します。" />
   <meta property="og:url" content="https://reqlock.com/ja/" />
   <meta property="og:image" content="https://reqlock.com/og.png" />
   <meta property="og:image:width" content="1544" />
@@ -211,10 +267,11 @@ gtag('config', 'AW-17017909520');
   <meta property="og:locale:alternate" content="fa_IR" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ReqLock — WordPress 向けの送信ファイアウォール" />
-  <meta name="twitter:description" content="ReqLock は、コア・テーマ・プラグインからの外部インターネット呼び出しを無効化するマスターキルスイッチ型の WordPress プラグインです。回復力・性能・プライバシー・オフライン開発を実現します。ワンスイッチで、完全に可逆的。" />
+  <meta name="twitter:title" content="ReqLock — 遅い WordPress 外部呼び出しを修正し、WordPress を高速化する" />
+  <meta name="twitter:description" content="遅い WordPress の外部呼び出しをブロックし、Google Fonts を自己ホストし、サードパーティのリクエストをカットします。 ReqLock Pro はフロントエンドと wp-admin を月額 4.90 ドルから高速化します。" />
   <meta name="twitter:image" content="https://reqlock.com/og.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ReqLock", "description": "ReqLock は、コア・テーマ・プラグインからの外部インターネット呼び出しを無効化するマスターキルスイッチ型の WordPress プラグインです。回復力・性能・プライバシー・オフライン開発を実現します。ワンスイッチで、完全に可逆的。", "applicationCategory": "SecurityApplication", "operatingSystem": "WordPress", "url": "https://reqlock.com/ja/", "inLanguage": "ja", "image": "https://reqlock.com/og.png", "softwareLicense": "GPL-2.0-or-later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Rackset DevOps Team", "url": "https://rackset.com/"}, "downloadUrl": "https://ja.wordpress.org/plugins/reqlock/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ReqLock", "description": "遅い WordPress の外部呼び出しをブロックし、Google Fonts を自己ホストし、サードパーティのリクエストをカットします。 ReqLock Pro はフロントエンドと wp-admin を月額 4.90 ドルから高速化します。", "applicationCategory": "SecurityApplication", "operatingSystem": "WordPress", "url": "https://reqlock.com/ja/", "inLanguage": "ja", "image": "https://reqlock.com/og.png", "softwareLicense": "GPL-2.0-or-later", "isAccessibleForFree": true, "offers": [{"@type": "Offer", "name": "ReqLock Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "ReqLock Pro Solo Monthly", "price": "4.90", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "4.90", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "ReqLock Pro Solo Annual", "price": "49.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "ReqLock Speed Bundle Monthly", "price": "9.90", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.90", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "ReqLock Speed Bundle Annual", "price": "99.00", "priceCurrency": "USD"}], "author": {"@type": "Organization", "name": "Rackset DevOps Team", "url": "https://rackset.com/"}, "downloadUrl": "https://ja.wordpress.org/plugins/reqlock/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ReqLock はキャッシュ プラグインですか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、ReqLock は外部ネットワークの停止とサードパーティの資産を削除します。 HTML キャッシュ、縮小化、重要な CSS 用のページ キャッシュ プラグインと組み合わせてください。"}}, {"@type": "Question", "name": "ReqLock は Core Web Vitals を改善しますか?", "acceptedAnswer": {"@type": "Answer", "text": "これにより、サードパーティのレンダリング ブロックとリクエストの停止が軽減され、LCP と TBT が改善される可能性があります。影響は、サイトがどの外部アセットをロードするかによって異なります。 PageSpeed Insights またはブラウザの [ネットワーク] パネルで前後を測定します。"}}, {"@type": "Question", "name": "Google Fontsをブロックするとデザインが壊れてしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "ブロックすると Google Font が削除されます。 ReqLock Pro は、代わりにフォント、JS、CSS を自己ホストしてローカライズできるため、デザインは独自のサーバーから動作し続けます。"}}, {"@type": "Question", "name": "ReqLock はどれくらいの速度で動作しますか?", "acceptedAnswer": {"@type": "Answer", "text": "ブロックされた通話は 0 ミリ秒の待機ですぐに失敗します。プロローカライズされたアセットは、バックグラウンド キャッシュのダウンロードが完了した後、ローカルで提供されます。 Query Monitor、ブラウザの Network パネル、または PageSpeed Insights を使用して再テストします。"}}, {"@type": "Question", "name": "ReqLock は WP Rocket、LiteSpeed Cache、または Cloudflare で動作しますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。 ReqLock はアウトバウンド呼び出しとレンダリングされた HTML で動作するため、既存のキャッシュ プラグイン、CDN、ホスティング スタックと並行して動作します。エッジ キャッシュについても、RACKSET CDN の Speed Bundle を参照してください。"}}, {"@type": "Question", "name": "スピードを上げるためには Pro が必要ですか?", "acceptedAnswer": {"@type": "Answer", "text": "Free は外部呼び出しをブロックし、タイムアウトの上限を適用します。 Pro では、サードパーティの機能を損なうことなく、アセットのローカリゼーション、クリックしてロードする埋め込み、遅延ロードされる画像、低速ホストの検出、速度を高めるための自動ブロックが追加されます。"}}]}</script>
 </head>
 <body>
 
@@ -225,11 +282,11 @@ gtag('config', 'AW-17017909520');
       <span class="bt">ReqLock</span>
     </a>
     <nav class="nav-links">
-      <a class="lnk" href="#why" data-i18n="nav.why">なぜ必要か</a>
+      <a class="lnk" href="#speed" data-i18n="nav.speed">速度</a>
       <a class="lnk" href="#blocks" data-i18n="nav.blocks">遮断する対象</a>
       <a class="lnk" href="#how" data-i18n="nav.how">仕組み</a>
       <a class="lnk" href="#features" data-i18n="nav.features">機能</a>
-      <a class="lnk" href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a class="lnk" href="#pricing" data-i18n="nav.pricing">価格設定</a>
       <a class="lnk" href="https://reqlock.com/docs/" data-i18n="nav.docs">ドキュメント</a>
     </nav>
     <div class="nav-cta">
@@ -238,7 +295,7 @@ gtag('config', 'AW-17017909520');
         <select id="lang" aria-label="Language"></select>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </span>
-      <a class="btn btn-primary nav-get" href="https://ja.wordpress.org/plugins/reqlock/"><span data-i18n="nav.getplugin">プラグインを入手</span></a>
+      <a class="btn btn-primary nav-get" href="https://my.rackset.com/app/reqlock"><span data-i18n="nav.getpro">プロになる</span></a>
     </div>
   </div>
 </header>
@@ -248,24 +305,24 @@ gtag('config', 'AW-17017909520');
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">WordPress 送信ファイアウォール · オープンソース</span></span>
-      <h1 data-i18n="hero.h1">WordPress サイトが行う<span class="grad-text">あらゆる外部呼び出しを黙らせる</span>ワンスイッチ。</h1>
-      <p class="sub" data-i18n="hero.sub">ReqLock は、WordPress コア、テーマ、プラグインからの送信インターネット要求を、サーバー側とブラウザー側の両方で無効化します。インターネットが遮断されても作業を続け、遅いサードパーティ呼び出しを断ち切り、phone-home を止めます。</p>
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">WordPress 速度の最適化 · 無料のコア + Pro</span></span>
+      <h1 data-i18n="hero.h1"><span class="grad-text">遅い外部呼び出しを削減</span>して WordPress を高速化します</h1>
+      <p class="sub" data-i18n="hero.sub">ReqLock は、レンダリングをブロックするフォント、外部スクリプト、トラッカー、プラグインの Phone-Home リクエストがフロントエンドと WP-Admin を停止させるのを防ぎます。ブロックされた呼び出しは、ネットワーク タイムアウトを待たずに 0 ミリ秒で失敗します。また、Pro はアセットをローカライズするため、サイトは機能し続けます。</p>
       <p class="alt"><span data-i18n="hero.altlabel">別表記として RequestLock または Request Lock。</span></p>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="https://ja.wordpress.org/plugins/reqlock/">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-8.5 10a8.5 8.5 0 0 1 .8-3.6l4.6 12.6A8.5 8.5 0 0 1 3.5 12Zm8.5 8.5c-.8 0-1.6-.1-2.3-.3l2.5-7.2 2.5 6.9.1.1a8.5 8.5 0 0 1-2.8.5Zm1.2-12.5c.5 0 1-.1 1-.1.4 0 .4.7-.1.7 0 0-.5.1-1 .1l3 9 1.8-6c.4-1.3 0-2.2-.4-2.9-.3-.6-.7-1-.7-1.6 0-.7.6-1.4 1.4-1.4h.1A8.5 8.5 0 0 0 7.7 4.2c.2 0 .4 0 .5.1.8 0 2-.1 2-.1.5 0 .5.7 0 .7 0 0-.5.1-1 .1l3 8.8 1-3c.4-1.1-.1-1.9-.3-2.4Z"/></svg>
-          <span data-i18n="hero.cta1">WordPress.org で入手</span>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <span data-i18n="hero.cta1">ReqLock Pro を入手 — 月額 $4.90 から</span>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-ja.txt">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-          <span data-i18n="hero.cta2">ソースを見る</span>
+        <a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/reqlock/">
+          <span data-i18n="hero.cta2">無料のプラグインをインストールする</span>
         </a>
       </div>
       <div class="trust">
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust1">GPL-2.0 · 100% 無料</span></span>
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust2">アカウント不要、テレメトリーなし</span></span>
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust3">オフ時は不活性</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust1">ページキャッシュと連携します</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust2">サーバー構成がありません</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust3">無料コア GPL-2.0</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust4">即時ライセンス</span></span>
       </div>
     </div>
 
@@ -278,7 +335,7 @@ gtag('config', 'AW-17017909520');
         <div class="switch-row">
           <span class="lbl">
             <span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-            <span><span data-i18n="demo.master">ReqLock マスタースイッチ</span><small id="state-txt">オフ — サイトは自由にインターネットへ到達</small></span>
+            <span><span data-i18n="demo.master">ReqLockスピードガード</span><small id="state-txt" data-i18n="demo.state.off">オフ - 外部呼び出しが遅いとページが停止する可能性があります</small></span>
           </span>
           <label class="toggle" title="Toggle ReqLock">
             <input type="checkbox" id="master" aria-label="ReqLock master switch">
@@ -286,17 +343,142 @@ gtag('config', 'AW-17017909520');
           </label>
         </div>
         <ul class="reqs" id="reqs">
-          <li class="req ext" data-ext="1"><span class="host">api.openai.com/v1/chat</span><span class="tag pending">送信</span></li>
-          <li class="req ext" data-ext="1"><span class="host">fonts.googleapis.com/css</span><span class="tag pending">送信</span></li>
-          <li class="req ext" data-ext="1"><span class="host">www.google-analytics.com</span><span class="tag pending">送信</span></li>
-          <li class="req ext" data-ext="1"><span class="host">api.wordpress.org/update</span><span class="tag pending">送信</span></li>
+          <li class="req ext" data-ext="1"><span class="host">fonts.googleapis.com/css2</span><span class="tag pending">遅い</span></li>
+          <li class="req ext" data-ext="1"><span class="host">www.googletagmanager.com/gtag/js</span><span class="tag pending">遅い</span></li>
+          <li class="req ext" data-ext="1"><span class="host">api.wordpress.org/core/version-check</span><span class="tag pending">遅い</span></li>
+          <li class="req ext" data-ext="1"><span class="host">license.vendor.com/check</span><span class="tag pending">遅い</span></li>
           <li class="req"><span class="host">your-site.com/wp-json</span><span class="tag allow" data-i18n="demo.allowed">許可</span></li>
         </ul>
         <div class="demo-foot">
-          <span id="foot-txt">サーバーから出ていく呼び出し</span>
+          <span id="foot-txt" data-i18n="demo.foot.off">ネットワークタイムアウトを待っている外部呼び出し</span>
           <span class="count-pill" id="count">0 ブロック</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+<section id="qual" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="qual.kicker">クイック診断</div>
+      <h2 data-i18n="qual.h2">WordPress サイトの速度が遅いのは外部呼び出しが原因ですか?</h2>
+      <p data-i18n="qual.p">ReqLock は、ある特定の種類の遅さをターゲットにしており、それが適切な修正ではない場合に通知します。</p>
+    </div>
+    <div class="qual-grid">
+      <div class="qual-card"><span class="num">01</span><p data-i18n="qual.s1">wp-admin がプラグイン、アップデート、またはダッシュボードを開くには 10 秒以上かかります。</p></div>
+      <div class="qual-card"><span class="num">02</span><p data-i18n="qual.s2">PageSpeed Insights またはブラウザは、Google フォント、サードパーティのスクリプト、または埋め込みにフラグを立てます。</p></div>
+      <div class="qual-card"><span class="num">03</span><p data-i18n="qual.s3">プラグインは、ライセンス チェック、API、または Webhook を待機しているときにハングします。</p></div>
+      <div class="qual-card"><span class="num">04</span><p data-i18n="qual.s4">キャッシュ プラグインをインストールした後でも、サイトはまだ遅いと感じます。</p></div>
+    </div>
+    <div class="warn-box">
+      <strong data-i18n="qual.warn.title">ReqLock では、ホスティングの遅さ、TTFB、大きなローカル画像、ページ キャッシュの欠落は修正されません。</strong>
+      <p data-i18n="qual.warn.p">これらがボトルネックになっている場合は、まずキャッシュ、イメージの最適化、またはホスティングを修正してください。 ReqLock は、外部 HTTP 呼び出しやサードパーティ アセットによって引き起こされるストールに対応し、キャッシュ プラグインと連携して機能します。</p>
+    </div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="speed.kicker">スピードエンジン</div>
+      <h2 data-i18n="speed.h2">ReqLock が WordPress の時間を節約する場所</h2>
+      <p data-i18n="speed.p">別のキャッシュ ラッパーではなく、ネットワーク層での外部遅延を攻撃する 4 つの重点的な最適化。</p>
+    </div>
+    <div class="jobs">
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+        <h3 data-i18n="speed1.h">フェイルファスト WP HTTP API</h3>
+        <p data-i18n="speed1.p">ブロックされた発信呼び出しは、タイムアウトで停止するのではなく、即座に戻ります。これにより、プラグインがホームに電話するときの wp-admin、cron、AJAX、およびフロントエンドのリクエストが高速化されます。</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m17 15 3 3-3 3"/></svg></span>
+        <h3 data-i18n="speed2.h">レンダリングをブロックするアセットを除去する</h3>
+        <p data-i18n="speed2.p">ブラウザがリクエストを行う前に、レンダリングされた HTML から外部の Google フォント、スクリプト、分析、トラッカーを削除し、DNS、TLS、サードパーティの待ち時間を短縮します。</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span>
+        <h3 data-i18n="speed3.h">フォント、JS、CSS のローカライズ (Pro)</h3>
+        <p data-i18n="speed3.p">外部フォント、JavaScript、CSS をアップロード キャッシュにダウンロードし、URL を独自のサーバーに書き換えるため、速度が低下しても機能が損なわれることはありません。</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="4" width="14" height="12" rx="2"/><path d="m10 10 3 2-3 2Z"/><path d="M8 20h8"/></svg></span>
+        <h3 data-i18n="speed4.h">遅延読み込みと遅いホストの検出 (Pro)</h3>
+        <p data-i18n="speed4.p">クリックしてロードするファサードで YouTube/マップの埋め込みを延期し、画像に遅延読み込みを追加し、ホストごとの遅延を記録し、オプションで一貫して遅いホストを自動ブロックします。</p>
+      </div>
+    </div>
+    <p class="center-note" data-i18n="speed.note">ReqLock はキャッシュ プラグインを置き換えるものではありません。ページ キャッシュでは修正できない、遅いサードパーティ呼び出しやアウトバウンド ストールを除去します。既存のキャッシュと CDN を保持します。</p>
+  </div>
+</section>
+
+<div class="blocks-wrap" id="compare">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker grad-text" data-i18n="compare.kicker">スピードスタック</div>
+        <h2 data-i18n="compare.h2">ReqLock + キャッシュ プラグイン = 完全な速度スタック</h2>
+        <p data-i18n="compare.p">キャッシュ プラグインを保持します — ReqLock は、修正できないサードパーティの遅延を削除します。</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th data-i18n="compare.th.need">必要</th><th data-i18n="compare.th.reqlock">ReqLock</th><th data-i18n="compare.th.cache">キャッシュプラグイン</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="compare.r1">遅いアウトバウンド HTTP 呼び出しとタイムアウトを停止する</td><td class="yes">✓ <span data-i18n="common.yes">はい</span></td><td class="no">✗ <span data-i18n="common.no">いいえ</span></td></tr>
+            <tr><td data-i18n="compare.r2">Google Font、外部JS、トラッカーをブロックまたは自己ホストします</td><td class="yes">✓ <span data-i18n="common.yes">はい</span></td><td class="partial">~ <span data-i18n="common.partial">部分的</span></td></tr>
+            <tr><td data-i18n="compare.r3">クリックしてロードする埋め込み、遅延イメージ、遅いホストの検出</td><td class="yes">✓ <span data-i18n="common.yes_pro">はい (プロ)</span></td><td class="partial">~ <span data-i18n="common.partial">部分的</span></td></tr>
+            <tr><td data-i18n="compare.r4">HTML ページのキャッシュ、縮小、結合、重要な CSS</td><td class="no">✗ <span data-i18n="common.no">いいえ</span></td><td class="yes">✓ <span data-i18n="common.yes">はい</span></td></tr>
+            <tr><td data-i18n="compare.r5">既存のスタックと並行して動作します</td><td class="yes">✓ <span data-i18n="common.yes">はい</span></td><td class="yes">✓ <span data-i18n="common.yes">はい</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="free-pro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="fvp.kicker">フリーコア・プロスピード</div>
+      <h2 data-i18n="fvp.h2">無料で得られるものと、Pro が速度向上のために追加したもの</h2>
+      <p data-i18n="fvp.p">無料のプラグインは外部呼び出しをブロックし、タイムアウト待機を制限します。 Pro は、サイトを中断することなく外部アセットを高速に作成するツールを追加します。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead><tr><th data-i18n="fvp.th.feature">特徴</th><th data-i18n="fvp.th.free">無料</th><th data-i18n="fvp.th.pro">プロ</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="fvp.r1">1 つのマスター スイッチですべての外部通話をブロックする</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r2">カテゴリごとのブロック + 許可リスト</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r3">許可される外部呼び出しのタイムアウト制限</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r4">外部フォント、JS、CSS のローカライズ (セルフホスト)</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r5">クリックしてロードする iframe + 画像の遅延ロード</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r6">遅いホスト遅延の検出 + 自動ブロック</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r7">ブロックリストの容量</td><td><span data-i18n="common.limited">最大2ホスト</span></td><td><span data-i18n="common.unlimited">無制限 + ワイルドカード</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hero-btns" style="justify-content:center;margin-top:24px">
+      <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" data-i18n="fvp.cta1">ReqLock プロを入手</a>
+      <a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/reqlock/" data-i18n="fvp.cta2">無料のプラグインをインストールする</a>
+    </div>
+  </div>
+</section>
+
+<section id="test" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="test.kicker">60秒の診断</div>
+      <h2 data-i18n="test.h2">遅い WordPress サイトが何を待っているかを確認する</h2>
+      <p data-i18n="test.p">サーバー構成はありません。あらゆるキャッシュ プラグインまたはホストで動作します。</p>
+    </div>
+    <ol class="test-steps">
+      <li data-i18n="test.s1">WordPress.org から無料の ReqLock プラグインをインストールします。</li>
+      <li data-i18n="test.s2">検出されたホストのログをオンにします (デフォルトで有効)。</li>
+      <li data-i18n="test.s3">最も遅いページまたは wp-admin 画面を開いてリロードします。</li>
+      <li data-i18n="test.s4">どの外部ホストが表示されるか、および表示にかかる時間を確認します。</li>
+      <li data-i18n="test.s5">最悪のホストをブロックまたはローカライズしてから、クエリ モニター、ブラウザのネットワーク パネル、または PageSpeed Insights を使用して再テストします。</li>
+    </ol>
+    <div class="hero-btns" style="justify-content:center;margin-top:24px">
+      <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" data-i18n="test.cta1">ReqLock Pro を入手 — 月額 $4.90 から</a>
+      <a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/reqlock/" data-i18n="test.cta2">無料のプラグインをインストールする</a>
     </div>
   </div>
 </section>
@@ -429,50 +611,105 @@ gtag('config', 'AW-17017909520');
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker grad-text" data-i18n="pricing.kicker">Free core · optional Pro</div>
-      <h2 data-i18n="pricing.h2">Start free. Upgrade when you want more.</h2>
-      <p data-i18n="pricing.p">The free plugin is the complete outbound firewall. ReqLock Pro adds performance &amp; privacy automation on top.</p>
+      <div class="kicker grad-text" data-i18n="pricing.kicker">月額または年間 · $4.90 から</div>
+      <h2 data-i18n="pricing.h2">月額 4.90 ドルから始められます。さらに多くのサイトが必要な場合はアップグレードしてください。</h2>
+      <p data-i18n="pricing.p">すべての Pro プランには、すべての Pro 機能が含まれています。年間請求額は約 17% 節約されます (2 か月間無料)。セットアップ料金はかかりません。</p>
     </div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;max-width:880px;margin:0 auto">
-      <div style="flex:1;min-width:260px;border:1px solid var(--line);border-radius:16px;padding:24px">
-        <h3 style="margin:0 0 4px;font-size:20px" data-i18n="price.free.name">Free</h3>
-        <div style="font-size:34px;font-weight:800;margin:6px 0"><span data-i18n="price.free.amt">$0</span></div>
-        <p style="color:var(--muted);margin:0 0 14px" data-i18n="price.free.tag">The complete egress firewall — forever free, GPL-2.0.</p>
-        <ul style="list-style:none;padding:0;margin:0 0 18px;line-height:1.9">
-          <li data-i18n="price.free.f1">✓ Master switch — block all external calls</li>
-          <li data-i18n="price.free.f2">✓ Per-category toggles + allow-list</li>
-          <li data-i18n="price.free.f3">✓ Detected-hosts panel with source attribution</li>
-          <li data-i18n="price.free.f4">✓ Block-list mode (up to 2 hosts)</li>
-        </ul>
-        <a class="btn btn-primary" href="https://ja.wordpress.org/plugins/reqlock/" style="width:100%;justify-content:center" data-i18n="price.free.cta">Get it on WordPress.org</a>
-      </div>
-      <div style="flex:1;min-width:260px;border:2px solid #2271b1;border-radius:16px;padding:24px;position:relative">
-        <div style="position:absolute;top:-12px;right:18px;background:#2271b1;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px" data-i18n="price.pro.badge">Available now</div>
-        <h3 style="margin:0 0 4px;font-size:20px" data-i18n="price.pro.name">Pro</h3>
-        <div style="font-size:34px;font-weight:800;margin:6px 0"><span data-i18n="price.pro.amt">from $49</span><small style="font-size:15px;font-weight:600;color:var(--muted)" data-i18n="price.pro.per">/year</small></div>
-        <p style="color:var(--muted);margin:0 0 14px" data-i18n="price.pro.tag">Everything in Free, plus automation:</p>
-        <ul style="list-style:none;padding:0;margin:0 0 18px;line-height:1.9">
-          <li data-i18n="price.pro.f1">★ Localize external fonts, JS &amp; CSS (GDPR, faster)</li>
-          <li data-i18n="price.pro.f2">★ Serve cached resources during an outage</li>
-          <li data-i18n="price.pro.f3">★ Lazy-load embeds &amp; images</li>
-          <li data-i18n="price.pro.f4">★ Auto-detect &amp; block slow hosts</li>
-          <li data-i18n="price.pro.f5">★ Unlimited block-list + *.wildcard subdomains</li>
-        </ul>
-        <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" style="width:100%;justify-content:center" data-i18n="price.pro.cta">Get ReqLock Pro</a>
-      </div>
+    <div class="plan-grid">
+      <article class="plan-card">
+        <h3 data-i18n="plan.solo.name">ソロ</h3>
+        <p class="plan-sites" data-i18n="plan.solo.sites">1 つのWordPress サイト</p>
+        <div class="plan-price">$4.90 <span data-i18n="pricing.per_mo">/月</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">または</span> $49<span data-i18n="pricing.per_yr">/年</span> — <span data-i18n="pricing.save_solo">年間 9.80 ドル節約</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">ReqLock Pro のすべての機能が含まれています</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=118&amp;cycle=monthly" data-i18n="plan.solo.cta">ソロを取得</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=118&amp;cycle=annual"><span data-i18n="pricing.pay_annual">年払い</span> — $49</a>
+      </article>
+      <article class="plan-card featured">
+        <span class="plan-badge" data-i18n="plan.popular">最も人気のある</span>
+        <h3 data-i18n="plan.team.name">チーム</h3>
+        <p class="plan-sites" data-i18n="plan.team.sites">最大 5 つの WordPress サイト</p>
+        <div class="plan-price">$9.90 <span data-i18n="pricing.per_mo">/月</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">または</span> $99<span data-i18n="pricing.per_yr">/年</span> — <span data-i18n="pricing.save_team">年間 19.80 ドル節約</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">ReqLock Pro のすべての機能が含まれています</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=119&amp;cycle=monthly" data-i18n="plan.team.cta">チームを取得する</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=119&amp;cycle=annual"><span data-i18n="pricing.pay_annual">年払い</span> — $99</a>
+      </article>
+      <article class="plan-card">
+        <h3 data-i18n="plan.business.name">ビジネス</h3>
+        <p class="plan-sites" data-i18n="plan.business.sites">最大 100 の WordPress サイト</p>
+        <div class="plan-price">$17.90 <span data-i18n="pricing.per_mo">/月</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">または</span> $179<span data-i18n="pricing.per_yr">/年</span> — <span data-i18n="pricing.save_business">年間 35.80 ドル節約</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">ReqLock Pro のすべての機能が含まれています</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=120&amp;cycle=monthly" data-i18n="plan.business.cta">ビジネスを獲得する</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=120&amp;cycle=annual"><span data-i18n="pricing.pay_annual">年払い</span> — $179</a>
+      </article>
+      <article class="plan-card">
+        <h3 data-i18n="plan.agency.name">代理店</h3>
+        <p class="plan-sites" data-i18n="plan.agency.sites">無制限の WordPress サイト</p>
+        <div class="plan-price">$29.90 <span data-i18n="pricing.per_mo">/月</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">または</span> $299<span data-i18n="pricing.per_yr">/年</span> — <span data-i18n="pricing.save_agency">年間 59.80 ドル節約</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">ReqLock Pro のすべての機能が含まれています</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=121&amp;cycle=monthly" data-i18n="plan.agency.cta">代理店を取得する</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=121&amp;cycle=annual"><span data-i18n="pricing.pay_annual">年払い</span> — $299</a>
+      </article>
     </div>
-    <p style="text-align:center;color:var(--muted);margin-top:18px;font-size:14px" data-i18n="price.tiers">Pro plans: 1 site $49 · 5 sites $99 · 100 sites $179 · unlimited $299 — per year.</p>
+
+    <article class="bundle-card">
+      <div class="bundle-cols">
+        <div>
+          <span class="badge-pop" data-i18n="bundle.badge">速度の最適値</span>
+          <h3 data-i18n="bundle.name">スピードバンドル</h3>
+          <p class="bundle-sub" data-i18n="bundle.sub">ReqLock Pro Solo + RACKSET CDN スターター エッジ</p>
+          <div class="bundle-price"><span class="big">$9.90</span> <span class="unit" data-i18n="pricing.per_mo">/月</span> <span class="unit" data-i18n="pricing.or">または</span> <strong>$99</strong> <span class="unit" data-i18n="pricing.per_yr">/年</span></div>
+          <p class="bundle-sep" data-i18n="bundle.sep">別途 $11.15/月または $108.88/年 — バンドルを利用すると節約できます。セットアップ料金はかかりません。</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=9999&amp;cycle=monthly" data-i18n="bundle.cta_m">スピード バンドルを入手 — $9.90/月</a>
+            <a class="btn btn-ghost" href="https://my.rackset.com/app/?plan=9999&amp;cycle=annual" data-i18n="bundle.cta_a">年払い — 年間 99 ドル</a>
+          </div>
+        </div>
+        <ul class="bundle-feat">
+          <li data-i18n="bundle.f1">ReqLock Pro Solo のすべて (1 WordPress サイト)</li>
+          <li data-i18n="bundle.f2">RACKSET CDN スターター エッジ — 1 つの Web サイト、50 GB/月</li>
+          <li data-i18n="bundle.f3">グローバル エニーキャスト CDN + 無料 SSL + HTTP/3</li>
+          <li data-i18n="bundle.f4">DDoS およびファイアウォール保護 + リアルタイム分析</li>
+          <li data-i18n="bundle.f5">支援された DNS/CDN オンボーディング — セットアップ料金なし</li>
+        </ul>
+      </div>
+    </article>
+
+    <p class="center-note">
+      <span data-i18n="pricing.free_note">無料のほうがいいですか？</span>
+      <a href="https://ja.wordpress.org/plugins/reqlock/" style="color:var(--purple);font-weight:600" data-i18n="pricing.free_link">WordPress.org から GPL-2.0 コア プラグインをインストールします</a>.
+    </p>
+  </div>
+</section>
+
+<section id="faq" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="faq.kicker">速度に関するよくある質問</div>
+      <h2 data-i18n="faq.h2">WordPress のスピードに関する質問と回答</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary data-i18n="faq.q1">ReqLock はキャッシュ プラグインですか?</summary><p data-i18n="faq.a1">いいえ、ReqLock は外部ネットワークの停止とサードパーティの資産を削除します。 HTML キャッシュ、縮小化、重要な CSS 用のページ キャッシュ プラグインと組み合わせてください。</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q2">ReqLock は Core Web Vitals を改善しますか?</summary><p data-i18n="faq.a2">これにより、サードパーティのレンダリング ブロックとリクエストの停止が軽減され、LCP と TBT が改善される可能性があります。影響は、サイトがどの外部アセットをロードするかによって異なります。 PageSpeed Insights またはブラウザの [ネットワーク] パネルで前後を測定します。</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q3">Google Fontsをブロックするとデザインが壊れてしまいますか？</summary><p data-i18n="faq.a3">ブロックすると Google Font が削除されます。 ReqLock Pro は、代わりにフォント、JS、CSS を自己ホストしてローカライズできるため、デザインは独自のサーバーから動作し続けます。</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q4">ReqLock はどれくらいの速度で動作しますか?</summary><p data-i18n="faq.a4">ブロックされた通話は 0 ミリ秒の待機ですぐに失敗します。プロローカライズされたアセットは、バックグラウンド キャッシュのダウンロードが完了した後、ローカルで提供されます。 Query Monitor、ブラウザの Network パネル、または PageSpeed Insights を使用して再テストします。</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q5">ReqLock は WP Rocket、LiteSpeed Cache、または Cloudflare で動作しますか?</summary><p data-i18n="faq.a5">はい。 ReqLock はアウトバウンド呼び出しとレンダリングされた HTML で動作するため、既存のキャッシュ プラグイン、CDN、ホスティング スタックと並行して動作します。エッジ キャッシュについても、RACKSET CDN の Speed Bundle を参照してください。</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q6">スピードを上げるためには Pro が必要ですか?</summary><p data-i18n="faq.a6">Free は外部呼び出しをブロックし、タイムアウトの上限を適用します。 Pro では、サードパーティの機能を損なうことなく、アセットのローカリゼーション、クリックしてロードする埋め込み、遅延ロードされる画像、低速ホストの検出、速度を高めるための自動ブロックが追加されます。</p></details>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="cta-band">
-      <h2 data-i18n="cta.h2">サイトを自らのトラフィックの主導権の下に。</h2>
-      <p data-i18n="cta.p">GPL-2.0 のもとで無料・オープンソース。WordPress ディレクトリからインストールするか、GitHub でソースを入手してください。</p>
+      <h2 data-i18n="cta.h2">WordPress の速度をコントロールしましょう。</h2>
+      <p data-i18n="cta.p">無料で始めるか、アセットのローカリゼーション、遅延読み込み、低速ホストの検出を行う Pro を入手してください。 Speed Bundle は、エッジ配信用の RACKSET CDN を追加します。</p>
       <div class="hero-btns">
-        <a class="btn btn-solid-light" href="https://ja.wordpress.org/plugins/reqlock/"><span data-i18n="cta.btn1">WordPress.org で入手</span></a>
-        <a class="btn btn-light" href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-ja.txt"><span data-i18n="cta.btn2">GitHub で見る</span></a>
+        <a class="btn btn-solid-light" href="https://my.rackset.com/app/reqlock"><span data-i18n="cta.btn1">ReqLock プロを入手</span></a>
+        <a class="btn btn-light" href="https://ja.wordpress.org/plugins/reqlock/"><span data-i18n="cta.btn2">無料のプラグインをインストールする</span></a>
       </div>
     </div>
   </div>
@@ -488,6 +725,7 @@ gtag('config', 'AW-17017909520');
       <a href="https://ja.wordpress.org/plugins/reqlock/">WordPress.org</a>
       <a href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-ja.txt">GitHub</a>
       <a href="https://reqlock.com/docs/" data-i18n="nav.docs">ドキュメント</a>
+      <a href="https://reqlock.com/docs/speed-optimization/" data-i18n="nav.speeddocs">速度ガイド</a>
       <a href="#blocks" data-i18n="nav.blocks">遮断する対象</a>
       <a href="#how" data-i18n="nav.how">仕組み</a>
     </div>
@@ -496,7 +734,7 @@ gtag('config', 'AW-17017909520');
 </footer>
 
 
-<script id="rql-rt" type="application/json">{"lang":"ja","langs":[{"code":"en","name":"English","url":"https://reqlock.com/"},{"code":"de","name":"Deutsch","url":"https://reqlock.com/de/"},{"code":"es","name":"Español","url":"https://reqlock.com/es/"},{"code":"fr","name":"Français","url":"https://reqlock.com/fr/"},{"code":"fa","name":"فارسی","url":"https://reqlock.com/fa/"},{"code":"ja","name":"日本語","url":"https://reqlock.com/ja/"},{"code":"zh","name":"简体中文","url":"https://reqlock.com/zh/"}],"demo":{"stateOff":"オフ — サイトは自由にインターネットへ到達","stateOn":"オン — 到達できるのは自分のドメインのみ","footOff":"サーバーから出ていく呼び出し","footOn":"即座に失敗 — タイムアウトなし、データ送信なし","blocked":"ブロック","sent":"送信","blockedword":"ブロック"}}</script>
+<script id="rql-rt" type="application/json">{"lang":"ja","langs":[{"code":"en","name":"English","url":"https://reqlock.com/"},{"code":"de","name":"Deutsch","url":"https://reqlock.com/de/"},{"code":"es","name":"Español","url":"https://reqlock.com/es/"},{"code":"fr","name":"Français","url":"https://reqlock.com/fr/"},{"code":"fa","name":"فارسی","url":"https://reqlock.com/fa/"},{"code":"ja","name":"日本語","url":"https://reqlock.com/ja/"},{"code":"zh","name":"简体中文","url":"https://reqlock.com/zh/"}],"demo":{"stateOff":"オフ - 外部呼び出しが遅いとページが停止する可能性があります","stateOn":"オン — ブロックされた通話は即座に失敗し、待ち時間はありません","footOff":"ネットワークタイムアウトを待っている外部呼び出し","footOn":"0ms でブロック — タイムアウトなし、データ送信なし","blocked":"ブロック","sent":"遅い","blockedword":"ブロック"}}</script>
 <script>
 (function(){
   var RT=JSON.parse(document.getElementById('rql-rt').textContent);

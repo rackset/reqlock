@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://reqlock.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/de/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/es/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/fr/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/fa/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/ja/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://reqlock.com/zh/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://reqlock.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://reqlock.com/de/"/>
@@ -86,30 +86,34 @@
   </url>
   <url>
     <loc>https://reqlock.com/docs/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/configuration/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/how-it-works/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://reqlock.com/docs/speed-optimization/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/features/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/pro/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/developers/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://reqlock.com/docs/troubleshooting/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

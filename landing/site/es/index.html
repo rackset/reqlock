@@ -12,8 +12,8 @@ gtag('config', 'AW-17017909520');
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ReqLock — Un cortafuegos de salida para WordPress</title>
-<meta name="description" content="ReqLock es un plugin de WordPress con interruptor principal que desarma las llamadas a internet externas del núcleo, los temas y los plugins — para resiliencia, rendimiento, privacidad y desarrollo sin conexión. Un solo interruptor, totalmente reversible." />
+<title>ReqLock: soluciona llamadas externas lentas de WordPress y acelera WordPress</title>
+<meta name="description" content="Bloquee llamadas externas lentas de WordPress, hospede fuentes de Google y elimine solicitudes de terceros. ReqLock Pro acelera el front-end y wp-admin desde $4.90/mes." />
 <meta name="theme-color" content="#5e16eb" />
 <!-- Core UI uses system fonts, inline SVG, inline i18n, no CDN; Google tag loads for campaign measurement. -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235e16eb'/><stop offset='1' stop-color='%233858e9'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M22 28v-4a10 10 0 0 1 20 0v4h3a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V31a3 3 0 0 1 3-3h3zm5 0h10v-4a5 5 0 0 0-10 0v4z' fill='%23fff'/><circle cx='32' cy='38' r='3.4' fill='%23f4a91e'/><rect x='30.4' y='38' width='3.2' height='6' rx='1.6' fill='%23f4a91e'/></svg>" />
@@ -184,6 +184,62 @@ gtag('config', 'AW-17017909520');
   [dir=rtl] .demo-bar .url{margin-left:0;margin-right:10px}
   [dir=rtl]{letter-spacing:0}
   [dir=rtl] .hero h1,[dir=rtl] .sec-head h2{letter-spacing:0}
+
+  /* Speed-first rebuild additions */
+  .soft-band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .qual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .qual-card{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+  .qual-card .num{font-weight:850;font-size:13px;color:var(--purple);background:rgba(94,22,235,.09);border-radius:8px;padding:4px 8px;flex:none}
+  .qual-card p{font-size:15px;color:var(--ink);margin:0}
+  .warn-box{margin-top:18px;border:1px solid #f0c36d;background:#fffbef;border-radius:14px;padding:18px 20px}
+  .warn-box strong{display:block;font-size:16px;margin-bottom:6px;color:#8a5a00}
+  .warn-box p{font-size:14.5px;color:#5f532f;margin:0}
+  .table-wrap{overflow-x:auto;max-width:900px;margin:0 auto}
+  .cmp-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+  .cmp-table th,.cmp-table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp-table th{background:var(--soft2);font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+  .cmp-table tr:last-child td{border-bottom:0}
+  .cmp-table td:not(:first-child),.cmp-table th:not(:first-child){text-align:center;width:20%}
+  .cmp-table .yes{color:var(--green);font-weight:700}
+  .cmp-table .no{color:var(--red);font-weight:700}
+  .cmp-table .partial{color:#a66a00;font-weight:700}
+  .center-note{text-align:center;color:var(--muted);font-size:14.5px;max-width:760px;margin:20px auto 0}
+  .test-steps{list-style:none;counter-reset:ts;max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .test-steps li{counter-increment:ts;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;font-size:15px}
+  .test-steps li::before{content:counter(ts);font-weight:850;color:var(--purple);background:rgba(94,22,235,.09);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:13px;flex:none}
+  .plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .plan-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+  .plan-card.featured{border-color:var(--purple);box-shadow:0 16px 36px -20px rgba(94,22,235,.35)}
+  .plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .plan-card h3{font-size:19px;margin:0 0 4px}
+  .plan-sites{font-size:13.5px;color:var(--muted);margin:0 0 12px;min-height:22px}
+  .plan-price{font-size:30px;font-weight:850;letter-spacing:-.03em;line-height:1.05;margin:0 0 4px}
+  .plan-price span{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan-alt{font-size:12.5px;color:var(--muted);margin:0 0 14px;min-height:34px}
+  .plan-feature{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0 0 14px}
+  .plan-card .btn{width:100%;justify-content:center;margin-top:auto}
+  .plan-link{display:block;text-align:center;font-size:12.5px;color:var(--purple);font-weight:600;margin-top:10px}
+  .bundle-card{margin-top:22px;background:linear-gradient(135deg,rgba(94,22,235,.08),rgba(56,88,233,.08));border:2px solid var(--purple);border-radius:20px;padding:24px}
+  .bundle-card .badge-pop{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .bundle-card h3{font-size:24px;letter-spacing:-.02em;margin:0 0 3px}
+  .bundle-sub{color:var(--muted);font-size:15px;margin:0 0 10px}
+  .bundle-price .big{font-size:34px;font-weight:850;letter-spacing:-.03em}
+  .bundle-price span.unit{color:var(--muted);font-size:14px;font-weight:600}
+  .bundle-sep{font-size:13.5px;color:var(--muted);margin:4px 0 16px}
+  .bundle-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+  .bundle-feat{display:grid;gap:8px}
+  .bundle-feat li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+  .bundle-feat li::before{content:"✓";color:var(--purple);font-weight:800;flex:none}
+  .faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq-item{border:1px solid var(--line);background:#fff;border-radius:13px;padding:0 18px}
+  .faq-item summary{cursor:pointer;font-weight:750;font-size:15.5px;padding:16px 26px 16px 0;position:relative;list-style:none}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";position:absolute;right:0;top:14px;font-size:20px;color:var(--purple);font-weight:700}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-item p{color:var(--muted);font-size:14.5px;padding:0 0 17px;margin:0}
+  @media(max-width:980px){.plan-grid{grid-template-columns:repeat(2,1fr)}.bundle-cols{grid-template-columns:1fr}}
+  @media(max-width:700px){.qual-grid{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}}
+
 </style>
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
   <link rel="canonical" href="https://reqlock.com/es/" />
@@ -197,8 +253,8 @@ gtag('config', 'AW-17017909520');
   <link rel="alternate" hreflang="zh-Hans" href="https://reqlock.com/zh/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ReqLock" />
-  <meta property="og:title" content="ReqLock — Un cortafuegos de salida para WordPress" />
-  <meta property="og:description" content="ReqLock es un plugin de WordPress con interruptor principal que desarma las llamadas a internet externas del núcleo, los temas y los plugins — para resiliencia, rendimiento, privacidad y desarrollo sin conexión. Un solo interruptor, totalmente reversible." />
+  <meta property="og:title" content="ReqLock: soluciona llamadas externas lentas de WordPress y acelera WordPress" />
+  <meta property="og:description" content="Bloquee llamadas externas lentas de WordPress, hospede fuentes de Google y elimine solicitudes de terceros. ReqLock Pro acelera el front-end y wp-admin desde $4.90/mes." />
   <meta property="og:url" content="https://reqlock.com/es/" />
   <meta property="og:image" content="https://reqlock.com/og.png" />
   <meta property="og:image:width" content="1544" />
@@ -211,10 +267,11 @@ gtag('config', 'AW-17017909520');
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ReqLock — Un cortafuegos de salida para WordPress" />
-  <meta name="twitter:description" content="ReqLock es un plugin de WordPress con interruptor principal que desarma las llamadas a internet externas del núcleo, los temas y los plugins — para resiliencia, rendimiento, privacidad y desarrollo sin conexión. Un solo interruptor, totalmente reversible." />
+  <meta name="twitter:title" content="ReqLock: soluciona llamadas externas lentas de WordPress y acelera WordPress" />
+  <meta name="twitter:description" content="Bloquee llamadas externas lentas de WordPress, hospede fuentes de Google y elimine solicitudes de terceros. ReqLock Pro acelera el front-end y wp-admin desde $4.90/mes." />
   <meta name="twitter:image" content="https://reqlock.com/og.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ReqLock", "description": "ReqLock es un plugin de WordPress con interruptor principal que desarma las llamadas a internet externas del núcleo, los temas y los plugins — para resiliencia, rendimiento, privacidad y desarrollo sin conexión. Un solo interruptor, totalmente reversible.", "applicationCategory": "SecurityApplication", "operatingSystem": "WordPress", "url": "https://reqlock.com/es/", "inLanguage": "es", "image": "https://reqlock.com/og.png", "softwareLicense": "GPL-2.0-or-later", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Rackset DevOps Team", "url": "https://rackset.com/"}, "downloadUrl": "https://es.wordpress.org/plugins/reqlock/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ReqLock", "description": "Bloquee llamadas externas lentas de WordPress, hospede fuentes de Google y elimine solicitudes de terceros. ReqLock Pro acelera el front-end y wp-admin desde $4.90/mes.", "applicationCategory": "SecurityApplication", "operatingSystem": "WordPress", "url": "https://reqlock.com/es/", "inLanguage": "es", "image": "https://reqlock.com/og.png", "softwareLicense": "GPL-2.0-or-later", "isAccessibleForFree": true, "offers": [{"@type": "Offer", "name": "ReqLock Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "ReqLock Pro Solo Monthly", "price": "4.90", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "4.90", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "ReqLock Pro Solo Annual", "price": "49.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "ReqLock Speed Bundle Monthly", "price": "9.90", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.90", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "ReqLock Speed Bundle Annual", "price": "99.00", "priceCurrency": "USD"}], "author": {"@type": "Organization", "name": "Rackset DevOps Team", "url": "https://rackset.com/"}, "downloadUrl": "https://es.wordpress.org/plugins/reqlock/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿ReqLock es un complemento de almacenamiento en caché?", "acceptedAnswer": {"@type": "Answer", "text": "No. ReqLock elimina los bloqueos de la red externa y los activos de terceros. Combínelo con un complemento de caché de página para almacenamiento en caché de HTML, minificación y CSS crítico."}}, {"@type": "Question", "name": "¿ReqLock mejorará Core Web Vitals?", "acceptedAnswer": {"@type": "Answer", "text": "Puede reducir el bloqueo de renderizado de terceros y las paradas de solicitudes, lo que puede mejorar LCP y TBT. El impacto depende de qué activos externos cargue su sitio; Mide el antes y el después con PageSpeed ​​Insights o el panel de red de tu navegador."}}, {"@type": "Question", "name": "¿Bloquear Google Fonts dañará mi diseño?", "acceptedAnswer": {"@type": "Answer", "text": "El bloqueo elimina Google Fonts. ReqLock Pro puede autohospedar y localizar fuentes, JS y CSS, para que su diseño siga funcionando desde su propio servidor."}}, {"@type": "Question", "name": "¿Qué tan rápido funciona ReqLock?", "acceptedAnswer": {"@type": "Answer", "text": "Las llamadas bloqueadas fallan inmediatamente con una espera de 0 ms. Los recursos prolocalizados se entregan localmente una vez que se completa la descarga de la caché en segundo plano. Vuelva a realizar la prueba con Query Monitor, el panel de red de su navegador o PageSpeed ​​Insights."}}, {"@type": "Question", "name": "¿ReqLock funciona con WP Rocket, LiteSpeed ​​Cache o Cloudflare?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. ReqLock funciona con llamadas salientes y HTML renderizado, por lo que se ubica junto con su complemento de caché, CDN y pila de alojamiento existentes. Para el almacenamiento en caché perimetral también, consulte el paquete Speed ​​con RACKSET CDN."}}, {"@type": "Question", "name": "¿Necesito Pro para mayor velocidad?", "acceptedAnswer": {"@type": "Answer", "text": "Free bloquea llamadas externas y aplica el límite de tiempo de espera. Pro agrega localización de activos, incrustaciones de clic para cargar, imágenes cargadas de forma diferida, detección de host lento y bloqueo automático para mayor velocidad sin interrumpir la funcionalidad de terceros."}}]}</script>
 </head>
 <body>
 
@@ -225,11 +282,11 @@ gtag('config', 'AW-17017909520');
       <span class="bt">ReqLock</span>
     </a>
     <nav class="nav-links">
-      <a class="lnk" href="#why" data-i18n="nav.why">Por qué</a>
+      <a class="lnk" href="#speed" data-i18n="nav.speed">Velocidad</a>
       <a class="lnk" href="#blocks" data-i18n="nav.blocks">Qué bloquea</a>
       <a class="lnk" href="#how" data-i18n="nav.how">Cómo funciona</a>
       <a class="lnk" href="#features" data-i18n="nav.features">Características</a>
-      <a class="lnk" href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a class="lnk" href="#pricing" data-i18n="nav.pricing">Precios</a>
       <a class="lnk" href="https://reqlock.com/docs/" data-i18n="nav.docs">Docs</a>
     </nav>
     <div class="nav-cta">
@@ -238,7 +295,7 @@ gtag('config', 'AW-17017909520');
         <select id="lang" aria-label="Language"></select>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </span>
-      <a class="btn btn-primary nav-get" href="https://es.wordpress.org/plugins/reqlock/"><span data-i18n="nav.getplugin">Consigue el plugin</span></a>
+      <a class="btn btn-primary nav-get" href="https://my.rackset.com/app/reqlock"><span data-i18n="nav.getpro">Conviértete en profesional</span></a>
     </div>
   </div>
 </header>
@@ -248,24 +305,24 @@ gtag('config', 'AW-17017909520');
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Cortafuegos de salida para WordPress · código abierto</span></span>
-      <h1 data-i18n="hero.h1">Un solo interruptor que <span class="grad-text">silencia cada llamada externa</span> que hace tu sitio WordPress.</h1>
-      <p class="sub" data-i18n="hero.sub">ReqLock desarma las peticiones salientes a internet del núcleo de WordPress, tu tema y tus plugins — tanto en el servidor como en el navegador. Sigue trabajando cuando se corta internet, corta las llamadas lentas de terceros y deja de «llamar a casa».</p>
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Optimización de la velocidad de WordPress · núcleo gratuito + Pro</span></span>
+      <h1 data-i18n="hero.h1">Acelere WordPress <span class="grad-text">eliminando las llamadas externas lentas</span></h1>
+      <p class="sub" data-i18n="hero.sub">ReqLock evita que las fuentes que bloquean el procesamiento, los scripts externos, los rastreadores y las solicitudes de complementos de teléfono de inicio bloqueen su front-end y wp-admin. Las llamadas bloqueadas fallan en 0 ms en lugar de esperar a que se agote el tiempo de espera de la red, y Pro localiza los recursos para que su sitio siga funcionando.</p>
       <p class="alt"><span data-i18n="hero.altlabel">También escrito RequestLock o Request Lock.</span></p>
       <div class="hero-btns">
-        <a class="btn btn-primary" href="https://es.wordpress.org/plugins/reqlock/">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-8.5 10a8.5 8.5 0 0 1 .8-3.6l4.6 12.6A8.5 8.5 0 0 1 3.5 12Zm8.5 8.5c-.8 0-1.6-.1-2.3-.3l2.5-7.2 2.5 6.9.1.1a8.5 8.5 0 0 1-2.8.5Zm1.2-12.5c.5 0 1-.1 1-.1.4 0 .4.7-.1.7 0 0-.5.1-1 .1l3 9 1.8-6c.4-1.3 0-2.2-.4-2.9-.3-.6-.7-1-.7-1.6 0-.7.6-1.4 1.4-1.4h.1A8.5 8.5 0 0 0 7.7 4.2c.2 0 .4 0 .5.1.8 0 2-.1 2-.1.5 0 .5.7 0 .7 0 0-.5.1-1 .1l3 8.8 1-3c.4-1.1-.1-1.9-.3-2.4Z"/></svg>
-          <span data-i18n="hero.cta1">Consíguelo en WordPress.org</span>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <span data-i18n="hero.cta1">Obtenga ReqLock Pro: desde $4,90/mes</span>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-es_ES.txt">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-          <span data-i18n="hero.cta2">Ver el código</span>
+        <a class="btn btn-ghost" href="https://es.wordpress.org/plugins/reqlock/">
+          <span data-i18n="hero.cta2">Instalar complemento gratuito</span>
         </a>
       </div>
       <div class="trust">
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust1">GPL-2.0 · 100% gratis</span></span>
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust2">Sin cuenta, sin telemetría</span></span>
-        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust3">Inerte cuando está apagado</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust1">Funciona con cachés de páginas</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust2">Sin configuración de servidor</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust3">Núcleo libre GPL-2.0</span></span>
+        <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <span data-i18n="hero.trust4">Licencia instantánea</span></span>
       </div>
     </div>
 
@@ -278,7 +335,7 @@ gtag('config', 'AW-17017909520');
         <div class="switch-row">
           <span class="lbl">
             <span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-            <span><span data-i18n="demo.master">Interruptor principal de ReqLock</span><small id="state-txt">Apagado — el sitio accede a internet libremente</small></span>
+            <span><span data-i18n="demo.master">Protector de velocidad ReqLock</span><small id="state-txt" data-i18n="demo.state.off">Desactivado: las llamadas externas lentas pueden bloquear la página</small></span>
           </span>
           <label class="toggle" title="Toggle ReqLock">
             <input type="checkbox" id="master" aria-label="ReqLock master switch">
@@ -286,17 +343,142 @@ gtag('config', 'AW-17017909520');
           </label>
         </div>
         <ul class="reqs" id="reqs">
-          <li class="req ext" data-ext="1"><span class="host">api.openai.com/v1/chat</span><span class="tag pending">enviada</span></li>
-          <li class="req ext" data-ext="1"><span class="host">fonts.googleapis.com/css</span><span class="tag pending">enviada</span></li>
-          <li class="req ext" data-ext="1"><span class="host">www.google-analytics.com</span><span class="tag pending">enviada</span></li>
-          <li class="req ext" data-ext="1"><span class="host">api.wordpress.org/update</span><span class="tag pending">enviada</span></li>
+          <li class="req ext" data-ext="1"><span class="host">fonts.googleapis.com/css2</span><span class="tag pending">lento</span></li>
+          <li class="req ext" data-ext="1"><span class="host">www.googletagmanager.com/gtag/js</span><span class="tag pending">lento</span></li>
+          <li class="req ext" data-ext="1"><span class="host">api.wordpress.org/core/version-check</span><span class="tag pending">lento</span></li>
+          <li class="req ext" data-ext="1"><span class="host">license.vendor.com/check</span><span class="tag pending">lento</span></li>
           <li class="req"><span class="host">your-site.com/wp-json</span><span class="tag allow" data-i18n="demo.allowed">PERMITIDA</span></li>
         </ul>
         <div class="demo-foot">
-          <span id="foot-txt">Llamadas saliendo del servidor</span>
+          <span id="foot-txt" data-i18n="demo.foot.off">Llamadas externas en espera de tiempos de espera de red</span>
           <span class="count-pill" id="count">0 bloqueada</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+<section id="qual" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="qual.kicker">Diagnóstico rápido</div>
+      <h2 data-i18n="qual.h2">¿Su sitio WordPress lento es causado por llamadas externas?</h2>
+      <p data-i18n="qual.p">ReqLock apunta a un tipo específico de lentitud y le indica cuándo no es la solución adecuada.</p>
+    </div>
+    <div class="qual-grid">
+      <div class="qual-card"><span class="num">01</span><p data-i18n="qual.s1">wp-admin tarda más de 10 segundos en abrir complementos, actualizaciones o el panel.</p></div>
+      <div class="qual-card"><span class="num">02</span><p data-i18n="qual.s2">PageSpeed ​​Insights o su navegador marcan Google Fonts, scripts de terceros o incrustaciones.</p></div>
+      <div class="qual-card"><span class="num">03</span><p data-i18n="qual.s3">Los complementos se quedan esperando verificaciones de licencias, API o webhooks.</p></div>
+      <div class="qual-card"><span class="num">04</span><p data-i18n="qual.s4">El sitio todavía parece lento incluso después de instalar un complemento de almacenamiento en caché.</p></div>
+    </div>
+    <div class="warn-box">
+      <strong data-i18n="qual.warn.title">ReqLock no solucionará el alojamiento lento, TTFB, imágenes locales grandes o la falta de caché de una página.</strong>
+      <p data-i18n="qual.warn.p">Si esos son sus obstáculos, solucione primero el almacenamiento en caché, la optimización de imágenes o el alojamiento. ReqLock es para bloqueos causados ​​por llamadas HTTP externas y activos de terceros, y funciona junto con su complemento de caché.</p>
+    </div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="speed.kicker">motor de velocidad</div>
+      <h2 data-i18n="speed.h2">Donde ReqLock ahorra tiempo en WordPress</h2>
+      <p data-i18n="speed.p">Cuatro optimizaciones enfocadas que atacan los retrasos externos en la capa de red, no otro contenedor de caché.</p>
+    </div>
+    <div class="jobs">
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+        <h3 data-i18n="speed1.h">API HTTP de WP a prueba de fallos</h3>
+        <p data-i18n="speed1.p">Las llamadas salientes bloqueadas regresan instantáneamente en lugar de detenerse en los tiempos de espera. Esto acelera las solicitudes de wp-admin, cron, AJAX y front-end cuando los complementos llaman a casa.</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m17 15 3 3-3 3"/></svg></span>
+        <h3 data-i18n="speed2.h">Quitar recursos que bloquean el renderizado</h3>
+        <p data-i18n="speed2.p">Elimina fuentes, scripts, análisis y rastreadores externos de Google del HTML renderizado antes de que el navegador realice una solicitud, lo que reduce el tiempo de espera de DNS, TLS y de terceros.</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg></span>
+        <h3 data-i18n="speed3.h">Localizar fuentes, JS y CSS (Pro)</h3>
+        <p data-i18n="speed3.p">Descarga fuentes externas, JavaScript y CSS en tu caché de cargas y reescribe las URL en tu propio servidor, para que la velocidad no afecte a la funcionalidad.</p>
+      </div>
+      <div class="job">
+        <span class="ji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="4" width="14" height="12" rx="2"/><path d="m10 10 3 2-3 2Z"/><path d="M8 20h8"/></svg></span>
+        <h3 data-i18n="speed4.h">Carga diferida y detecta hosts lentos (Pro)</h3>
+        <p data-i18n="speed4.p">Pospone las incrustaciones de YouTube/Maps con fachadas de hacer clic para cargar, agrega carga diferida a las imágenes, registra la latencia por host y, opcionalmente, bloquea automáticamente los hosts que ralentizan constantemente.</p>
+      </div>
+    </div>
+    <p class="center-note" data-i18n="speed.note">ReqLock no reemplaza un complemento de caché: elimina las llamadas lentas de terceros y las paradas salientes que el almacenamiento en caché de páginas no puede solucionar. Mantenga su caché y CDN existentes.</p>
+  </div>
+</section>
+
+<div class="blocks-wrap" id="compare">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker grad-text" data-i18n="compare.kicker">Pila de velocidad</div>
+        <h2 data-i18n="compare.h2">ReqLock + su complemento de caché = pila de velocidad completa</h2>
+        <p data-i18n="compare.p">Conserve su complemento de caché: ReqLock elimina los retrasos de terceros que no puede solucionar.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th data-i18n="compare.th.need">necesidad</th><th data-i18n="compare.th.reqlock">Bloqueo de solicitudes</th><th data-i18n="compare.th.cache">Complemento de caché</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="compare.r1">Detener llamadas HTTP salientes lentas y tiempos de espera</td><td class="yes">✓ <span data-i18n="common.yes">si</span></td><td class="no">✗ <span data-i18n="common.no">No</span></td></tr>
+            <tr><td data-i18n="compare.r2">Bloquear o alojar fuentes de Google, JS externos y rastreadores</td><td class="yes">✓ <span data-i18n="common.yes">si</span></td><td class="partial">~ <span data-i18n="common.partial">Parcial</span></td></tr>
+            <tr><td data-i18n="compare.r3">Incrustaciones de hacer clic para cargar, imágenes diferidas, detección de host lento</td><td class="yes">✓ <span data-i18n="common.yes_pro">Sí (profesional)</span></td><td class="partial">~ <span data-i18n="common.partial">Parcial</span></td></tr>
+            <tr><td data-i18n="compare.r4">Caché de página HTML, minimizar, combinar, CSS crítico</td><td class="no">✗ <span data-i18n="common.no">No</span></td><td class="yes">✓ <span data-i18n="common.yes">si</span></td></tr>
+            <tr><td data-i18n="compare.r5">Funciona junto con su pila existente</td><td class="yes">✓ <span data-i18n="common.yes">si</span></td><td class="yes">✓ <span data-i18n="common.yes">si</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="free-pro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="fvp.kicker">Núcleo libre · Velocidad profesional</div>
+      <h2 data-i18n="fvp.h2">Lo que obtienes gratis y lo que Pro agrega para aumentar la velocidad</h2>
+      <p data-i18n="fvp.p">El complemento gratuito bloquea las llamadas externas y limita el tiempo de espera. Pro agrega las herramientas que aceleran los activos externos sin dañar su sitio.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead><tr><th data-i18n="fvp.th.feature">Característica</th><th data-i18n="fvp.th.free">Gratis</th><th data-i18n="fvp.th.pro">profesional</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="fvp.r1">Bloquee todas las llamadas externas con un interruptor maestro</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r2">Bloqueo por categoría + lista de permitidos</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r3">Límite de tiempo de espera para llamadas externas permitidas</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r4">Localice fuentes externas, JS y CSS (autohospedaje)</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r5">Hacer clic para cargar iframes + imágenes de carga diferida</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r6">Detección de latencia de host lento + bloqueo automático</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td data-i18n="fvp.r7">Capacidad de lista de bloqueo</td><td><span data-i18n="common.limited">Hasta 2 anfitriones</span></td><td><span data-i18n="common.unlimited">Ilimitado + comodines</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hero-btns" style="justify-content:center;margin-top:24px">
+      <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" data-i18n="fvp.cta1">Obtenga ReqLock Pro</a>
+      <a class="btn btn-ghost" href="https://es.wordpress.org/plugins/reqlock/" data-i18n="fvp.cta2">Instalar complemento gratuito</a>
+    </div>
+  </div>
+</section>
+
+<section id="test" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="test.kicker">Diagnóstico de 60 segundos</div>
+      <h2 data-i18n="test.h2">Vea lo que está esperando su lento sitio de WordPress</h2>
+      <p data-i18n="test.p">Sin configuración de servidor. Funciona con cualquier complemento o host de caché.</p>
+    </div>
+    <ol class="test-steps">
+      <li data-i18n="test.s1">Instale el complemento gratuito ReqLock de WordPress.org.</li>
+      <li data-i18n="test.s2">Active el registro de hosts detectados (habilitado de forma predeterminada).</li>
+      <li data-i18n="test.s3">Abra su página más lenta o la pantalla de wp-admin y vuelva a cargarla.</li>
+      <li data-i18n="test.s4">Compruebe qué hosts externos aparecen y cuánto tiempo tardan.</li>
+      <li data-i18n="test.s5">Bloquee o localice los peores hosts y luego vuelva a realizar la prueba con Query Monitor, el panel de red de su navegador o PageSpeed ​​Insights.</li>
+    </ol>
+    <div class="hero-btns" style="justify-content:center;margin-top:24px">
+      <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" data-i18n="test.cta1">Obtenga ReqLock Pro: desde $4,90/mes</a>
+      <a class="btn btn-ghost" href="https://es.wordpress.org/plugins/reqlock/" data-i18n="test.cta2">Instalar complemento gratuito</a>
     </div>
   </div>
 </section>
@@ -429,50 +611,105 @@ gtag('config', 'AW-17017909520');
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker grad-text" data-i18n="pricing.kicker">Free core · optional Pro</div>
-      <h2 data-i18n="pricing.h2">Start free. Upgrade when you want more.</h2>
-      <p data-i18n="pricing.p">The free plugin is the complete outbound firewall. ReqLock Pro adds performance &amp; privacy automation on top.</p>
+      <div class="kicker grad-text" data-i18n="pricing.kicker">Mensual o anual · desde $4.90</div>
+      <h2 data-i18n="pricing.h2">Comienza desde $4.90/mes. Actualice cuando necesite más sitios.</h2>
+      <p data-i18n="pricing.p">Todos los planes Pro incluyen todas las funciones Pro. La facturación anual ahorra alrededor del 17% (2 meses gratis). Sin tarifa de instalación.</p>
     </div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;max-width:880px;margin:0 auto">
-      <div style="flex:1;min-width:260px;border:1px solid var(--line);border-radius:16px;padding:24px">
-        <h3 style="margin:0 0 4px;font-size:20px" data-i18n="price.free.name">Free</h3>
-        <div style="font-size:34px;font-weight:800;margin:6px 0"><span data-i18n="price.free.amt">$0</span></div>
-        <p style="color:var(--muted);margin:0 0 14px" data-i18n="price.free.tag">The complete egress firewall — forever free, GPL-2.0.</p>
-        <ul style="list-style:none;padding:0;margin:0 0 18px;line-height:1.9">
-          <li data-i18n="price.free.f1">✓ Master switch — block all external calls</li>
-          <li data-i18n="price.free.f2">✓ Per-category toggles + allow-list</li>
-          <li data-i18n="price.free.f3">✓ Detected-hosts panel with source attribution</li>
-          <li data-i18n="price.free.f4">✓ Block-list mode (up to 2 hosts)</li>
-        </ul>
-        <a class="btn btn-primary" href="https://es.wordpress.org/plugins/reqlock/" style="width:100%;justify-content:center" data-i18n="price.free.cta">Get it on WordPress.org</a>
-      </div>
-      <div style="flex:1;min-width:260px;border:2px solid #2271b1;border-radius:16px;padding:24px;position:relative">
-        <div style="position:absolute;top:-12px;right:18px;background:#2271b1;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px" data-i18n="price.pro.badge">Available now</div>
-        <h3 style="margin:0 0 4px;font-size:20px" data-i18n="price.pro.name">Pro</h3>
-        <div style="font-size:34px;font-weight:800;margin:6px 0"><span data-i18n="price.pro.amt">from $49</span><small style="font-size:15px;font-weight:600;color:var(--muted)" data-i18n="price.pro.per">/year</small></div>
-        <p style="color:var(--muted);margin:0 0 14px" data-i18n="price.pro.tag">Everything in Free, plus automation:</p>
-        <ul style="list-style:none;padding:0;margin:0 0 18px;line-height:1.9">
-          <li data-i18n="price.pro.f1">★ Localize external fonts, JS &amp; CSS (GDPR, faster)</li>
-          <li data-i18n="price.pro.f2">★ Serve cached resources during an outage</li>
-          <li data-i18n="price.pro.f3">★ Lazy-load embeds &amp; images</li>
-          <li data-i18n="price.pro.f4">★ Auto-detect &amp; block slow hosts</li>
-          <li data-i18n="price.pro.f5">★ Unlimited block-list + *.wildcard subdomains</li>
-        </ul>
-        <a class="btn btn-primary" href="https://my.rackset.com/app/reqlock" style="width:100%;justify-content:center" data-i18n="price.pro.cta">Get ReqLock Pro</a>
-      </div>
+    <div class="plan-grid">
+      <article class="plan-card">
+        <h3 data-i18n="plan.solo.name">en solitario</h3>
+        <p class="plan-sites" data-i18n="plan.solo.sites">1 sitio de WordPress</p>
+        <div class="plan-price">$4.90 <span data-i18n="pricing.per_mo">/ mes</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">o</span> $49<span data-i18n="pricing.per_yr">/ año</span> — <span data-i18n="pricing.save_solo">ahorra $9.80/año</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">Todas las funciones de ReqLock Pro incluidas</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=118&amp;cycle=monthly" data-i18n="plan.solo.cta">Ponte en solitario</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=118&amp;cycle=annual"><span data-i18n="pricing.pay_annual">Paga anualmente</span> — $49</a>
+      </article>
+      <article class="plan-card featured">
+        <span class="plan-badge" data-i18n="plan.popular">mas popular</span>
+        <h3 data-i18n="plan.team.name">equipo</h3>
+        <p class="plan-sites" data-i18n="plan.team.sites">Hasta 5 sitios de WordPress</p>
+        <div class="plan-price">$9.90 <span data-i18n="pricing.per_mo">/ mes</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">o</span> $99<span data-i18n="pricing.per_yr">/ año</span> — <span data-i18n="pricing.save_team">ahorra $19.80/año</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">Todas las funciones de ReqLock Pro incluidas</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=119&amp;cycle=monthly" data-i18n="plan.team.cta">Obtener equipo</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=119&amp;cycle=annual"><span data-i18n="pricing.pay_annual">Paga anualmente</span> — $99</a>
+      </article>
+      <article class="plan-card">
+        <h3 data-i18n="plan.business.name">Negocios</h3>
+        <p class="plan-sites" data-i18n="plan.business.sites">Hasta 100 sitios de WordPress</p>
+        <div class="plan-price">$17.90 <span data-i18n="pricing.per_mo">/ mes</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">o</span> $179<span data-i18n="pricing.per_yr">/ año</span> — <span data-i18n="pricing.save_business">ahorre $35.80/año</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">Todas las funciones de ReqLock Pro incluidas</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=120&amp;cycle=monthly" data-i18n="plan.business.cta">conseguir negocio</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=120&amp;cycle=annual"><span data-i18n="pricing.pay_annual">Paga anualmente</span> — $179</a>
+      </article>
+      <article class="plan-card">
+        <h3 data-i18n="plan.agency.name">Agencia</h3>
+        <p class="plan-sites" data-i18n="plan.agency.sites">Sitios ilimitados de WordPress</p>
+        <div class="plan-price">$29.90 <span data-i18n="pricing.per_mo">/ mes</span></div>
+        <p class="plan-alt"><span data-i18n="pricing.or">o</span> $299<span data-i18n="pricing.per_yr">/ año</span> — <span data-i18n="pricing.save_agency">Ahorre $59.80/año</span></p>
+        <p class="plan-feature" data-i18n="pricing.pro_feature">Todas las funciones de ReqLock Pro incluidas</p>
+        <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=121&amp;cycle=monthly" data-i18n="plan.agency.cta">Obtener agencia</a>
+        <a class="plan-link" href="https://my.rackset.com/app/?plan=121&amp;cycle=annual"><span data-i18n="pricing.pay_annual">Paga anualmente</span> — $299</a>
+      </article>
     </div>
-    <p style="text-align:center;color:var(--muted);margin-top:18px;font-size:14px" data-i18n="price.tiers">Pro plans: 1 site $49 · 5 sites $99 · 100 sites $179 · unlimited $299 — per year.</p>
+
+    <article class="bundle-card">
+      <div class="bundle-cols">
+        <div>
+          <span class="badge-pop" data-i18n="bundle.badge">La mejor relación calidad-precio</span>
+          <h3 data-i18n="bundle.name">Paquete de velocidad</h3>
+          <p class="bundle-sub" data-i18n="bundle.sub">ReqLock Pro Solo + RACKSET CDN Borde inicial</p>
+          <div class="bundle-price"><span class="big">$9.90</span> <span class="unit" data-i18n="pricing.per_mo">/ mes</span> <span class="unit" data-i18n="pricing.or">o</span> <strong>$99</strong> <span class="unit" data-i18n="pricing.per_yr">/ año</span></div>
+          <p class="bundle-sep" data-i18n="bundle.sep">Por separado $11,15/mes o $108,88/año: ahorra con el paquete. Sin tarifa de instalación.</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="https://my.rackset.com/app/?plan=9999&amp;cycle=monthly" data-i18n="bundle.cta_m">Obtenga el paquete Speed: $9,90/mes</a>
+            <a class="btn btn-ghost" href="https://my.rackset.com/app/?plan=9999&amp;cycle=annual" data-i18n="bundle.cta_a">Paga anualmente: $99/año</a>
+          </div>
+        </div>
+        <ul class="bundle-feat">
+          <li data-i18n="bundle.f1">Todo en ReqLock Pro Solo (1 sitio de WordPress)</li>
+          <li data-i18n="bundle.f2">RACKSET CDN Starter Edge: 1 sitio web, 50 GB/mes</li>
+          <li data-i18n="bundle.f3">CDN Anycast global + SSL gratuito + HTTP/3</li>
+          <li data-i18n="bundle.f4">Protección DDoS y firewall + análisis en tiempo real</li>
+          <li data-i18n="bundle.f5">Incorporación asistida de DNS/CDN: sin tarifa de instalación</li>
+        </ul>
+      </div>
+    </article>
+
+    <p class="center-note">
+      <span data-i18n="pricing.free_note">¿Prefieres gratis?</span>
+      <a href="https://es.wordpress.org/plugins/reqlock/" style="color:var(--purple);font-weight:600" data-i18n="pricing.free_link">Instale el complemento principal GPL-2.0 desde WordPress.org</a>.
+    </p>
+  </div>
+</section>
+
+<section id="faq" class="soft-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker grad-text" data-i18n="faq.kicker">Preguntas frecuentes sobre velocidad</div>
+      <h2 data-i18n="faq.h2">Preguntas sobre la velocidad de WordPress, respondidas</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary data-i18n="faq.q1">¿ReqLock es un complemento de almacenamiento en caché?</summary><p data-i18n="faq.a1">No. ReqLock elimina los bloqueos de la red externa y los activos de terceros. Combínelo con un complemento de caché de página para almacenamiento en caché de HTML, minificación y CSS crítico.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q2">¿ReqLock mejorará Core Web Vitals?</summary><p data-i18n="faq.a2">Puede reducir el bloqueo de renderizado de terceros y las paradas de solicitudes, lo que puede mejorar LCP y TBT. El impacto depende de qué activos externos cargue su sitio; Mide el antes y el después con PageSpeed ​​Insights o el panel de red de tu navegador.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q3">¿Bloquear Google Fonts dañará mi diseño?</summary><p data-i18n="faq.a3">El bloqueo elimina Google Fonts. ReqLock Pro puede autohospedar y localizar fuentes, JS y CSS, para que su diseño siga funcionando desde su propio servidor.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q4">¿Qué tan rápido funciona ReqLock?</summary><p data-i18n="faq.a4">Las llamadas bloqueadas fallan inmediatamente con una espera de 0 ms. Los recursos prolocalizados se entregan localmente una vez que se completa la descarga de la caché en segundo plano. Vuelva a realizar la prueba con Query Monitor, el panel de red de su navegador o PageSpeed ​​Insights.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q5">¿ReqLock funciona con WP Rocket, LiteSpeed ​​Cache o Cloudflare?</summary><p data-i18n="faq.a5">Sí. ReqLock funciona con llamadas salientes y HTML renderizado, por lo que se ubica junto con su complemento de caché, CDN y pila de alojamiento existentes. Para el almacenamiento en caché perimetral también, consulte el paquete Speed ​​con RACKSET CDN.</p></details>
+      <details class="faq-item"><summary data-i18n="faq.q6">¿Necesito Pro para mayor velocidad?</summary><p data-i18n="faq.a6">Free bloquea llamadas externas y aplica el límite de tiempo de espera. Pro agrega localización de activos, incrustaciones de clic para cargar, imágenes cargadas de forma diferida, detección de host lento y bloqueo automático para mayor velocidad sin interrumpir la funcionalidad de terceros.</p></details>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="cta-band">
-      <h2 data-i18n="cta.h2">Pon tu sitio en control de su propio tráfico.</h2>
-      <p data-i18n="cta.p">Gratis y de código abierto bajo GPL-2.0. Instálalo desde el directorio de WordPress o consigue el código en GitHub.</p>
+      <h2 data-i18n="cta.h2">Toma el control de la velocidad de tu WordPress.</h2>
+      <p data-i18n="cta.p">Comience gratis u obtenga Pro para localización de activos, carga diferida y detección de host lento. Speed ​​Bundle agrega RACKSET CDN para entrega de borde.</p>
       <div class="hero-btns">
-        <a class="btn btn-solid-light" href="https://es.wordpress.org/plugins/reqlock/"><span data-i18n="cta.btn1">Consíguelo en WordPress.org</span></a>
-        <a class="btn btn-light" href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-es_ES.txt"><span data-i18n="cta.btn2">Ver en GitHub</span></a>
+        <a class="btn btn-solid-light" href="https://my.rackset.com/app/reqlock"><span data-i18n="cta.btn1">Obtenga ReqLock Pro</span></a>
+        <a class="btn btn-light" href="https://es.wordpress.org/plugins/reqlock/"><span data-i18n="cta.btn2">Instalar complemento gratuito</span></a>
       </div>
     </div>
   </div>
@@ -488,6 +725,7 @@ gtag('config', 'AW-17017909520');
       <a href="https://es.wordpress.org/plugins/reqlock/">WordPress.org</a>
       <a href="https://github.com/rackset/reqlock/blob/main/i18n-readme/readme-es_ES.txt">GitHub</a>
       <a href="https://reqlock.com/docs/" data-i18n="nav.docs">Docs</a>
+      <a href="https://reqlock.com/docs/speed-optimization/" data-i18n="nav.speeddocs">guía de velocidad</a>
       <a href="#blocks" data-i18n="nav.blocks">Qué bloquea</a>
       <a href="#how" data-i18n="nav.how">Cómo funciona</a>
     </div>
@@ -496,7 +734,7 @@ gtag('config', 'AW-17017909520');
 </footer>
 
 
-<script id="rql-rt" type="application/json">{"lang":"es","langs":[{"code":"en","name":"English","url":"https://reqlock.com/"},{"code":"de","name":"Deutsch","url":"https://reqlock.com/de/"},{"code":"es","name":"Español","url":"https://reqlock.com/es/"},{"code":"fr","name":"Français","url":"https://reqlock.com/fr/"},{"code":"fa","name":"فارسی","url":"https://reqlock.com/fa/"},{"code":"ja","name":"日本語","url":"https://reqlock.com/ja/"},{"code":"zh","name":"简体中文","url":"https://reqlock.com/zh/"}],"demo":{"stateOff":"Apagado — el sitio accede a internet libremente","stateOn":"Encendido — solo tu propio dominio es accesible","footOff":"Llamadas saliendo del servidor","footOn":"Fallaron al instante — sin tiempo de espera, sin datos enviados","blocked":"BLOQUEADA","sent":"enviada","blockedword":"bloqueada"}}</script>
+<script id="rql-rt" type="application/json">{"lang":"es","langs":[{"code":"en","name":"English","url":"https://reqlock.com/"},{"code":"de","name":"Deutsch","url":"https://reqlock.com/de/"},{"code":"es","name":"Español","url":"https://reqlock.com/es/"},{"code":"fr","name":"Français","url":"https://reqlock.com/fr/"},{"code":"fa","name":"فارسی","url":"https://reqlock.com/fa/"},{"code":"ja","name":"日本語","url":"https://reqlock.com/ja/"},{"code":"zh","name":"简体中文","url":"https://reqlock.com/zh/"}],"demo":{"stateOff":"Desactivado: las llamadas externas lentas pueden bloquear la página","stateOn":"Activado: las llamadas bloqueadas fallan instantáneamente, sin esperas","footOff":"Llamadas externas en espera de tiempos de espera de red","footOn":"Bloqueado en 0 ms: sin tiempo de espera, no se envían datos","blocked":"BLOQUEADA","sent":"lento","blockedword":"bloqueada"}}</script>
 <script>
 (function(){
   var RT=JSON.parse(document.getElementById('rql-rt').textContent);

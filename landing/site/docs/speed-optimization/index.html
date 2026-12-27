@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Speed optimization guide — ReqLock Docs</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SMYNCH360S"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('set', 'linker', {'domains': ['reqlock.com', 'www.reqlock.com', 'my.rackset.com']});
+gtag('config', 'G-SMYNCH360S');
+gtag('config', 'AW-17017909520');
+</script>
+<meta name="description" content="How ReqLock speeds up WordPress by blocking slow external calls, localizing fonts/JS/CSS, lazy-loading embeds and detecting slow hosts — and when to use a cache plugin or CDN." />
+<meta name="theme-color" content="#5e16eb" />
+<link rel="canonical" href="https://reqlock.com/docs/speed-optimization/" />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235e16eb'/><stop offset='1' stop-color='%233858e9'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M22 28v-4a10 10 0 0 1 20 0v4h3a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V31a3 3 0 0 1 3-3h3zm5 0h10v-4a5 5 0 0 0-10 0v4z' fill='%23fff'/><circle cx='32' cy='38' r='3.4' fill='%23f4a91e'/><rect x='30.4' y='38' width='3.2' height='6' rx='1.6' fill='%23f4a91e'/></svg>" />
+<style>
+:root{
+  --purple:#5e16eb; --blue:#3858e9; --amber:#f4a91e;
+  --ink:#14161c; --muted:#5b6470; --soft:#f6f7fb; --soft2:#eef0f6;
+  --line:#e6e8ec; --line2:#dfe2ea; --white:#fff;
+  --grad:linear-gradient(135deg,var(--purple),var(--blue));
+  --radius:14px; --maxw:1180px; --green:#1e9e5a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",Tahoma,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:var(--purple);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--soft2);border-radius:5px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#3a3f49}
+pre{background:#10131b;color:#e6eaf2;border-radius:12px;padding:16px 18px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:14px 0}
+pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.brand .logo{width:32px;height:32px;border-radius:9px;flex:none}
+.nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);font-weight:600;font-size:14px}
+.nav-links a:hover,.nav-links a.on{color:var(--ink);text-decoration:none}
+.nav-links a.on{color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(94,22,235,.25)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--purple);color:var(--purple)}
+@media(max-width:900px){.nav-links{display:none}}
+
+.docs-hero{background:radial-gradient(110% 100% at 85% 0,rgba(94,22,235,.08),transparent 55%),var(--soft);border-bottom:1px solid var(--line);padding:38px 0 34px}
+.docs-hero .kicker{font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);margin-bottom:9px}
+.docs-hero h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;line-height:1.1;font-weight:850;margin-bottom:10px}
+.docs-hero p{color:var(--muted);max-width:760px;font-size:16.5px}
+.docs-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start;padding:34px 0 64px}
+.sidebar{position:sticky;top:84px;border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:#fff}
+.sidebar h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 8px 8px}
+.sidebar a{display:block;padding:8px 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.sidebar a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+.sidebar a.on{background:linear-gradient(135deg,rgba(94,22,235,.11),rgba(56,88,233,.11));color:var(--purple)}
+.sidebar .sep{height:1px;background:var(--line);margin:10px 4px}
+.sidebar .back{font-size:13px}
+main.doc{min-width:0}
+main.doc h2{font-size:25px;letter-spacing:-.02em;margin:34px 0 12px;padding-top:4px}
+main.doc h2:first-child{margin-top:0}
+main.doc h3{font-size:18px;margin:22px 0 8px;letter-spacing:-.01em}
+main.doc p{color:#333a45;margin:10px 0}
+main.doc ul,main.doc ol{margin:10px 0 10px 22px;color:#333a45}
+main.doc li{margin:5px 0}
+main.doc blockquote{border-left:3px solid var(--purple);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;color:#333a45}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td code{white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card a{font-weight:700;font-size:14px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(94,22,235,.1);color:var(--purple);vertical-align:middle;margin-left:6px}
+.pill.green{background:rgba(30,158,90,.12);color:var(--green)}
+.callout{border:1px solid #cfc2f5;background:#faf8ff;border-radius:12px;padding:14px 16px;margin:16px 0}
+.callout strong{color:var(--purple)}
+.faq{border-top:1px solid var(--line);padding:16px 0}
+.faq:first-of-type{border-top:0;padding-top:0}
+.faq h3{margin:0 0 6px;font-size:17px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:12px 0;font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:14px}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--purple);text-decoration:none}
+@media(max-width:850px){.docs-layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static}.cards,.toc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="https://reqlock.com/" class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e16eb"/><stop offset="1" stop-color="#3858e9"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><path d="M22 28v-4a10 10 0 0 1 20 0v4h3a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V31a3 3 0 0 1 3-3h3zm5 0h10v-4a5 5 0 0 0-10 0v4z" fill="#fff"/><circle cx="32" cy="38" r="3.4" fill="#f4a91e"/><rect x="30.4" y="38" width="3.2" height="6" rx="1.6" fill="#f4a91e"/></svg>
+      ReqLock
+    </a>
+    <nav class="nav-links">
+      <a href="https://reqlock.com/">Home</a>
+      <a href="https://reqlock.com/#features">Features</a>
+      <a href="https://reqlock.com/#pricing">Pricing</a>
+      <a href="https://reqlock.com/docs/" class="on">Docs</a>
+      <a href="https://github.com/rackset/reqlock">GitHub</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wordpress.org/plugins/reqlock/">Get the plugin</a>
+  </div>
+</header>
+<section class="docs-hero">
+  <div class="wrap">
+    <div class="kicker">ReqLock Documentation</div>
+    <h1>Speed optimization guide</h1>
+    <p>How ReqLock speeds up WordPress, what it does and does not fix, how to test it, and how it pairs with cache and CDN.</p>
+  </div>
+</section>
+<div class="wrap docs-layout">
+  <aside class="sidebar">
+    <h2>Documentation</h2>
+    <a href="/docs/">Overview</a>
+    <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/how-it-works/">How it works</a>
+    <a href="/docs/speed-optimization/" class="on">Speed optimization</a>
+    <a href="/docs/features/">Features</a>
+    <a href="/docs/pro/">ReqLock Pro</a>
+    <a href="/docs/developers/">Developer hooks</a>
+    <a href="/docs/troubleshooting/">Troubleshooting & FAQ</a>
+    <div class="sep"></div>
+    <a class="back" href="https://reqlock.com/">← Back to reqlock.com</a>
+    <a class="back" href="https://wordpress.org/plugins/reqlock/">WordPress.org plugin page</a>
+  </aside>
+  <main class="doc">
+    
+<p>ReqLock is a <strong>speed optimization plugin for WordPress</strong> focused on one specific bottleneck: slow external calls and third-party assets. It is not a replacement for a cache plugin. Used together, they cover the two halves of WordPress performance — external calls and origin rendering, plus HTML caching and asset optimization.</p>
+
+<div class="callout"><strong>Quick answer:</strong> ReqLock stops slow outbound WP HTTP API calls and render-blocking third-party fonts, scripts, trackers and iframes. It does not generate page cache, minify CSS/JS, optimize local images or fix slow hosting/TTFB. Pair it with your existing cache plugin and hosting.</div>
+
+<h2 id="what-reqlock-fixes-and-what-it-does-not">What ReqLock fixes — and what it does not</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Speed problem</th><th>ReqLock</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Plugins hanging on license checks, update checks, APIs or webhooks</td><td><span class="pill green">Yes</span></td><td>Server-side <code>pre_http_request</code> short-circuit fails blocked external calls instantly (0ms wait instead of a network timeout).</td></tr>
+<tr><td>Allowed external calls with very long timeouts</td><td><span class="pill green">Free 1.1</span></td><td>Configurable timeout cap shortens external <code>wp_remote_*</code> calls (default 5 seconds).</td></tr>
+<tr><td>Render-blocking Google Fonts, external scripts, analytics and trackers</td><td><span class="pill green">Free / Pro</span></td><td>Free strips external browser resources when blocking is enabled; Pro localizes fonts/JS/CSS so they keep working from your server.</td></tr>
+<tr><td>Heavy YouTube/Maps embeds and offscreen images</td><td><span class="pill green">Pro</span></td><td>Click-to-load iframe facades and native <code>loading="lazy"</code> for images.</td></tr>
+<tr><td>Identifying slow external hosts and blocking them automatically</td><td><span class="pill green">Pro</span></td><td>Records per-host latency and source attribution; optional auto-block when average latency exceeds the threshold (default 3000ms, min 5 samples).</td></tr>
+<tr><td>HTML page cache, minify/combine CSS &amp; JS, critical CSS, DB cleanup, WebP/AVIF, slow hosting or TTFB</td><td><span class="pill" style="background:rgba(226,70,91,.12);color:#b02a3d">No</span></td><td>Use a dedicated cache plugin, image optimizer, CDN (such as RACKSET CDN) or better hosting.</td></tr>
+</tbody></table></div>
+
+<h2 id="how-to-test-your-slow-wordpress-site-in-60-seconds">How to test your slow WordPress site in 60 seconds</h2>
+<ol>
+  <li>Install and activate the free ReqLock plugin from WordPress.org.</li>
+  <li>Open Settings → ReqLock and turn on detected-hosts logging.</li>
+  <li>Open your slowest page or wp-admin screen (Plugins, Updates or Dashboard).</li>
+  <li>Check the Detected-hosts panel: which external hosts appear, and do they come from a plugin, theme or WordPress core?</li>
+  <li>Block or allow-list those hosts, then re-test with Query Monitor, your browser Network panel or PageSpeed Insights.</li>
+</ol>
+
+<h2 id="free-speed-features">Free speed features</h2>
+<ul>
+  <li><strong>Fail-fast HTTP blocking:</strong> blocked external calls return a <code>WP_Error</code> immediately instead of waiting for a timeout.</li>
+  <li><strong>Browser-side stripping:</strong> removes external scripts, stylesheets (Google Fonts), resource hints, iframes and inline analytics from rendered HTML.</li>
+  <li><strong>Timeout cap:</strong> limits allowed external HTTP request timeouts so slow APIs cannot stall admin or front-end requests indefinitely.</li>
+  <li><strong>Allow-list and per-category toggles:</strong> keep payments, maps or APIs working while blocking slow/noisy hosts.</li>
+</ul>
+
+<h2 id="pro-speed-features">Pro speed features</h2>
+<ul>
+  <li><strong>Localize assets:</strong> downloads external CSS/JS/images and nested <code>url()</code> font/image references into <code>uploads/reqlock-cache/</code>, then rewrites URLs to your own server. Uncached assets are queued on a cron tick.</li>
+  <li><strong>Lazy-load embeds and images:</strong> replaces external iframes with a click-to-load facade and adds <code>loading="lazy"</code> to images without an explicit loading attribute.</li>
+  <li><strong>Slow-host detection:</strong> records per-host average latency, max latency and source attribution; optionally auto-blocks hosts over the threshold when blocking is active.</li>
+  <li><strong>Stats dashboard and alerts (Pro 1.1):</strong> estimated HTTP wait avoided, top blocked/slowest hosts, and email/webhook/Slack alerts.</li>
+</ul>
+
+<h2 id="does-reqlock-work-with-wp-rocket-litespeed-cache-or-cloudflare">Does ReqLock work with WP Rocket, LiteSpeed Cache or Cloudflare?</h2>
+<p>Yes. ReqLock operates at the WordPress HTTP API and HTML output layers, so it works alongside page-cache plugins, CDNs and hosting stacks. If you use a full-page cache or CDN edge, purge its cache after changing ReqLock settings; ReqLock flushes WordPress page/object caches automatically on save.</p>
+
+<h2 id="when-a-cdn-helps-too">When a CDN helps too</h2>
+<p>ReqLock reduces external-call delays and third-party requests. A CDN such as <strong>RACKSET CDN</strong> accelerates delivery of your own origin content from edge locations with caching, HTTP/3, TLS and DDoS protection. The <a href="https://my.rackset.com/app/reqlock">Speed Bundle</a> combines ReqLock Pro Solo with RACKSET CDN Starter Edge from $9.90/month or $99/year, with assisted DNS/CDN onboarding and no setup fee.</p>
+
+<h2 id="limitations">Limitations</h2>
+<ul>
+  <li>Page caching, minification, CSS/JS combining, critical CSS, database optimization and image compression are outside ReqLock's scope.</li>
+  <li>Server-side latency only measures WP HTTP API requests, not browser-side resources; browser assets are attributed via the enqueue registry where available.</li>
+  <li>Standalone PHP scripts using raw <code>curl</code> or <code>file_get_contents</code> bypass the WordPress HTTP API and are not intercepted.</li>
+  <li>Localized assets are downloaded on background cron ticks; very large assets above the 5 MB per-asset limit are not cached.</li>
+</ul>
+
+  </main>
+</div>
+<footer>
+  <div class="wrap foot-in">
+    <div>ReqLock is free software, GPL-2.0-or-later — by <a href="https://rackset.com/">Rackset DevOps Team</a>.</div>
+    <div class="foot-links">
+      <a href="https://reqlock.com/">Home</a>
+      <a href="https://reqlock.com/docs/">Docs</a>
+      <a href="https://wordpress.org/plugins/reqlock/">WordPress.org</a>
+      <a href="https://github.com/rackset/reqlock">GitHub</a>
+      <a href="https://reqlock.com/#pricing">ReqLock Pro</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

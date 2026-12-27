@@ -19,13 +19,13 @@ WordPress.org + GitHub links. A small JS runtime only powers the language <selec
 
 Run:  python3 build.py
 """
-import json, re, shutil
+import html as html_lib, json, re, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BASE = "https://reqlock.com/"
 OGIMG = BASE + "og.png"
-LASTMOD = "2026-12-27"
+LASTMOD = "2026-12-28"
 # English strings act as the fallback for any key not yet translated in a locale.
 EN = json.loads((HERE / "i18n" / "en.json").read_text(encoding="utf-8"))
 
@@ -135,11 +135,37 @@ def head_seo(L, d):
         "image": OGIMG,
         "softwareLicense": "GPL-2.0-or-later",
         "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "offers": [
+            {"@type": "Offer", "name": "ReqLock Free", "price": "0", "priceCurrency": "USD"},
+            {"@type": "Offer", "name": "ReqLock Pro Solo Monthly", "price": "4.90", "priceCurrency": "USD",
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": "4.90", "priceCurrency": "USD", "billingDuration": "P1M"}},
+            {"@type": "Offer", "name": "ReqLock Pro Solo Annual", "price": "49.00", "priceCurrency": "USD"},
+            {"@type": "Offer", "name": "ReqLock Speed Bundle Monthly", "price": "9.90", "priceCurrency": "USD",
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.90", "priceCurrency": "USD", "billingDuration": "P1M"}},
+            {"@type": "Offer", "name": "ReqLock Speed Bundle Annual", "price": "99.00", "priceCurrency": "USD"},
+        ],
         "author": {"@type": "Organization", "name": "Rackset DevOps Team", "url": "https://rackset.com/"},
         "downloadUrl": wp_url(L),
     }
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
+    faq_items = []
+    for i in range(1, 7):
+        q = d.get(f"faq.q{i}")
+        a = d.get(f"faq.a{i}")
+        if q and a:
+            plain = html_lib.unescape(re.sub(r"<[^>]+>", "", str(a)))
+            faq_items.append({
+                "@type": "Question",
+                "name": str(q),
+                "acceptedAnswer": {"@type": "Answer", "text": plain},
+            })
+    if faq_items:
+        faq_ld = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faq_items,
+        }
+        out.append('<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>")
     return "\n".join("  " + l for l in out)
 
 def rt_json(L, d):
