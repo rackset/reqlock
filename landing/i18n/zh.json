@@ -81,5 +81,6 @@
   "cta.p": "在 GPL-2.0 下免费开源。从 WordPress 目录安装，或在 GitHub 获取源码。",
   "cta.btn1": "在 WordPress.org 获取",
   "cta.btn2": "在 GitHub 查看",
-  "foot.note": "由 <strong>Rackset DevOps Team</strong> 开发与维护 —— <a href=\"https://rackset.com/\">rackset.com</a>。ReqLock 是自由软件，遵循 GPL-2.0-or-later。"
+  "foot.note": "由 <strong>Rackset DevOps Team</strong> 开发与维护 —— <a href=\"https://rackset.com/\">rackset.com</a>。ReqLock 是自由软件，遵循 GPL-2.0-or-later。",
+  "nav.docs": "文档"
 }

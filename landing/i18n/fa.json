@@ -81,5 +81,6 @@
   "cta.p": "رایگان و متن‌باز تحت GPL-2.0. از دایرکتوری وردپرس نصب کنید یا سورس را روی GitHub بردارید.",
   "cta.btn1": "دریافت از WordPress.org",
   "cta.btn2": "مشاهده در GitHub",
-  "foot.note": "توسعه‌یافته و نگهداری‌شده توسط <strong>Rackset DevOps Team</strong> — <a href=\"https://rackset.com/\">rackset.com</a>. ReqLock نرم‌افزار آزاد است، GPL-2.0-or-later."
+  "foot.note": "توسعه‌یافته و نگهداری‌شده توسط <strong>Rackset DevOps Team</strong> — <a href=\"https://rackset.com/\">rackset.com</a>. ReqLock نرم‌افزار آزاد است، GPL-2.0-or-later.",
+  "nav.docs": "مستندات"
 }

@@ -20,12 +20,24 @@ add_filter( 'reqlock_should_block_host', function ( $block, $host, $context, $re
 ```
 
 ### `reqlock_modes`
-Register additional blocking modes (the core ships `all` and `blocklist`).
+Register additional blocking modes (the core ships `all`, `blocklist` and `privacy`).
 
 ```php
 add_filter( 'reqlock_modes', function ( $modes ) {
     $modes['auto'] = __( 'Auto-block slow hosts', 'your-textdomain' );
     return $modes;
+} );
+```
+
+### `reqlock_privacy_hosts`
+Extend or customize the hosts blocked by the one-click **Privacy preset** mode. Entries
+match the host itself and all of its subdomains; the user's Allow-list still takes
+precedence. Accepts an array of lowercase hostnames.
+
+```php
+add_filter( 'reqlock_privacy_hosts', function ( $hosts ) {
+    $hosts[] = 'analytics.example.net';
+    return $hosts;
 } );
 ```
 
@@ -113,8 +125,10 @@ Access the instance with `ReqLock::instance()`:
 |---|---|
 | `modes()` | array of `mode-key => label` |
 | `mode()` | the active, validated mode key |
+| `privacy_hosts()` | curated tracker/analytics/font host list (filtered via `reqlock_privacy_hosts`) |
 | `should_block_host( $host, $context = '' )` | bool — full decision incl. the filter |
 | `should_block_url( $url, $context = '' )` | bool — parses host, then `should_block_host()` |
+| `cap_http_timeout( $args, $url )` | filter callback that caps allowed external HTTP timeouts |
 | `site_host()` | this site's host (no `www.`) |
 | `get_option_value( $key )` | a stored setting value |
 | `is_enabled()` | whether the master switch is ON |

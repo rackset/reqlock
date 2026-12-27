@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       ReqLock – Block External Requests & Outbound Firewall
- * Plugin URI:        https://apps.rackset.com/reqlock/
+ * Plugin URI:        https://reqlock.com/
  * Description:        An outbound (egress) firewall for WordPress: control every external call the site makes — server-side (WP HTTP API: analytics, wordpress.org, OpenAI/Gemini, etc.) and browser-side (external scripts, styles, fonts, iframes, analytics). Three uses in one switch — resilience (keep the site up when the internet is cut or restricted), performance (slow/dead third-party calls fail instantly instead of stalling front-end and admin page loads), and privacy (strip trackers and phone-home requests).
  * Version:           1.1.0
  * Author:            Rackset
@@ -70,6 +70,11 @@ class ReqLock {
             add_filter('pre_http_request', array($this, 'block_http'), 0, 3);
         }
 
+        // 1b) Performance: cap the timeout of external HTTP requests allowed through.
+        if ((float) $this->opt('timeout_cap') > 0) {
+            add_filter('http_request_args', array($this, 'cap_http_timeout'), 10, 2);
+        }
+
         // 2) Dequeue WP-enqueued external scripts/styles cleanly (before they print).
         add_action('wp_enqueue_scripts', array($this, 'dequeue_external'), 9999);
         add_action('wp_footer', array($this, 'dequeue_external'), 0);
@@ -94,9 +99,10 @@ class ReqLock {
             'block_images'           => 0, // <img src="external"> -> transparent placeholder
             'apply_in_admin'         => 0, // also sanitize wp-admin output (off by default)
             'logging'                => 1, // record detected external hosts
-            'mode'                   => 'all', // 'all' = block every external host (allow-list exceptions); 'blocklist' = allow all except listed hosts
-            'allowlist'              => '', // newline/comma separated hosts to ALLOW (used in 'all' mode)
+            'mode'                   => 'all', // 'all' = block every external host (allow-list exceptions); 'blocklist' = allow all except listed hosts; 'privacy' = block curated trackers/analytics/fonts
+            'allowlist'              => '', // newline/comma separated hosts to ALLOW (used in 'all' and 'privacy' modes)
             'blocklist'              => '', // newline/comma separated hosts to BLOCK (used in 'blocklist' mode)
+            'timeout_cap'            => 5, // seconds; caps timeout of allowed external HTTP requests while firewalling (0 = off)
         );
     }
 
@@ -246,7 +252,60 @@ class ReqLock {
         return apply_filters('reqlock_modes', array(
             'all'       => __('Block all external requests (allow-list exceptions)', 'reqlock'),
             'blocklist' => __('Block only listed hosts (block-list)', 'reqlock'),
+            'privacy'   => __('Privacy preset — block trackers, analytics & external fonts', 'reqlock'),
         ));
+    }
+
+    /**
+     * Curated hosts blocked by the one-click Privacy preset. Matching includes
+     * subdomains (host_matches), so e.g. `google-analytics.com` also covers
+     * `www.google-analytics.com` / `ssl.google-analytics.com`. Only tracker,
+     * analytics, ad and external-font hosts belong here — functional services
+     * must stay reachable. Filterable via `reqlock_privacy_hosts`.
+     *
+     * @return string[]
+     */
+    public function privacy_hosts() {
+        $hosts = array(
+            // Analytics / tag managers / heatmaps / session replay.
+            'google-analytics.com', 'analytics.google.com', 'googletagmanager.com',
+            'googlesyndication.com', 'googleadservices.com', 'doubleclick.net',
+            'googleoptimize.com', 'clarity.ms', 'hotjar.com', 'hotjar.io',
+            'mouseflow.com', 'fullstory.com', 'smartlook.com', 'inspectlet.com',
+            'luckyorange.com', 'crazyegg.com', 'heapanalytics.com', 'mixpanel.com',
+            'amplitude.com', 'segment.com', 'segment.io', 'plausible.io',
+            'matomo.cloud', 'statcounter.com', 'histats.com', 'quantserve.com',
+            'scorecardresearch.com', 'comscore.com', 'bat.bing.com',
+            'mc.yandex.ru', 'metrika.yandex.ru', 'top-fwz1.mail.ru',
+            'hs-scripts.com', 'hs-analytics.net', 'hs-banner.com',
+            // Social pixels / ad networks.
+            'connect.facebook.net', 'facebook.net', 'static.ads-twitter.com',
+            'analytics.twitter.com', 'ads-twitter.com', 'business-api.tiktok.com',
+            'analytics.tiktok.com', 'ct.pinterest.com', 'sc-static.net',
+            'tr.snapchat.com', 'px.ads.linkedin.com', 'snap.licdn.com',
+            'ads.linkedin.com', 'alb.reddit.com', 'taboola.com', 'outbrain.com',
+            'criteo.com', 'criteo.net', 'adroll.com', 'rubiconproject.com',
+            'pubmatic.com', 'adsafeprotected.com', 'moatads.com', 'casalemedia.com',
+            'openx.net', 'districtm.io', 'sharethrough.com', 'spotxchange.com',
+            'teads.tv', 'smartadserver.com', '33across.com', 'agkn.com',
+            'adsrvr.org', 'demdex.net', 'omtrdc.net', 'everesttech.net',
+            'bluekai.com', 'bounceexchange.com', 'exelator.com', 'krxd.net',
+            'mathtag.com', 'tapad.com', 'zeotap.com',
+            // Third-party fonts (Google Fonts, Typekit, etc.).
+            'fonts.googleapis.com', 'fonts.gstatic.com', 'fonts.bunny.net',
+            'use.typekit.net', 'p.typekit.net', 'fast.fonts.net',
+            'cloud.typography.com', 'fonts.cdnfonts.com',
+        );
+        return array_values(array_unique(array_map('strtolower', (array) apply_filters('reqlock_privacy_hosts', $hosts))));
+    }
+
+    private function host_in_privacy($host) {
+        foreach ($this->privacy_hosts() as $domain) {
+            if ($this->host_matches($host, $domain)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The active, validated mode (falls back to 'all' for unknown values). */
@@ -274,9 +333,13 @@ class ReqLock {
             $this->note_host($host, $context); // log every external host (+ its source) for the panel
         }
 
-        if ($this->mode() === 'blocklist') {
+        $mode = $this->mode();
+        if ($mode === 'blocklist') {
             // Allow everything except hosts the user explicitly listed.
             $block = $remote && $this->host_in_blocklist($host, $this->blocklist());
+        } elseif ($mode === 'privacy') {
+            // Block only curated trackers/analytics/fonts; allow functional calls (allow-list wins).
+            $block = $remote && !$this->host_in($host, $this->allowlist()) && $this->host_in_privacy($host);
         } else {
             // 'all': block every external host except the allow-list.
             $block = $remote && !$this->host_in($host, $this->allowlist());
@@ -445,6 +508,33 @@ class ReqLock {
             );
         }
         return $pre; // let internal/allowed requests through
+    }
+
+    /**
+     * Cap the timeout of external WP HTTP API requests that ReqLock allows
+     * through. Internal/site requests are untouched; if the caller already set a
+     * lower timeout, the lower value is kept. Blocked requests fail in
+     * block_http() before any transport happens, so this only affects allowed
+     * calls.
+     */
+    public function cap_http_timeout($args, $url) {
+        if (!is_array($args)) {
+            return $args;
+        }
+        $cap = (float) $this->opt('timeout_cap');
+        if ($cap <= 0) {
+            return $args;
+        }
+        $host = wp_parse_url((string) $url, PHP_URL_HOST);
+        $host = strtolower(preg_replace('/^www\./i', '', (string) $host));
+        if ($host === '' || $this->host_matches($host, $this->base_host())) {
+            return $args; // relative or own-site request
+        }
+        $existing = isset($args['timeout']) ? (float) $args['timeout'] : 0;
+        if ($existing <= 0 || $cap < $existing) {
+            $args['timeout'] = $cap;
+        }
+        return $args;
     }
 
     /* =========================================================================
@@ -919,6 +1009,24 @@ class ReqLock {
         }
         check_admin_referer('reqlock_save_settings');
 
+        // One-click Privacy preset: enable the firewall, switch to privacy mode and
+        // turn on every blocking layer; the curated host list only blocks trackers/
+        // analytics/fonts, so functional external calls remain allowed.
+        $privacy_clicked = !empty($_POST['reqlock_apply_privacy']);
+        if ($privacy_clicked) {
+            if (!isset($_POST['reqlock']) || !is_array($_POST['reqlock'])) {
+                $_POST['reqlock'] = array();
+            }
+            $_POST['reqlock']['master_enabled'] = 1;
+            $_POST['reqlock']['mode'] = 'privacy';
+            foreach (array(
+                'block_http_api', 'block_scripts', 'block_styles', 'block_preconnect',
+                'block_iframes', 'block_inline_analytics', 'block_images',
+            ) as $preset_key) {
+                $_POST['reqlock'][$preset_key] = 1;
+            }
+        }
+
         /**
          * Fires on a verified ReqLock settings save, before core options are written.
          * Add-ons can persist their own fields here (the nonce is already checked).
@@ -963,6 +1071,18 @@ class ReqLock {
         $policy = $this->enforce_blocklist_policy($raw_blocklist);
         $new['blocklist'] = $policy['kept'];
 
+        // Timeout cap for allowed external HTTP requests (seconds; 0 = disabled).
+        $cap_raw = isset($_POST['reqlock']['timeout_cap'])
+            ? sanitize_text_field(wp_unslash($_POST['reqlock']['timeout_cap']))
+            : '';
+        $cap = $cap_raw === '' ? 0.0 : (float) $cap_raw;
+        if (!is_finite($cap) || $cap < 0) {
+            $cap = 0;
+        } elseif ($cap > 60) {
+            $cap = 60;
+        }
+        $new['timeout_cap'] = round($cap, 2);
+
         // Mode — validate against the registered modes (defaults to 'all').
         $modes = $this->modes();
         $posted_mode = isset($_POST['reqlock']['mode']) ? sanitize_key(wp_unslash($_POST['reqlock']['mode'])) : 'all';
@@ -975,9 +1095,13 @@ class ReqLock {
         // cached HTML (served before this plugin runs) would bypass the output filter.
         $this->flush_page_caches();
 
-        $msg = '✅ ' . ($new['master_enabled']
-            ? __('Saved — ReqLock is ON (external requests blocked).', 'reqlock')
-            : __('Saved — ReqLock is OFF.', 'reqlock'));
+        if ($privacy_clicked) {
+            $msg = '🛡️ ' . __('Privacy preset enabled — trackers, analytics and external fonts are blocked; functional external calls stay allowed.', 'reqlock');
+        } else {
+            $msg = '✅ ' . ($new['master_enabled']
+                ? __('Saved — ReqLock is ON (external requests blocked).', 'reqlock')
+                : __('Saved — ReqLock is OFF.', 'reqlock'));
+        }
         add_settings_error('reqlock', 'reqlock_saved', $msg, 'updated');
 
         // Danger notice (shown directly under the saved message) when block-list
@@ -1102,7 +1226,19 @@ class ReqLock {
                             <span class="rql-text"><strong><?php echo esc_html($mlabel); ?></strong></span>
                         </label>
                     <?php endforeach; ?>
-                    <p class="rql-help"><?php echo esc_html__('“Block all external” blocks every outside host except your allow-list. “Block-list” keeps the site online and blocks only the hosts you list below. Your own domain and subdomains are never blocked.', 'reqlock'); ?></p>
+                    <p class="rql-help"><?php echo esc_html__('“Block all external” blocks every outside host except your allow-list. “Block-list” keeps the site online and blocks only the hosts you list below. “Privacy preset” blocks curated trackers, analytics and external fonts while leaving functional external calls intact. Your own domain and subdomains are never blocked.', 'reqlock'); ?></p>
+                    <p class="rql-help">
+                        <?php
+                        echo esc_html(sprintf(
+                            /* translators: %d: number of curated tracker/analytics/font hosts in the privacy preset. */
+                            __('One click enables the privacy preset: blocks %d curated tracker, analytics, ad and third-party font hosts; your allow-list is honoured and other external calls stay allowed.', 'reqlock'),
+                            count($this->privacy_hosts())
+                        ));
+                        ?>
+                    </p>
+                    <p style="margin:8px 0 0;">
+                        <button type="submit" name="reqlock_apply_privacy" value="1" class="button button-secondary">🛡️ <?php echo esc_html__('Enable privacy preset', 'reqlock'); ?></button>
+                    </p>
                 </div>
 
                 <div class="rql-grid">
@@ -1111,6 +1247,12 @@ class ReqLock {
                         <?php $this->toggle('block_http_api',
                             __('Block outbound WP HTTP API', 'reqlock'),
                             __('Updates, wordpress.org, OpenAI/Gemini, any wp_remote_*. Fails instantly instead of timing out.', 'reqlock')); ?>
+                        <p style="margin:10px 0 0;">
+                            <label for="rql-timeout-cap"><strong><?php echo esc_html__('External request timeout cap (seconds)', 'reqlock'); ?></strong></label><br>
+                            <input type="number" id="rql-timeout-cap" name="reqlock[timeout_cap]" min="0" max="60" step="0.5" value="<?php echo esc_attr((string) (float) $this->opt('timeout_cap')); ?>" class="small-text">
+                            <span class="rql-help"><?php echo esc_html__('0 = disabled', 'reqlock'); ?></span>
+                        </p>
+                        <p class="rql-help"><?php echo esc_html__('Caps the timeout of allowed external wp_remote_* calls while ReqLock is ON (default 5s) so slow hosts fail fast instead of stalling pages. Set 0 to disable.', 'reqlock'); ?></p>
                     </div>
 
                     <div class="rql-card">
@@ -1140,7 +1282,7 @@ class ReqLock {
                     <h2><?php echo esc_html(__('Block-list', 'reqlock')); ?></h2>
                     <p class="rql-help"><?php echo esc_html__('Hosts to block when Mode is “Block-list” (one per line or comma-separated). Ignored in “Block all external” mode. Your own domain and its subdomains are never blocked. The free version blocks up to 2 exact hosts.', 'reqlock'); ?></p>
                     <textarea name="reqlock[blocklist]" rows="4" class="large-text code" dir="ltr" placeholder="slow-cdn.example&#10;tracker.example.net"><?php echo esc_textarea($this->opt('blocklist')); ?></textarea>
-                    <p class="rql-help"><?php echo wp_kses_post(__('<strong>ReqLock Pro</strong>: unlimited hosts, <code>*.example.com</code> wildcard subdomains, auto-block slow hosts, and localize external fonts/JS/CSS.', 'reqlock')); ?> <a href="https://apps.rackset.com/reqlock/" target="_blank" rel="noopener"><?php echo esc_html__('Learn more', 'reqlock'); ?></a></p>
+                    <p class="rql-help"><?php echo wp_kses_post(__('<strong>ReqLock Pro</strong>: unlimited hosts, <code>*.example.com</code> wildcard subdomains, auto-block slow hosts, and localize external fonts/JS/CSS.', 'reqlock')); ?> <a href="https://reqlock.com/#pricing" target="_blank" rel="noopener"><?php echo esc_html__('Learn more', 'reqlock'); ?></a></p>
                 </div>
 
                 <p class="rql-actions">
@@ -1224,15 +1366,26 @@ class ReqLock {
             <?php if (!class_exists('ReqLock_Pro')) : ?>
             <div class="rql-card rql-upsell">
                 <h2>⚡ <?php echo esc_html__('Upgrade to ReqLock Pro', 'reqlock'); ?></h2>
+                <p class="rql-help"><?php echo wp_kses_post(__('Get the full egress toolkit — faster pages, stronger privacy, and outage-ready assets. See plans and details on <a href="https://reqlock.com/" target="_blank" rel="noopener">reqlock.com</a>.', 'reqlock')); ?></p>
                 <div class="rql-plans" style="display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-top:8px;">
                     <div class="rql-plan" style="flex:1;min-width:240px;border:1px solid #dcdcde;border-radius:8px;padding:14px 16px;background:#fff;">
                         <h3 style="margin:0 0 8px;"><?php echo esc_html__('Free', 'reqlock'); ?></h3>
-                        <p><?php echo esc_html__('Master switch to block all external requests, per-category toggles, an allow-list, the detected-hosts panel with source attribution, block-list mode (up to 2 hosts), and wp-config conflict control.', 'reqlock'); ?></p>
+                        <p><?php echo esc_html__('Everything you need for outbound control: master switch, per-category toggles, privacy preset, timeout cap, allow-list, detected-hosts panel with source attribution, block-list mode (up to 2 hosts), developer hooks, and wp-config conflict control.', 'reqlock'); ?></p>
                     </div>
                     <div class="rql-plan rql-plan-pro" style="flex:1;min-width:240px;border:2px solid #2271b1;border-radius:8px;padding:14px 16px;background:#fff;">
                         <h3 style="margin:0 0 8px;"><?php echo esc_html__('Pro — everything in Free, plus:', 'reqlock'); ?></h3>
-                        <p><?php echo esc_html__('Localize external fonts, JS & CSS (GDPR-friendly, faster), lazy-load embeds & images, auto-block slow hosts, an unlimited + wildcard block-list, and serve cached resources during an outage so your site keeps working.', 'reqlock'); ?></p>
-                        <p style="margin-bottom:0;"><a class="button button-primary" href="https://apps.rackset.com/reqlock/" target="_blank" rel="noopener"><?php echo esc_html__('Learn more', 'reqlock'); ?></a></p>
+                        <ul style="margin:0 0 10px 18px;list-style:disc;">
+                            <li><?php echo esc_html__('Localize external fonts, JS, CSS & images — served locally, GDPR-friendly, and still works offline.', 'reqlock'); ?></li>
+                            <li><?php echo esc_html__('Lazy-load iframes & images with click-to-load facades.', 'reqlock'); ?></li>
+                            <li><?php echo esc_html__('Auto-detect and auto-block slow hosts with per-source latency attribution.', 'reqlock'); ?></li>
+                            <li><?php echo esc_html__('Unlimited block-list + *.example.com wildcard subdomains.', 'reqlock'); ?></li>
+                            <li><?php echo esc_html__('Optimizer layer + serve cached assets during an outage.', 'reqlock'); ?></li>
+                        </ul>
+                        <p style="margin:0 0 10px;"><strong><?php echo esc_html__('Plans from $49/year', 'reqlock'); ?></strong></p>
+                        <p style="margin-bottom:0;display:flex;gap:8px;flex-wrap:wrap;">
+                            <a class="button button-primary" href="https://reqlock.com/#pricing" target="_blank" rel="noopener"><?php echo esc_html__('Get ReqLock Pro', 'reqlock'); ?></a>
+                            <a class="button" href="https://reqlock.com/" target="_blank" rel="noopener"><?php echo esc_html__('Visit reqlock.com', 'reqlock'); ?></a>
+                        </p>
                     </div>
                 </div>
             </div>

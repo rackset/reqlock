@@ -81,5 +81,6 @@
   "cta.p": "Gratuit et open source sous GPL-2.0. Installez-la depuis le répertoire WordPress ou récupérez le code source sur GitHub.",
   "cta.btn1": "Obtenez-la sur WordPress.org",
   "cta.btn2": "Voir sur GitHub",
-  "foot.note": "Développé et maintenu par la <strong>Rackset DevOps Team</strong> — <a href=\"https://rackset.com/\">rackset.com</a>. ReqLock est un logiciel libre, GPL-2.0-or-later."
+  "foot.note": "Développé et maintenu par la <strong>Rackset DevOps Team</strong> — <a href=\"https://rackset.com/\">rackset.com</a>. ReqLock est un logiciel libre, GPL-2.0-or-later.",
+  "nav.docs": "Docs"
 }

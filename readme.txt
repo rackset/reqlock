@@ -61,6 +61,8 @@ theme files or hunting down plugins.
 * Outbound `wp_remote_*` requests to external hosts: WordPress.org update/version checks,
   analytics, AI APIs (OpenAI, Gemini), remote fonts, license/phone-home pings, etc. They fail
   instantly instead of timing out.
+* **Timeout cap for allowed calls** — caps the HTTP timeout of external requests that are
+  allowed through (default 5s, configurable 0–60s) so slow third-party hosts fail fast.
 
 **Browser-side (rendered HTML)**
 
@@ -77,6 +79,13 @@ theme files or hunting down plugins.
 * **Allow-list** for any other hosts that must stay reachable.
 * **Detected-hosts panel** logs every external host seen, so you can build the allow-list fast.
 * **Per-category toggles** — turn each blocking layer on/off independently.
+* **One-click privacy preset** — blocks curated trackers, analytics, ad networks and
+  third-party font hosts (Google Fonts, Typekit, etc.) while leaving functional external calls
+  reachable. Your allow-list always wins; extend the list via the `reqlock_privacy_hosts` filter.
+* **Block-list mode** — keep the site online and block only the hosts you list (free: up to 2
+  exact hosts; Pro lifts the cap and enables wildcard subdomains).
+* **External request timeout cap** — caps the timeout of allowed `wp_remote_*` calls so slow
+  hosts fail fast instead of stalling pages.
 * **wp-config conflict control** — detects a hard-coded `WP_HTTP_BLOCK_EXTERNAL` constant and
   lets you disarm it (comment it out) or re-arm it (restore it) in one click, so ReqLock is the
   single switch for external blocking. Edits are reversible, integrity-checked, and atomic.
@@ -95,13 +104,19 @@ theme files or hunting down plugins.
 == Frequently Asked Questions ==
 
 = How do I block external HTTP requests in WordPress? =
-Install ReqLock, go to **Settings → ReqLock**, and turn the master switch ON. Every outbound `wp_remote_*` request to an external host is then blocked instantly (with an allow-list for exceptions you want to keep). To block only certain hosts while the site otherwise stays online, switch to **Block-list mode**.
+Install ReqLock, go to **Settings → ReqLock**, and turn the master switch ON. Every outbound `wp_remote_*` request to an external host is then blocked instantly (with an allow-list for exceptions you want to keep). To block only certain hosts while the site otherwise stays online, switch to **Block-list mode** — or click **Enable privacy preset** to block trackers, analytics and external fonts while leaving functional calls reachable.
 
 = How do I stop WordPress from "phoning home" or sending visitor data externally? =
 Turn ReqLock on. It strips analytics, trackers, external fonts, iframes, and phone-home pings on both the server side and the browser side, so nothing about your visitors leaves your server.
 
 = Does it block or disable external Google Fonts? =
-Yes. ReqLock removes external stylesheets such as Google Fonts (and other third-party CSS/JS) from your rendered pages, so no request is made to those hosts. (Downloading and self-hosting those fonts locally is planned for ReqLock Pro.)
+Yes. ReqLock removes external stylesheets such as Google Fonts (and other third-party CSS/JS) from your rendered pages, so no request is made to those hosts. The privacy preset blocks Google Fonts and other third-party font hosts in one click. Downloading and self-hosting those fonts locally is available in ReqLock Pro — https://reqlock.com/.
+
+= What does the privacy preset do? =
+One click switches ReqLock to Privacy preset mode and enables the blocking layers. It blocks a curated list of known trackers, analytics, ad networks and third-party font hosts (for example Google Analytics, Tag Manager, Meta Pixel, Hotjar, Clarity, DoubleClick, Google Fonts, Typekit) while leaving functional external calls intact. Hosts on your Allow-list are always allowed, and developers can extend the preset with the `reqlock_privacy_hosts` filter.
+
+= What is the external request timeout cap? =
+When ReqLock is ON, the timeout cap limits how long an allowed outbound `wp_remote_*` call may wait (default 5 seconds; configurable from 0 to 60 seconds, 0 disables). If a plugin already set a shorter timeout, that shorter value is kept. It applies only to external hosts — your own domain and internal requests are untouched.
 
 = Does it help with GDPR / privacy compliance? =
 It can. By blocking third-party requests (analytics, fonts, pixels, embeds), ReqLock prevents visitor data from being sent to external services without consent — and the Detected-hosts panel shows you exactly which hosts your themes and plugins contact, so you decide what to allow.
@@ -135,7 +150,10 @@ Standalone scripts that use raw `curl`/`file_get_contents` outside WordPress are
 
 = 1.1.0 =
 * New: **Block-list mode** — block specific external hosts while the rest of the site stays online (free: up to 2 hosts).
+* New: **One-click privacy preset** — blocks curated trackers, analytics and third-party font hosts while leaving functional external calls intact (allow-list exceptions supported; extendable via `reqlock_privacy_hosts`).
+* New: **Per-request timeout cap** for allowed external calls — configurable 0–60s (default 5s; 0 disables) so slow hosts fail fast.
 * New: developer **hook API** so companion plugins can extend ReqLock's blocking without forking (see `docs/HOOKS.md`).
+* Improved: prominent ReqLock Pro promotion at the bottom of the settings page with links to https://reqlock.com/.
 * Unified the block decision across every layer (server-side + rendered HTML) behind a single, filterable gate.
 
 = 1.0.0 =
@@ -150,7 +168,7 @@ Standalone scripts that use raw `curl`/`file_get_contents` outside WordPress are
 == Upgrade Notice ==
 
 = 1.1.0 =
-Adds Block-list mode (block specific hosts while staying online) and a developer hook API. No settings change required.
+Adds Block-list mode, one-click Privacy preset (blocks trackers, analytics & external fonts while keeping functional calls), an external request timeout cap, and a developer hook API. No settings change required.
 
 = 1.0.0 =
 First public release of ReqLock.

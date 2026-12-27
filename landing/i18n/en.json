@@ -83,6 +83,7 @@
   "cta.btn2": "View on GitHub",
   "foot.note": "Developed and maintained by the <strong>Rackset DevOps Team</strong> — <a href=\"https://rackset.com/\">rackset.com</a>. ReqLock is free software, GPL-2.0-or-later.",
   "nav.pricing": "Pricing",
+  "nav.docs": "Docs",
   "pricing.kicker": "Free core · optional Pro",
   "pricing.h2": "Start free. Upgrade when you want more.",
   "pricing.p": "The free plugin is the complete outbound firewall. ReqLock Pro adds performance &amp; privacy automation on top.",

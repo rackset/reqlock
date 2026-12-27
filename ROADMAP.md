@@ -15,15 +15,15 @@ local assets and wp-admin stops hanging on dead requests. **Fully delivered toda
 ### 2. Performance — ◑ improving
 Blocked external calls fail **instantly** instead of stalling page loads on timeouts.
 - [x] Instant-fail via the master switch (v1.0).
-- [ ] **Block-list mode** *(v1.1)* — block *specific* hosts while the site otherwise stays
+- [x] **Block-list mode** *(v1.1)* — block *specific* hosts while the site otherwise stays
       online (the inverse of the allow-list). Free covers the common case; see Pro below for
       unlimited hosts and `*.example.com` wildcard subdomains.
-- [ ] Per-request timeout cap for any external call allowed through.
+- [x] Per-request timeout cap for any external call allowed through (v1.1).
 
 ### 3. Privacy / control — ◑ partially shipped
 Strip analytics, trackers, external fonts, and phone-home requests. Today via the master switch
 + per-category toggles + allow-list.
-- [ ] **Privacy preset** — one click that blocks known trackers/analytics/fonts while leaving
+- [x] **Privacy preset** (v1.1) — one click that blocks known trackers/analytics/fonts while leaving
       functional external calls intact.
 - [ ] Curated, regularly-updated tracker blocklist (GA, GTM, Clarity, Meta Pixel, Hotjar, …).
 - [ ] Per-page "what was blocked" report.
@@ -33,28 +33,30 @@ Strip analytics, trackers, external fonts, and phone-home requests. Today via th
 | Use case | Today | Next |
 |---|---|---|
 | Outage resilience | ✅ full | — |
-| Performance | ◑ master switch | block-list mode (v1.1) |
-| Privacy / control | ◑ toggles + allow-list | privacy preset, curated list |
+| Performance | ✅ master switch + timeout cap | block-list/pro rules (Pro) |
+| Privacy / control | ✅ toggles + allow-list + one-click privacy preset | curated auto-updated list, reports |
 
-## v1.1 (next free release)
+## v1.1 (shipped)
 - [x] **Extension/hook API** so companion plugins can extend blocking without forking
       (see [`docs/HOOKS.md`](docs/HOOKS.md)).
 - [x] **Block-list mode** — block up to **2 specific hosts** while the site stays online.
-- [ ] Translations for the new UI strings; updated `readme.txt` changelog.
+- [x] **Privacy preset** — one-click mode blocking curated trackers, analytics, ad networks and third-party font hosts while leaving functional external calls intact (allow-list override; `reqlock_privacy_hosts` filter).
+- [x] **Per-request timeout cap** — configurable cap (default 5s, 0 = off) for external WP HTTP API calls allowed through.
+- [x] Translations for the new UI strings; updated `readme.txt` changelog.
 
 ## ReqLock Pro (planned add-on)
 A premium add-on that turns ReqLock from a blunt kill-switch into an everyday egress manager.
 It will *require* the free plugin and extend it through the public hook API.
 
-- ⭐ **Localize external assets** — download remote fonts / JS / CSS and serve them **locally**,
+- ✅ **Localize external assets** — download remote fonts / JS / CSS / images and serve them **locally**,
   rewriting the URLs. Faster pages, GDPR-friendly self-hosted fonts, and assets that keep
   working when the internet is cut (it *fixes* the page instead of just blocking it).
-- **Per-host rules** — for each detected host: Block · Localize · Allow · Monitor.
-- **Unlimited block-list + `*.example.com` wildcard subdomains.**
-- **Auto-detect & block slow hosts** — time outbound requests and block hosts that exceed a
-  latency threshold, automatically or with one click.
+- **Per-host rules** — for each detected host: Block · Localize · Allow · Monitor (planned).
+- ✅ **Unlimited block-list + `*.example.com` wildcard subdomains.**
+- ✅ **Auto-detect & block slow hosts** — time outbound requests and block hosts that exceed a
+  latency threshold, automatically or with one click; latency source attribution included.
 - **Stats dashboard** (calls blocked, time saved, slowest hosts) and **alerts** (email/Slack
-  when a host goes slow or down).
+  when a host goes slow or down) (planned).
 
 > Details and availability: https://apps.rackset.com/reqlock/
 

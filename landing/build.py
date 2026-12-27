@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BASE = "https://reqlock.com/"
 OGIMG = BASE + "og.png"
-LASTMOD = "2026-06-18"
+LASTMOD = "2026-12-27"
 # English strings act as the fallback for any key not yet translated in a locale.
 EN = json.loads((HERE / "i18n" / "en.json").read_text(encoding="utf-8"))
 
@@ -185,6 +185,11 @@ for L in LANGS:
     (out_dir / "index.html").write_text(html, encoding="utf-8")
     print(f"  {L['code']:>2} → {('site/' + L['path']) or 'site/'}index.html")
 
+# ── 3b. Documentation pages (English, self-contained) ────────────────────────
+import docs_build
+docs_paths = docs_build.build(site)
+print(f"  docs: {len(docs_paths)} pages")
+
 # ── 4. sitemap.xml with hreflang alternates ──────────────────────────────────
 def alts():
     rows = [f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/>']
@@ -194,6 +199,10 @@ def alts():
 urls = "\n".join(
     f"  <url>\n    <loc>{url(L)}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n{alts()}\n  </url>"
     for L in LANGS
+)
+urls += "\n" + "\n".join(
+    f"  <url>\n    <loc>{BASE}{p}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>"
+    for p in docs_paths
 )
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
