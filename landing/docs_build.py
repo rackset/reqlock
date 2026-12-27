@@ -11,8 +11,8 @@ PAGES = [
     ("", "Documentation", "ReqLock documentation: installation, configuration, how it works, features, Pro, developer hooks and troubleshooting."),
     ("configuration/", "Configuration reference", "Every ReqLock setting explained: master switch, modes, privacy preset, timeout cap, server/browser layers, allow-list, block-list, logging and wp-config control."),
     ("how-it-works/", "How ReqLock works", "How ReqLock intercepts server-side HTTP calls and browser-side HTML, applies the privacy preset and timeout cap, and works with full-page caches."),
-    ("features/", "Features overview", "Everything ReqLock Free provides, plus the ReqLock Pro modules: localize, lazy-load, slow-host auto-block, unlimited block-list, optimizer layer and licensing."),
-    ("pro/", "ReqLock Pro guide", "ReqLock Pro configuration and behavior: localize assets, lazy-load embeds/images, slow-host detection, wildcard block-list, optimizer layer and Keyward licensing."),
+    ("features/", "Features overview", "Everything ReqLock Free provides, plus the ReqLock Pro modules: localize, lazy-load, slow-host auto-block, unlimited block-list, curated privacy list, stats & alerts, optimizer layer and licensing."),
+    ("pro/", "ReqLock Pro guide", "ReqLock Pro configuration and behavior: localize assets, lazy-load embeds/images, slow-host detection, wildcard block-list, curated privacy list, stats dashboard & alerts, optimizer layer and Keyward licensing."),
     ("developers/", "Developer hooks", "ReqLock hooks, filters, actions and public methods: extend blocking, add modes, customize the privacy host list and integrate companion plugins."),
     ("troubleshooting/", "Troubleshooting & FAQ", "Common ReqLock questions and fixes: blocked resources, allow-listing, caching plugins, timeout cap, privacy preset exceptions, fonts and offline setups."),
 ]
@@ -376,14 +376,16 @@ FEATURES = """
 <tr><td><strong>Lazy-load iframes &amp; images</strong></td><td>Defers heavy third-party embeds until clicked and adds native lazy-loading to images.</td><td>HTML filter replaces iframes with a click-to-load facade (+ small inline script) and adds <code>loading="lazy"</code> to images.</td></tr>
 <tr><td><strong>Slow-host detection &amp; auto-block</strong></td><td>Finds slow external hosts, records latency history, attributes the source and optionally blocks them automatically.</td><td>Times requests via <code>http_request_args</code> + <code>http_api_debug</code>, stores per-host rolling samples, compares average to threshold/min samples, and hooks <code>reqlock_should_block_host</code> when auto-block is on.</td></tr>
 <tr><td><strong>Unlimited + wildcard block-list</strong></td><td>No host cap and <code>*.example.com</code> matches apex + subdomains.</td><td>Raises <code>reqlock_blocklist_limit</code> to 0 and returns true from <code>reqlock_blocklist_wildcards</code>.</td></tr>
+<tr><td><strong>Curated privacy list</strong> <span class="pill green">Pro 1.1</span></td><td>Expands the free Privacy preset with a categorized tracker/analytics/ad/social/replay/font list and daily remote updates.</td><td>Filters <code>reqlock_privacy_hosts</code> with bundled + cached categories; category toggles add/remove categories; daily feed fetch from <code>reqlock.com/trackers.json</code> is gated on an active license.</td></tr>
+<tr><td><strong>Stats dashboard &amp; alerts</strong> <span class="pill green">Pro 1.1</span></td><td>Shows blocked/allowed calls, estimated HTTP wait avoided, top blocked hosts, slowest hosts and recent alerts; alerts on slow/failed hosts via email or webhook/Slack.</td><td>Hooks the central block decision and <code>http_api_debug</code>; batches counters once on <code>shutdown</code>; per-host cooldown and log; alert webhooks bypass the firewall.</td></tr>
 <tr><td><strong>Optimizer vs Firewall layers</strong></td><td>Performance/privacy optimizers can run independently of the blocking switch; activity reporting shows effect.</td><td>Pro modules hook <code>reqlock_filter_html</code>/<code>reqlock_prefilter_html</code> and <code>reqlock_addon_active</code>; optimizers are on by default.</td></tr>
 <tr><td><strong>Keyward licensing</strong></td><td>Verifies Pro licenses with offline grace; wrong/invalid status pauses updates/premium data without breaking the site.</td><td>Embedded Keyward client SDK (protocol v2) with signed local-key cache and periodic cron revalidation; fail-open on transport errors.</td></tr>
 </tbody></table></div>
 
 <h2>Planned / roadmap</h2>
 <ul>
-  <li><strong>Free 1.2+ candidates:</strong> regularly-updated curated tracker blocklist, per-page “what was blocked” report, auto-enable on detected outage (heartbeat), standalone-script guard, WP-CLI + REST toggle, per-page/post rules, multisite network controls.</li>
-  <li><strong>Pro 1.x:</strong> per-host action rules (Block · Localize · Allow · Monitor), privacy preset + curated auto-updated tracker list, stats dashboard + alerts, settings import/export/profiles, WP update delivery bridge tied to license, priority support.</li>
+  <li><strong>Free 1.2+ candidates:</strong> per-page “what was blocked” report, auto-enable on detected outage (heartbeat), standalone-script guard, WP-CLI + REST toggle, per-page/post rules, multisite network controls.</li>
+  <li><strong>Pro 1.x remaining:</strong> per-host action rules (Block · Localize · Allow · Monitor), settings import/export/profiles, WP update delivery bridge tied to license, priority support.</li>
   <li><strong>Pro post-1.0:</strong> auto-enable on outage, per-page/post rules, WP-CLI + REST, multisite network controls.</li>
 </ul>
 """
@@ -427,6 +429,26 @@ PRO = """
 <p><strong>What it provides:</strong> removes the free 2-host limit on Block-list entries and enables <code>*.example.com</code> wildcard patterns that match the apex and all subdomains.</p>
 <p><strong>How it works:</strong> filters <code>reqlock_blocklist_limit</code> (returns 0 = unlimited) and <code>reqlock_blocklist_wildcards</code> (returns true); the free plugin's matcher then preserves wildcards and applies subdomain matching.</p>
 
+<h2>Privacy preset &amp; curated tracker list</h2>
+<p><strong>What it provides:</strong> supercharges the free one-click Privacy preset with a much larger categorized list of trackers, analytics, ad networks, social pixels, session-replay tools and third-party fonts — plus daily curated-list updates while your license is active.</p>
+<p><strong>Settings / defaults:</strong></p>
+<ul>
+  <li><code>privacy_pro_enabled</code> (on): extend the free Privacy preset with the Pro list.</li>
+  <li>Category toggles: <code>privacy_cat_analytics</code>, <code>privacy_cat_ads</code>, <code>privacy_cat_social</code>, <code>privacy_cat_replay</code>, <code>privacy_cat_fonts</code> (all on). Disabling a category removes those hosts from the preset, including matching base entries.</li>
+  <li><code>privacy_auto_update</code> (on): fetch the curated feed daily.</li>
+</ul>
+<p><strong>How it works:</strong> the module filters <code>reqlock_privacy_hosts</code> to merge the bundled + cached feed hosts and subtract any disabled categories. A daily WP-Cron event fetches <code>https://reqlock.com/trackers.json</code> (filterable via <code>reqlock_pro_privacy_feed_url</code>), validates/sanitizes the host list and stores it in <code>reqlock_pro_privacy_feed</code>. Feed refreshes are license-gated — an inactive license keeps using the bundled/last-cached list but stops receiving updates. The free <strong>Enable privacy preset</strong> button automatically uses the expanded list; the Pro card also has a <strong>Refresh curated list now</strong> button. Hosts match the apex and all subdomains; the Allow-list still wins.</p>
+
+<h2>Stats dashboard &amp; alerts</h2>
+<p><strong>What it provides:</strong> visibility into outbound activity — blocked and allowed calls, estimated HTTP wait avoided, top blocked hosts, slowest hosts, error counts and recent alerts — plus email/webhook/Slack notifications when a host goes slow or fails.</p>
+<p><strong>Settings / defaults:</strong></p>
+<ul>
+  <li><code>stats_enabled</code> (on), <code>stats_retention_days</code> (30).</li>
+  <li><code>alerts_enabled</code> (on), <code>alerts_email</code> (defaults to WordPress admin email), <code>alerts_webhook</code> (optional JSON or Slack incoming webhook).</li>
+  <li><code>alerts_slow</code> (on), <code>alerts_error</code> (on), <code>alerts_cooldown_h</code> (12 hours).</li>
+</ul>
+<p><strong>How it works:</strong> hooks the central <code>reqlock_should_block_host</code> filter to count blocked decisions and estimate wait avoided for blocked HTTP calls (using the configured timeout cap, default 5s). It times allowed external requests via <code>http_request_args</code>/<code>http_api_debug</code>, recording per-host counts, latency and failures. Counters are batched in memory and written once on <code>shutdown</code> to <code>reqlock_pro_stats</code>; daily history is pruned by retention. Slow-host alerts evaluate touched hosts against the Slow hosts threshold/min-samples (and the shared latency store); error alerts fire on <code>WP_Error</code>/timeouts/HTTP 5xx. Alerts are deduplicated by a per-host cooldown, logged in <code>reqlock_pro_alert_log</code>, delivered via <code>wp_mail</code> and/or webhook (with ReqLock's firewall bypassed for the webhook POST), and shown in the dashboard. <strong>Reset stats &amp; alert log</strong> clears the counters from the card.</p>
+
 <h2>Optimizer vs Firewall layers</h2>
 <p><strong>What it provides:</strong> performance/privacy optimizations that work even when the master firewall switch is off, with activity reporting that makes clear what is running.</p>
 <p><strong>How it works:</strong> modules report activity through <code>reqlock_addon_active</code>, causing the admin bar to show the blue “optimizing” state when the firewall is off. Optimizers are enabled by default and hook the HTML filters; all upsells disappear when Pro is active.</p>
@@ -438,10 +460,10 @@ PRO = """
 <h2>Pro roadmap</h2>
 <ul>
   <li>Per-host action rules in the detected-hosts panel (Block · Localize · Allow · Monitor).</li>
-  <li>Curated auto-updated tracker list + privacy enhancements, stats dashboard, alerts (email/Slack/webhook).</li>
   <li>Settings import/export/profiles, priority support, WP update-delivery bridge tied to license.</li>
   <li>Post-1.0: auto-enable on outage, per-page/post rules, WP-CLI + REST, multisite controls.</li>
 </ul>
+<p><strong>Now shipped in Pro 1.1:</strong> the expanded curated privacy list + daily feed, and the stats dashboard + email/webhook/Slack alerts.</p>
 """
 
 DEVELOPERS = """

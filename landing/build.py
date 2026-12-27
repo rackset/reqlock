@@ -210,7 +210,9 @@ sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
 (site / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 print("  sitemap.xml")
 
-# ── 5. social card image ─────────────────────────────────────────────────────
+# ── 5. social card image + curated tracker feed ─────────────────────────────
 shutil.copyfile(HERE.parent / "wporg-assets" / "banner-1544x500.png", site / "og.png")
+shutil.copyfile(HERE / "trackers.json", site / "trackers.json")
 print("  og.png")
+print("  trackers.json")
 print("done.")

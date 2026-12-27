@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Features overview — ReqLock Docs</title>
-<meta name="description" content="Everything ReqLock Free provides, plus the ReqLock Pro modules: localize, lazy-load, slow-host auto-block, unlimited block-list, optimizer layer and licensing." />
+<meta name="description" content="Everything ReqLock Free provides, plus the ReqLock Pro modules: localize, lazy-load, slow-host auto-block, unlimited block-list, curated privacy list, stats & alerts, optimizer layer and licensing." />
 <meta name="theme-color" content="#5e16eb" />
 <link rel="canonical" href="https://reqlock.com/docs/features/" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
@@ -157,14 +157,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);f
 <tr><td><strong>Lazy-load iframes &amp; images</strong></td><td>Defers heavy third-party embeds until clicked and adds native lazy-loading to images.</td><td>HTML filter replaces iframes with a click-to-load facade (+ small inline script) and adds <code>loading="lazy"</code> to images.</td></tr>
 <tr><td><strong>Slow-host detection &amp; auto-block</strong></td><td>Finds slow external hosts, records latency history, attributes the source and optionally blocks them automatically.</td><td>Times requests via <code>http_request_args</code> + <code>http_api_debug</code>, stores per-host rolling samples, compares average to threshold/min samples, and hooks <code>reqlock_should_block_host</code> when auto-block is on.</td></tr>
 <tr><td><strong>Unlimited + wildcard block-list</strong></td><td>No host cap and <code>*.example.com</code> matches apex + subdomains.</td><td>Raises <code>reqlock_blocklist_limit</code> to 0 and returns true from <code>reqlock_blocklist_wildcards</code>.</td></tr>
+<tr><td><strong>Curated privacy list</strong> <span class="pill green">Pro 1.1</span></td><td>Expands the free Privacy preset with a categorized tracker/analytics/ad/social/replay/font list and daily remote updates.</td><td>Filters <code>reqlock_privacy_hosts</code> with bundled + cached categories; category toggles add/remove categories; daily feed fetch from <code>reqlock.com/trackers.json</code> is gated on an active license.</td></tr>
+<tr><td><strong>Stats dashboard &amp; alerts</strong> <span class="pill green">Pro 1.1</span></td><td>Shows blocked/allowed calls, estimated HTTP wait avoided, top blocked hosts, slowest hosts and recent alerts; alerts on slow/failed hosts via email or webhook/Slack.</td><td>Hooks the central block decision and <code>http_api_debug</code>; batches counters once on <code>shutdown</code>; per-host cooldown and log; alert webhooks bypass the firewall.</td></tr>
 <tr><td><strong>Optimizer vs Firewall layers</strong></td><td>Performance/privacy optimizers can run independently of the blocking switch; activity reporting shows effect.</td><td>Pro modules hook <code>reqlock_filter_html</code>/<code>reqlock_prefilter_html</code> and <code>reqlock_addon_active</code>; optimizers are on by default.</td></tr>
 <tr><td><strong>Keyward licensing</strong></td><td>Verifies Pro licenses with offline grace; wrong/invalid status pauses updates/premium data without breaking the site.</td><td>Embedded Keyward client SDK (protocol v2) with signed local-key cache and periodic cron revalidation; fail-open on transport errors.</td></tr>
 </tbody></table></div>
 
 <h2>Planned / roadmap</h2>
 <ul>
-  <li><strong>Free 1.2+ candidates:</strong> regularly-updated curated tracker blocklist, per-page “what was blocked” report, auto-enable on detected outage (heartbeat), standalone-script guard, WP-CLI + REST toggle, per-page/post rules, multisite network controls.</li>
-  <li><strong>Pro 1.x:</strong> per-host action rules (Block · Localize · Allow · Monitor), privacy preset + curated auto-updated tracker list, stats dashboard + alerts, settings import/export/profiles, WP update delivery bridge tied to license, priority support.</li>
+  <li><strong>Free 1.2+ candidates:</strong> per-page “what was blocked” report, auto-enable on detected outage (heartbeat), standalone-script guard, WP-CLI + REST toggle, per-page/post rules, multisite network controls.</li>
+  <li><strong>Pro 1.x remaining:</strong> per-host action rules (Block · Localize · Allow · Monitor), settings import/export/profiles, WP update delivery bridge tied to license, priority support.</li>
   <li><strong>Pro post-1.0:</strong> auto-enable on outage, per-page/post rules, WP-CLI + REST, multisite network controls.</li>
 </ul>
 
