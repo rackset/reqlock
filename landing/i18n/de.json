@@ -224,5 +224,6 @@
   "faq.a5": "Ja. ReqLock funktioniert bei ausgehenden Anrufen und gerendertem HTML, sodass es neben Ihrem vorhandenen Cache-Plugin, CDN und Hosting-Stack steht. Informationen zum Edge-Caching finden Sie auch im Speed ​​Bundle mit RACKSET CDN.",
   "faq.q6": "Brauche ich Pro für Geschwindigkeit?",
   "faq.a6": "Free blockiert externe Anrufe und wendet die Timeout-Obergrenze an. Pro bietet Asset-Lokalisierung, Click-to-Load-Einbettungen, Lazy-Loaded-Bilder, Erkennung langsamer Hosts und automatische Blockierung für mehr Geschwindigkeit, ohne die Funktionalität von Drittanbietern zu beeinträchtigen.",
-  "nav.speeddocs": "Geschwindigkeitsführer"
+  "nav.speeddocs": "Geschwindigkeitsführer",
+  "nav.blog": "Blog"
 }

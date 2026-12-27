@@ -224,5 +224,6 @@
   "faq.a5": "Oui. ReqLock fonctionne sur les appels sortants et le rendu HTML, il se trouve donc à côté de votre plugin de cache, CDN et pile d'hébergement existants. Pour la mise en cache périphérique également, consultez le Speed ​​Bundle avec RACKSET CDN.",
   "faq.q6": "Ai-je besoin de Pro pour la vitesse ?",
   "faq.a6": "Free bloque les appels externes et applique le délai d’attente. Pro ajoute la localisation des actifs, les intégrations en un clic, les images chargées paresseusement, la détection des hôtes lents et le blocage automatique pour plus de rapidité sans interrompre les fonctionnalités tierces.",
-  "nav.speeddocs": "Guide de vitesse"
+  "nav.speeddocs": "Guide de vitesse",
+  "nav.blog": "Blog"
 }

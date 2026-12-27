@@ -224,5 +224,6 @@
   "faq.a5": "Sí. ReqLock funciona con llamadas salientes y HTML renderizado, por lo que se ubica junto con su complemento de caché, CDN y pila de alojamiento existentes. Para el almacenamiento en caché perimetral también, consulte el paquete Speed ​​con RACKSET CDN.",
   "faq.q6": "¿Necesito Pro para mayor velocidad?",
   "faq.a6": "Free bloquea llamadas externas y aplica el límite de tiempo de espera. Pro agrega localización de activos, incrustaciones de clic para cargar, imágenes cargadas de forma diferida, detección de host lento y bloqueo automático para mayor velocidad sin interrumpir la funcionalidad de terceros.",
-  "nav.speeddocs": "guía de velocidad"
+  "nav.speeddocs": "guía de velocidad",
+  "nav.blog": "Blog"
 }

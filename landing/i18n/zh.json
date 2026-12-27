@@ -224,5 +224,6 @@
   "faq.a5": "是的。 ReqLock 适用于出站呼叫和呈现的 HTML，因此它与您现有的缓存插件、CDN 和托管堆栈并存。对于边缘缓存，请参阅带有 RACKSET CDN 的 Speed Bundle。",
   "faq.q6": "我需要 Pro 来提高速度吗？",
   "faq.a6": "Free 阻止外部调用并应用超时上限。 Pro 添加了资产本地化、点击加载嵌入、延迟加载图像、慢速主机检测和自动阻止速度，而不会破坏第三方功能。",
-  "nav.speeddocs": "速度指南"
+  "nav.speeddocs": "速度指南",
+  "nav.blog": "博客"
 }

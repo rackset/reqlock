@@ -224,5 +224,6 @@
   "faq.a5": "Yes. ReqLock works on outbound calls and rendered HTML, so it sits alongside your existing cache plugin, CDN and hosting stack. For edge caching too, see the Speed Bundle with RACKSET CDN.",
   "faq.q6": "Do I need Pro for speed?",
   "faq.a6": "Free blocks external calls and applies the timeout cap. Pro adds asset localization, click-to-load embeds, lazy-loaded images, slow-host detection and automatic blocking for speed without breaking third-party functionality.",
-  "nav.speeddocs": "Speed guide"
+  "nav.speeddocs": "Speed guide",
+  "nav.blog": "Blog"
 }
