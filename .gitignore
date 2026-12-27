@@ -18,3 +18,6 @@ CLAUDE.local.md
 
 # Private/local docs (business strategy, plans) — never published
 *.local.md
+
+**/__pycache__/
+*.pyc
