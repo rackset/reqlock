@@ -3,6 +3,9 @@
 # build.sh — assemble the WordPress.org SVN tree (wporg-svn/) and the distributable
 # ZIP from the repository source. Both outputs are gitignored and regenerated here.
 #
+# NOTE: keep premium add-on code out of this repository/SVN tree; never copy
+# non-free plugin code into wporg-svn/ or the free ZIP.
+#
 # Usage:  ./build.sh
 # Needs:  bash, zip.  Optional: msgfmt (gettext) to recompile .po -> .mo.
 #
