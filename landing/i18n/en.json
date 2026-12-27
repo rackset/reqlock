@@ -95,7 +95,7 @@
   "price.free.f3": "✓ Detected-hosts panel with source attribution",
   "price.free.f4": "✓ Block-list mode (up to 2 hosts)",
   "price.free.cta": "Get it on WordPress.org",
-  "price.pro.badge": "Coming soon",
+  "price.pro.badge": "Available now",
   "price.pro.name": "Pro",
   "price.pro.amt": "from $49",
   "price.pro.per": "/year",
@@ -105,6 +105,6 @@
   "price.pro.f3": "★ Lazy-load embeds &amp; images",
   "price.pro.f4": "★ Auto-detect &amp; block slow hosts",
   "price.pro.f5": "★ Unlimited block-list + *.wildcard subdomains",
-  "price.pro.cta": "Coming soon",
+  "price.pro.cta": "Get ReqLock Pro",
   "price.tiers": "Pro plans: 1 site $49 · 5 sites $99 · 100 sites $179 · unlimited $299 — per year."
 }

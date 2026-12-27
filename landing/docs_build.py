@@ -368,7 +368,7 @@ FEATURES = """
 </tbody></table></div>
 
 <h2>ReqLock Pro (add-on)</h2>
-<p>Pro is a separate plugin that requires the free ReqLock plugin (minimum 1.1.0) and extends it through the hook API. Current build: <code>1.0.0-alpha</code>. Full configuration details are on the <a href="/docs/pro/">ReqLock Pro guide</a>.</p>
+<p>Pro is a separate plugin that requires the free ReqLock plugin (minimum 1.1.0) and extends it through the hook API. Current build: <code>1.1.0</code>. Full configuration details are on the <a href="/docs/pro/">ReqLock Pro guide</a>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Module</th><th>What it provides</th><th>How it works</th></tr></thead>
 <tbody>
@@ -392,6 +392,7 @@ FEATURES = """
 
 PRO = """
 <p>ReqLock Pro is a separate premium add-on plugin (<code>reqlock-pro</code>) that requires the free ReqLock plugin (1.1.0 or later) and extends it through the public hooks. It turns ReqLock from a kill-switch into an everyday egress manager. Premium code never ships in the WordPress.org free plugin.</p>
+<p><strong>Get ReqLock Pro:</strong> annual plans — Solo ($49, 1 site), Team ($99, 5 sites), Business ($179, 100 sites), Agency ($299, unlimited sites) — are available at <a href="https://my.rackset.com/app/">my.rackset.com/app/</a>. Your license key is issued automatically after payment and activates under Settings → ReqLock → License.</p>
 
 <h2>Installation &amp; activation</h2>
 <ol>
@@ -577,7 +578,7 @@ TROUBLESHOOTING = """
 <p>ReqLock hooks WordPress's HTTP API and rendered HTML only. Standalone PHP scripts that call <code>curl</code> or <code>file_get_contents</code> directly are outside WordPress's HTTP API and cannot be intercepted by a plugin; guard those scripts yourself.</p></div>
 
 <div class="faq"><h3>Where do I get ReqLock Pro or see plans?</h3>
-<p>See <a href="/docs/pro/">the Pro guide</a> or visit <a href="https://reqlock.com/#pricing">reqlock.com/#pricing</a>. Pro requires the free ReqLock plugin (1.1.0+).</p></div>
+<p>See <a href="/docs/pro/">the Pro guide</a> or order a plan at <a href="https://my.rackset.com/app/">my.rackset.com/app/</a>. Pro requires the free ReqLock plugin (1.1.0+).</p></div>
 """
 
 CONTENT = {
