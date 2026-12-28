@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       ReqLock – Block External Requests & Outbound Firewall
+ * Plugin Name:       ReqLock – WordPress Speed Optimization & Outbound Firewall
  * Plugin URI:        https://reqlock.com/
- * Description:        An outbound (egress) firewall for WordPress: control every external call the site makes — server-side (WP HTTP API: analytics, wordpress.org, OpenAI/Gemini, etc.) and browser-side (external scripts, styles, fonts, iframes, analytics). Three uses in one switch — resilience (keep the site up when the internet is cut or restricted), performance (slow/dead third-party calls fail instantly instead of stalling front-end and admin page loads), and privacy (strip trackers and phone-home requests).
- * Version:           1.1.1
+ * Description:        WordPress speed optimization and outbound firewall: block slow external HTTP requests, Google Fonts, third-party scripts, trackers and iframes so pages and wp-admin stop waiting on network timeouts. Includes timeout cap, allow-list, block-list mode and privacy preset; ReqLock Pro adds local asset localization, lazy-loading and slow-host auto-blocking.
+ * Version:           1.1.2
  * Author:            Rackset
  * Author URI:        https://rackset.com/
  * License:           GPL-2.0-or-later
@@ -23,7 +23,7 @@ class ReqLock {
 
     const OPT  = 'reqlock_settings';
     const SEEN = 'reqlock_seen_hosts';
-    const VER  = '1.1.1';
+    const VER  = '1.1.2';
 
     /** @var ReqLock */
     private static $instance;
